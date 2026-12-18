@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pailot Prelims Tech Portal — Isolated Subject Rooms</title>
+  <title>Pailot Prelims Tech Portal — Subject Rooms, 100Q Mocks &amp; AI</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -42,7 +42,7 @@
       font-family: 'Inter', system-ui, sans-serif;
     }
     .editorial-card {
-      background: rgba(15, 20, 36, 0.62);
+      background: rgba(15, 20, 36, 0.65);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -50,1893 +50,658 @@
       color: #F8FAFC;
     }
     .ambient-photo {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      pointer-events: none;
-      z-index: -2;
-      filter: saturate(1.25) contrast(1.08);
+      position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      pointer-events: none; z-index: -2; filter: saturate(1.25) contrast(1.08);
     }
     .ambient-vignette {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: -1;
+      position: fixed; inset: 0; pointer-events: none; z-index: -1;
       background: radial-gradient(circle at center, rgba(6, 9, 19, 0.25) 0%, rgba(6, 9, 19, 0.72) 100%);
     }
-    .portal-watermark {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: -1;
-      background-image: repeating-linear-gradient(
-        -28deg,
-        transparent,
-        transparent 140px,
-        rgba(255, 255, 255, 0.015) 140px,
-        rgba(255, 255, 255, 0.015) 141px
-      );
-      overflow: hidden;
-    }
-    .portal-watermark-grid {
-      position: absolute;
-      inset: -20%;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6rem;
-      transform: rotate(-24deg);
-      align-content: center;
-      justify-items: center;
-      opacity: 0.035;
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      color: #FFFFFF;
-      user-select: none;
-    }
-    /* Glowing Subject Card Variants */
     .subj-card {
-      position: relative;
-      overflow: hidden;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      position: relative; overflow: hidden; backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-      color: #FFFFFF;
+      transition: transform 0.2s ease, border-color 0.2s ease; color: #FFFFFF;
     }
-    .subj-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(255, 255, 255, 0.42);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-    }
-    .subj-current-events { background: linear-gradient(135deg, rgba(147, 51, 234, 0.48), rgba(219, 39, 119, 0.42)); }
-    .subj-history-culture { background: linear-gradient(135deg, rgba(194, 65, 12, 0.48), rgba(245, 158, 11, 0.40)); }
-    .subj-geography { background: linear-gradient(135deg, rgba(14, 116, 144, 0.50), rgba(56, 189, 248, 0.38)); }
-    .subj-polity-governance { background: linear-gradient(135deg, rgba(109, 40, 217, 0.50), rgba(192, 132, 252, 0.38)); }
-    .subj-economy-social { background: linear-gradient(135deg, rgba(168, 85, 247, 0.44), rgba(251, 146, 60, 0.36)); }
-    .subj-environment-ecology { background: linear-gradient(135deg, rgba(15, 118, 110, 0.50), rgba(52, 211, 153, 0.38)); }
-    .subj-science-tech { background: linear-gradient(135deg, rgba(30, 64, 175, 0.52), rgba(56, 189, 248, 0.38)); }
-    .subj-csat { background: linear-gradient(135deg, rgba(190, 18, 60, 0.48), rgba(245, 158, 11, 0.34)); }
+    .subj-card:hover { transform: translateY(-2px); border-color: rgba(255, 255, 255, 0.42); }
+    .subj-current-events { background: linear-gradient(135deg, rgba(147, 51, 234, 0.52), rgba(219, 39, 119, 0.45)); }
+    .subj-history-culture { background: linear-gradient(135deg, rgba(194, 65, 12, 0.52), rgba(245, 158, 11, 0.42)); }
+    .subj-geography { background: linear-gradient(135deg, rgba(14, 116, 144, 0.52), rgba(56, 189, 248, 0.40)); }
+    .subj-polity-governance { background: linear-gradient(135deg, rgba(109, 40, 217, 0.52), rgba(192, 132, 252, 0.40)); }
+    .subj-economy-social { background: linear-gradient(135deg, rgba(168, 85, 247, 0.48), rgba(251, 146, 60, 0.38)); }
+    .subj-environment-ecology { background: linear-gradient(135deg, rgba(15, 118, 110, 0.52), rgba(52, 211, 153, 0.40)); }
+    .subj-science-tech { background: linear-gradient(135deg, rgba(30, 64, 175, 0.54), rgba(56, 189, 248, 0.40)); }
+    .subj-csat { background: linear-gradient(135deg, rgba(190, 18, 60, 0.50), rgba(245, 158, 11, 0.36)); }
 
-    /* Dark inputs inside glass panels */
-    input:not([type="checkbox"]):not([type="file"]), select, textarea {
-      color: #F8FAFC;
+    body.light-mode {
+      background-color: #EEF4FA;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(168, 85, 247, 0.16) 0px, transparent 44%),
+        radial-gradient(circle at 82% 20%, rgba(249, 115, 22, 0.15) 0px, transparent 42%),
+        radial-gradient(circle at 48% 58%, rgba(6, 182, 212, 0.18) 0px, transparent 48%);
+      color: #0F172A;
     }
-    input::placeholder, textarea::placeholder {
-      color: rgba(203, 213, 225, 0.55);
+    body.light-mode .ambient-vignette { background: radial-gradient(circle at center, rgba(248, 250, 252, 0.35) 0%, rgba(226, 236, 247, 0.78) 100%); }
+    body.light-mode .editorial-card { background: rgba(255, 255, 255, 0.82); border-color: rgba(15, 23, 42, 0.12); color: #0F172A; }
+    body.light-mode #sessionBar { background-color: rgba(255, 255, 255, 0.86); color: #0F172A; border-bottom-color: rgba(15, 23, 42, 0.12); }
+    body.light-mode .text-white { color: #0F172A; }
+    body.light-mode .subj-card, body.light-mode .subj-card .text-white, body.light-mode #omrHeaderBar .text-white { color: #FFFFFF; }
+    body.light-mode .text-slate-300, body.light-mode .text-slate-400 { color: #475569; }
+    body.light-mode input:not([type="checkbox"]):not([type="file"]), body.light-mode select, body.light-mode textarea {
+      background-color: rgba(255, 255, 255, 0.92); border-color: rgba(15, 23, 42, 0.16); color: #0F172A;
     }
-    option {
-      background-color: #0F172A;
-      color: #F8FAFC;
-    }
-
-    .subtle-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
-    .subtle-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.22); border-radius: 9999px; }
-    .upsc-paper-card {
-      background-color: #FCFBF7;
-      border: 1.5px solid #2C2A29;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-      font-family: 'Georgia', 'Times New Roman', serif;
-      color: #1A1A1A;
-    }
-    .upsc-paper-opt {
-      font-family: 'Georgia', 'Times New Roman', serif;
-      border: 1px solid #C8C2B8;
-      background-color: #FFFFFF;
-      color: #1A1A1A;
-    }
-    .upsc-paper-opt:hover { background-color: #F4F1EA; border-color: #1A1A1A; }
-    .omr-bubble {
-      width: 24px; height: 24px; border-radius: 9999px; border: 1.5px solid #334155;
-      font-size: 10px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
-      transition: all 0.15s ease; color: #1E293B;
-    }
+    input:not([type="checkbox"]):not([type="file"]), select, textarea { color: #F8FAFC; }
+    option { background-color: #0F172A; color: #F8FAFC; }
+    .upsc-paper-card { background-color: #FCFBF7; border: 1.5px solid #2C2A29; font-family: Georgia, serif; color: #1A1A1A; }
+    .upsc-paper-opt { border: 1px solid #C8C2B8; background-color: #FFFFFF; color: #1A1A1A; }
+    .omr-bubble { width: 24px; height: 24px; border-radius: 9999px; border: 1.5px solid #334155; font-size: 10px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; color: #1E293B; }
     .omr-bubble.filled { background-color: #1E293B; border-color: #1E293B; color: #FFFFFF; }
-    .omr-bubble.locked { cursor: not-allowed; opacity: 0.9; }
-    @media print {
-      body > *:not(#omrMockOverlay) { display: none !important; }
-      #omrMockOverlay { position: static !important; display: block !important; background: #FFFFFF !important; }
-      #omrHeaderBar, #omrRightPane, #omrFooterBar { display: none !important; }
-      #omrLeftPane { width: 100% !important; max-height: none !important; overflow: visible !important; }
-    }
+    .subtle-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .subtle-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 9999px; }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-fuchsia-500/30 selection:text-white relative">
-  <!-- Ambient Background Photo -->
+<body class="min-h-screen antialiased relative">
   <img id="ambientBgPhoto" src="./assets/bg-dashboard.jpg" alt="" onerror="this.style.display='none'" class="ambient-photo opacity-40" />
   <div class="ambient-vignette" aria-hidden="true"></div>
-  <div class="portal-watermark" aria-hidden="true">
-    <div class="portal-watermark-grid">
-      <span>Pailot Prelims Tech Portal</span><span>Pailot Prelims Tech Portal</span><span>Pailot Prelims Tech Portal</span>
-      <span>Pailot Prelims Tech Portal</span><span>Pailot Prelims Tech Portal</span><span>Pailot Prelims Tech Portal</span>
-      <span>Pailot Prelims Tech Portal</span><span>Pailot Prelims Tech Portal</span><span>Pailot Prelims Tech Portal</span>
-      <span>Pailot Prelims Tech Portal</span><span>Pailot Prelims Tech Portal</span><span>Pailot Prelims Tech Portal</span>
-    </div>
-  </div>
+  <div id="toastContainer" class="fixed top-14 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
 
-  <!-- Toast Notifications -->
-  <div id="toastContainer" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
-
-  <!-- Offline Lock Overlay -->
-  <div id="offlineOverlay" class="hidden fixed inset-0 z-[100] bg-black/95 text-white flex items-center justify-center p-6 text-center">
-    <div class="max-w-md space-y-3">
-      <div class="inline-flex px-3 py-1 rounded-full bg-terracotta text-white text-xs font-semibold uppercase tracking-wide">Offline Mode Disabled</div>
-      <h2 class="font-serif text-3xl font-semibold">Internet Connection Required</h2>
-      <p class="text-sm text-white/80 leading-relaxed">
-        Pailot Prelims Tech Portal requires an active internet connection to sync accounts and prevent stale offline access. Reconnect to continue.
-      </p>
-    </div>
-  </div>
-
-  <!-- Clean Top Session Bar -->
-  <div class="bg-black/50 backdrop-blur-md text-white text-xs sm:text-sm px-4 py-2.5 border-b border-white/10">
+  <!-- Top Bar with Corner Theme Toggle -->
+  <div id="sessionBar" class="bg-black/55 backdrop-blur-md text-white text-xs sm:text-sm px-4 py-2.5 border-b border-white/10 sticky top-0 z-40">
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
-      <span class="font-serif tracking-wide text-white font-semibold">Pailot Prelims Tech Portal</span>
-      <span id="sessionBadge" class="shrink-0 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-white font-medium text-xs">Not Signed In</span>
+      <span class="font-serif font-semibold truncate">Pailot Prelims Tech Portal</span>
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="sessionBadge" class="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-xs">Not Signed In</span>
+        <button type="button" id="themeToggleBtn" class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-xs font-semibold cursor-pointer">Light Mode</button>
+      </div>
     </div>
   </div>
 
   <!-- LOGIN VIEW -->
-  <section id="loginView" class="min-h-[calc(100vh-44px)] flex items-center justify-center p-4 sm:p-8 relative overflow-hidden">
-    <div class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 editorial-card rounded-3xl overflow-hidden">
-      <div class="lg:col-span-6 relative bg-black/40 text-white p-8 sm:p-10 lg:p-12 flex flex-col justify-between overflow-hidden border-b lg:border-b-0 lg:border-r border-white/10">
-        <img id="loginBgPhoto" src="./assets/bg-login.png" alt="" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover opacity-35" />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-black/40"></div>
-
-        <div class="relative z-10 space-y-5">
-          <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-fuchsia-500 to-orange-500 border border-white/25 flex items-center justify-center shadow-lg">
-              <svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 2L4 6v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V6l-8-4z"/>
-                <path d="M9 12l2 2 4-4"/>
-              </svg>
-            </div>
-            <div>
-              <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-300">Civil Services Exam</p>
-              <p class="font-serif text-xl font-semibold tracking-tight">Pailot Prelims Tech Portal</p>
-            </div>
-          </div>
-
-          <h1 class="font-serif text-3xl sm:text-4xl font-semibold leading-tight pt-2">
-            Discipline today.<br />A stronger tomorrow.
-          </h1>
-          <p class="text-sm text-white/75 max-w-sm leading-relaxed">
-            Isolated subject rooms, Practice &amp; Exam modes, Mistake Room, and full-screen 100Q OMR Mock Test.
-          </p>
-        </div>
-
-        <div class="relative z-10 mt-10 pt-5 border-t border-white/15 flex items-center justify-between gap-3 text-xs text-white/70">
-          <div class="flex -space-x-2">
-            <img src="./assets/bg-portrait1.jpg" alt="" onerror="this.style.display='none'" class="w-9 h-9 rounded-full object-cover border-2 border-white/20 opacity-85" />
-            <img src="./assets/bg-portrait2.jpg" alt="" onerror="this.style.display='none'" class="w-9 h-9 rounded-full object-cover border-2 border-white/20 opacity-85" />
-            <img src="./assets/bg-portrait3.jpg" alt="" onerror="this.style.display='none'" class="w-9 h-9 rounded-full object-cover border-2 border-white/20 opacity-85" />
-          </div>
-          <span class="tracking-wide uppercase text-[10px]">GS I · CSAT</span>
-        </div>
-      </div>
-
-      <div class="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-center bg-black/25">
-        <div class="flex items-center justify-between mb-6">
-          <div>
-            <h2 class="font-serif text-2xl font-semibold text-white">Sign In</h2>
-            <p class="text-sm text-slate-300 mt-0.5">Choose your workspace role to continue.</p>
-          </div>
-          <button type="button" id="demoPreviewBtn" class="px-3.5 py-2 rounded-xl border border-emerald-400/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500 hover:text-white transition text-xs font-semibold">
-            Guest Preview
-          </button>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-white/5 border border-white/10 mb-5" role="tablist">
-          <button type="button" data-role="admin" class="role-tab py-2.5 px-3 rounded-xl text-sm font-semibold transition bg-white/15 text-white border border-white/20">
-            Admin (You)
-          </button>
-          <button type="button" data-role="friend" class="role-tab py-2.5 px-3 rounded-xl text-sm font-semibold transition text-slate-300 hover:text-white">
-            User / Register
-          </button>
-        </div>
-
-        <form id="loginForm" class="space-y-4">
-          <div>
-            <label for="loginUsername" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Username</label>
-            <input id="loginUsername" type="text" required autocomplete="username" class="w-full px-4 py-3 rounded-xl border border-white/15 bg-black/40 focus:bg-black/60 focus:outline-none focus:ring-2 focus:ring-fuchsia-400/50 text-sm" />
-          </div>
-          <div>
-            <label for="loginPassword" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Password</label>
-            <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Enter password" class="w-full px-4 py-3 rounded-xl border border-white/15 bg-black/40 focus:bg-black/60 focus:outline-none focus:ring-2 focus:ring-fuchsia-400/50 text-sm" />
-          </div>
-          <button type="submit" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-fuchsia-600 to-orange-500 hover:opacity-95 text-white font-semibold text-sm shadow-lg transition">
-            Enter Prelims Portal
-          </button>
-          <button type="button" id="toggleRegisterBtn" class="w-full py-2.5 px-4 rounded-xl border border-white/15 bg-white/5 text-emerald-300 hover:bg-emerald-500/20 font-semibold text-xs transition">
-            Request New User Account
-          </button>
-        </form>
-
-        <form id="registerForm" class="hidden space-y-3 mt-3 pt-4 border-t border-white/10">
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-300">New User Registration Request</p>
-          <input id="regName" type="text" required placeholder="Display Name" class="w-full px-4 py-2.5 rounded-xl border border-white/15 bg-black/40 text-sm" />
-          <input id="regUsername" type="text" required minlength="3" placeholder="Choose Username" class="w-full px-4 py-2.5 rounded-xl border border-white/15 bg-black/40 text-sm" />
-          <input id="regPassword" type="password" required minlength="6" placeholder="Create Password (min 6 chars)" class="w-full px-4 py-2.5 rounded-xl border border-white/15 bg-black/40 text-sm" />
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white font-semibold text-sm hover:bg-emerald-500 transition">
-            Send Request to Admin
-          </button>
-          <p class="text-[11px] text-slate-400">Admin reviews and approves new requests inside the portal.</p>
-        </form>
-      </div>
+  <section id="loginView" class="min-h-[calc(100vh-44px)] flex items-center justify-center p-4">
+    <div class="w-full max-w-md editorial-card rounded-3xl p-6 sm:p-8 space-y-4">
+      <h1 class="font-serif text-3xl font-semibold text-white">Sign In</h1>
+      <p class="text-xs text-slate-300">Isolated accounts, UPSC subject rooms, numbered 100Q mocks, and AI mentor.</p>
+      <form id="loginForm" class="space-y-3">
+        <input id="loginUsername" type="text" required placeholder="Username (admin / friend)" class="w-full px-4 py-2.5 rounded-xl border border-white/15 bg-black/40 text-sm" />
+        <input id="loginPassword" type="password" required placeholder="Password" class="w-full px-4 py-2.5 rounded-xl border border-white/15 bg-black/40 text-sm" />
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-fuchsia-600 to-orange-500 text-white font-semibold text-sm">Enter Prelims Portal</button>
+      </form>
+      <button type="button" id="demoPreviewBtn" class="w-full py-2.5 rounded-xl border border-emerald-400/40 bg-emerald-500/10 text-emerald-300 text-xs font-semibold">Guest Preview</button>
+      <button type="button" id="toggleRegisterBtn" class="w-full py-2 rounded-xl border border-white/15 bg-white/5 text-slate-200 text-xs font-semibold">Request User Access</button>
+      <form id="registerForm" class="hidden space-y-2.5 pt-3 border-t border-white/10">
+        <input id="regName" type="text" required placeholder="Display Name" class="w-full px-3.5 py-2 rounded-xl border border-white/15 bg-black/40 text-sm" />
+        <input id="regUsername" type="text" required minlength="3" placeholder="Username" class="w-full px-3.5 py-2 rounded-xl border border-white/15 bg-black/40 text-sm" />
+        <input id="regPassword" type="password" required minlength="6" placeholder="Password (min 6 chars)" class="w-full px-3.5 py-2 rounded-xl border border-white/15 bg-black/40 text-sm" />
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold">Send Request to Admin</button>
+      </form>
     </div>
   </section>
 
-  <!-- DASHBOARD VIEW -->
-  <main id="dashboardView" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
-    <!-- Top Header -->
-    <header class="editorial-card rounded-3xl p-5 sm:p-7">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
-        <div class="space-y-2">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-1 rounded-full bg-fuchsia-500/20 border border-fuchsia-400/30 text-fuchsia-200 text-xs font-semibold">Pailot Prelims Tech Portal</span>
-            <span id="rolePill" class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-semibold uppercase"></span>
-          </div>
-          <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-white">
-            GS Paper I Subject Rooms &amp; CSAT Drills
-          </h1>
-          <p class="text-sm text-slate-300">
-            Every account gets its own isolated practice history, Mistakebook, Revision queue, and marks.
-          </p>
+  <!-- DASHBOARD -->
+  <main id="dashboardView" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <header class="editorial-card rounded-3xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-fuchsia-500/20 border border-fuchsia-400/30 text-fuchsia-200 text-xs font-semibold">GS I · CSAT</span>
+          <span id="rolePill" class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-semibold uppercase"></span>
         </div>
-        <div class="flex flex-wrap items-center gap-2.5">
-          <button type="button" id="startRandom100Btn" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-rose-500 hover:opacity-95 text-white text-xs sm:text-sm font-semibold shadow-md transition">
-            100Q Random Test
-          </button>
-          <button type="button" id="openAddQuestionBtn" class="px-4 py-2.5 rounded-xl bg-emerald-600/90 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold transition">
-            + Add Question(s)
-          </button>
-          <button type="button" id="openStrengthBtn" class="px-4 py-2.5 rounded-xl border border-amber-400/40 bg-amber-500/15 hover:bg-amber-500 hover:text-white text-amber-200 text-xs sm:text-sm font-semibold transition">
-            Strength &amp; Priority
-          </button>
-          <button type="button" id="openMistakeRoomBtn" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs sm:text-sm font-semibold transition">
-            Mistake Room
-          </button>
-          <button type="button" id="openMistakebookBtn" class="px-4 py-2.5 rounded-xl border border-rose-400/40 bg-rose-500/15 hover:bg-rose-500 hover:text-white text-rose-200 text-xs sm:text-sm font-semibold transition">
-            All Mistakes (<span id="mistakeCountBadge">0</span>)
-          </button>
-          <button type="button" id="openRevisionBtn" class="px-4 py-2.5 rounded-xl border border-teal-400/40 bg-teal-500/15 hover:bg-teal-500 hover:text-white text-teal-200 text-xs sm:text-sm font-semibold transition">
-            All Revision (<span id="revisionCountBadge">0</span>)
-          </button>
-          <button type="button" id="openAuthModalBtn" class="hidden px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs sm:text-sm font-semibold transition">
-            Password &amp; Auth JSON
-          </button>
-          <button type="button" id="openRequestsModalBtn" class="hidden px-4 py-2.5 rounded-xl border border-amber-400/40 bg-amber-500/20 hover:bg-amber-500 hover:text-white text-amber-200 text-xs sm:text-sm font-semibold transition">
-            Requests (<span id="pendingReqCountBadge">0</span>)
-          </button>
-          <label class="px-4 py-2.5 rounded-xl border border-cyan-400/40 bg-cyan-500/15 hover:bg-cyan-500 hover:text-white text-cyan-200 text-xs sm:text-sm font-semibold transition cursor-pointer">
-            Set Photos
-            <input id="localPhotoPicker" type="file" accept="image/*" class="hidden" />
-          </label>
-          <button type="button" id="logoutBtn" class="px-4 py-2.5 rounded-xl border border-rose-400/40 text-rose-300 hover:bg-rose-500 hover:text-white text-xs sm:text-sm font-semibold transition">
-            Sign Out
-          </button>
-        </div>
+        <h1 class="mt-1.5 font-serif text-2xl sm:text-3xl font-semibold text-white">Pailot Prelims Tech Portal</h1>
+        <p id="roleCapabilityNote" class="text-xs text-slate-300 mt-0.5"></p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" data-top-tab="rooms" class="top-tab px-3.5 py-2 rounded-xl bg-white/20 text-white text-xs font-semibold">Subject Rooms</button>
+        <button type="button" data-top-tab="mocks" class="top-tab px-3.5 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-rose-500 text-white text-xs font-semibold">100Q Mock Rooms (<span id="mockCountBadge">0</span>)</button>
+        <button type="button" data-top-tab="ai" class="top-tab px-3.5 py-2 rounded-xl bg-cyan-600 text-white text-xs font-semibold">AI Room</button>
+        <button type="button" id="openUsersRoomBtn" data-top-tab="users" class="top-tab hidden px-3.5 py-2 rounded-xl bg-amber-500 text-black text-xs font-semibold">Users &amp; Access (<span id="pendingReqCountBadge">0</span>)</button>
+        <button type="button" id="openAddQuestionBtn" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold">+ Add Q(s)</button>
+        <button type="button" id="openStrengthBtn" class="px-3.5 py-2 rounded-xl border border-amber-400/40 bg-amber-500/15 text-amber-200 text-xs font-semibold">Strength</button>
+        <button type="button" id="openMistakebookBtn" class="px-3.5 py-2 rounded-xl border border-rose-400/40 bg-rose-500/15 text-rose-200 text-xs font-semibold">Mistakes (<span id="mistakeCountBadge">0</span>)</button>
+        <button type="button" id="openRevisionBtn" class="px-3.5 py-2 rounded-xl border border-teal-400/40 bg-teal-500/15 text-teal-200 text-xs font-semibold">Revision (<span id="revisionCountBadge">0</span>)</button>
+        <button type="button" id="openAuthModalBtn" class="hidden px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-white text-xs font-semibold">Auth JSON</button>
+        <button type="button" id="logoutBtn" class="px-3.5 py-2 rounded-xl border border-rose-400/40 text-rose-300 text-xs font-semibold">Sign Out</button>
       </div>
     </header>
 
-    <!-- KPI Row -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="editorial-card rounded-2xl p-5">
-        <p class="text-xs font-semibold uppercase tracking-wider text-slate-300">Overall Accuracy</p>
-        <p id="kpiOverall" class="mt-2 font-serif text-3xl font-semibold text-white">0%</p>
-        <div class="mt-3 h-2 rounded-full bg-white/10 overflow-hidden">
-          <div id="kpiOverallBar" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full transition-all duration-300" style="width:0%"></div>
-        </div>
-      </div>
-      <div class="editorial-card rounded-2xl p-5">
-        <p class="text-xs font-semibold uppercase tracking-wider text-slate-300">GS I Net Marks (+2 / −0.66)</p>
-        <p id="kpiGs1Marks" class="mt-2 font-serif text-3xl font-semibold text-white">0.00</p>
-        <p id="kpiGs1" class="mt-1.5 text-xs text-slate-400">0/0 · Merit Paper</p>
-      </div>
-      <div class="editorial-card rounded-2xl p-5">
-        <p class="text-xs font-semibold uppercase tracking-wider text-slate-300">CSAT Drills (Paper II)</p>
-        <p id="kpiCsat" class="mt-2 font-serif text-3xl font-semibold text-white">0/0</p>
-        <p class="mt-1.5 text-xs text-slate-400">80 Qs · 200 Marks · 33% Qualifying</p>
-      </div>
-      <div class="editorial-card rounded-2xl p-5">
-        <p class="text-xs font-semibold uppercase tracking-wider text-slate-300">Shared Prelims Notes</p>
-        <p id="kpiNotes" class="mt-2 font-serif text-3xl font-semibold text-amber-300">0</p>
-        <p class="mt-1.5 text-xs text-slate-400">Synced in localStorage</p>
-      </div>
+    <!-- KPI ROW -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="editorial-card rounded-2xl p-4"><p class="text-[11px] uppercase text-slate-300">Overall Accuracy</p><p id="kpiOverall" class="mt-1 font-serif text-2xl font-semibold text-white">0%</p></div>
+      <div class="editorial-card rounded-2xl p-4"><p class="text-[11px] uppercase text-slate-300">GS I Net Marks</p><p id="kpiGs1Marks" class="mt-1 font-serif text-2xl font-semibold text-white">0.00</p></div>
+      <div class="editorial-card rounded-2xl p-4"><p class="text-[11px] uppercase text-slate-300">CSAT Right</p><p id="kpiCsat" class="mt-1 font-serif text-2xl font-semibold text-white">0/0</p></div>
+      <div class="editorial-card rounded-2xl p-4"><p class="text-[11px] uppercase text-slate-300">Shared Notes</p><p id="kpiNotes" class="mt-1 font-serif text-2xl font-semibold text-amber-300">0</p></div>
     </section>
 
-    <!-- Latest Submitted Test Result Banner -->
-    <section id="latestResultBanner" class="hidden editorial-card rounded-3xl p-5 sm:p-6 border-fuchsia-400/30">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <span class="px-2.5 py-0.5 rounded-full bg-orange-500 text-white text-[10px] font-semibold uppercase tracking-wide">Latest Test Submitted</span>
-          <h3 id="resultTitle" class="mt-1.5 font-serif text-2xl font-semibold text-white">0.00 Marks</h3>
-          <p id="resultMeta" class="text-xs text-slate-300 mt-0.5"></p>
-        </div>
-        <div class="flex flex-wrap gap-3 text-center">
-          <div class="px-3.5 py-2 rounded-2xl bg-white/10 border border-white/10">
-            <p class="text-[10px] uppercase text-slate-300">Correct (+2)</p>
-            <p id="resultCorrect" class="font-mono text-lg font-semibold text-emerald-300">0</p>
-          </div>
-          <div class="px-3.5 py-2 rounded-2xl bg-white/10 border border-white/10">
-            <p class="text-[10px] uppercase text-slate-300">Wrong (−0.66)</p>
-            <p id="resultWrong" class="font-mono text-lg font-semibold text-rose-300">0</p>
-          </div>
-          <div class="px-3.5 py-2 rounded-2xl bg-white/10 border border-white/10">
-            <p class="text-[10px] uppercase text-slate-300">Accuracy</p>
-            <p id="resultAcc" class="font-mono text-lg font-semibold text-white">0%</p>
+    <!-- 1) SUBJECT ROOMS SECTION -->
+    <section id="sectionRooms" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-8 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-serif text-2xl font-semibold text-white">7 GS I Subjects &amp; CSAT</h2>
+          <div class="flex gap-1 p-1 rounded-xl bg-black/40 border border-white/15">
+            <button type="button" data-filter="all" class="filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-white/20 text-white">All</button>
+            <button type="button" data-filter="gs1" class="filter-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-300">GS I</button>
+            <button type="button" data-filter="csat" class="filter-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-300">CSAT</button>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- Main Grid -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <section class="lg:col-span-8 space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h2 class="font-serif text-2xl font-semibold text-white">7 GS Paper I Subjects &amp; CSAT</h2>
-            <p class="text-xs sm:text-sm text-slate-300">Click any card to enter its isolated Subject Room.</p>
-          </div>
-          <div class="flex items-center gap-1.5 p-1 rounded-xl bg-black/40 border border-white/15 self-start backdrop-blur-md">
-            <button type="button" data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/20 text-white">All</button>
-            <button type="button" data-filter="gs1" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white">GS I (7)</button>
-            <button type="button" data-filter="csat" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white">CSAT</button>
-          </div>
-        </div>
-
         <div id="subjectsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
 
-        <!-- Practice Workspace (Dedicated Subject Room) -->
-        <div id="practiceWorkspace" class="hidden editorial-card rounded-3xl p-5 sm:p-7 space-y-5">
-          <div class="flex flex-col gap-4 border-b border-white/10 pb-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <button type="button" id="backToRoomsBtn" class="px-3.5 py-2 rounded-xl border border-white/15 bg-white/10 text-white text-xs font-semibold hover:bg-white/20 transition">
-                ← All Subject Rooms
-              </button>
-              <div class="flex flex-wrap items-center gap-2">
-                <button type="button" id="roomMistakebookBtn" class="px-3 py-1.5 rounded-xl border border-rose-400/40 bg-rose-500/15 text-rose-200 text-xs font-semibold hover:bg-rose-500 hover:text-white transition">
-                  Room Mistakebook (<span id="roomMistakeCount">0</span>)
-                </button>
-                <button type="button" id="roomRevisionBtn" class="px-3 py-1.5 rounded-xl border border-emerald-400/40 bg-emerald-500/15 text-emerald-200 text-xs font-semibold hover:bg-emerald-500 hover:text-white transition">
-                  Room Revision (<span id="roomRevisionCount">0</span>)
-                </button>
-              </div>
-            </div>
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-              <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-black/40 border border-white/15">
-                <button type="button" data-room-mode="practice" class="room-mode-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white/20 text-white transition">
-                  Practice Mode
-                </button>
-                <button type="button" data-room-mode="exam" class="room-mode-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">
-                  Exam Mode
-                </button>
-              </div>
-              <span id="roomModeHint" class="text-[11px] font-medium text-slate-300">Instant answers &amp; explanations shown</span>
-            </div>
-            <div>
-              <div class="flex flex-wrap items-center gap-2">
-                <span id="activeParentBadge" class="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-white text-xs font-semibold"></span>
-                <span id="activeSubBadge" class="px-2.5 py-0.5 rounded-full bg-orange-500/20 border border-orange-400/30 text-orange-200 text-xs font-semibold"></span>
-              </div>
-              <h3 id="activeSubTitle" class="mt-1.5 font-serif text-2xl font-semibold text-white"></h3>
-              <p id="activeSubNote" class="text-xs sm:text-sm text-slate-300 mt-0.5"></p>
-            </div>
+        <div id="practiceWorkspace" class="hidden editorial-card rounded-3xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+            <button type="button" id="backToRoomsBtn" class="px-3 py-1.5 rounded-xl bg-white/10 text-white text-xs font-semibold">← All Subject Rooms</button>
             <div class="flex flex-wrap items-center gap-2">
-              <div id="timerBox" class="px-3.5 py-2 rounded-xl bg-black/40 border border-white/15 font-mono text-sm font-semibold text-amber-300">01:12</div>
-              <select id="practiceCountSelect" class="px-2.5 py-2 rounded-xl border border-white/15 bg-black/40 text-xs font-semibold text-white">
-                <option value="all">All Qs</option>
-                <option value="5">5 Qs</option>
-                <option value="10">10 Qs</option>
-                <option value="20">20 Qs</option>
-                <option value="50">50 Qs</option>
-                <option value="100">100 Qs</option>
-              </select>
-              <select id="timerModeSelect" class="px-2.5 py-2 rounded-xl border border-white/15 bg-black/40 text-xs font-semibold text-white">
-                <option value="q">UPSC Per-Q (72s/90s)</option>
-                <option value="paper">2-Hour Paper</option>
-              </select>
-              <button type="button" id="toggleTimerBtn" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition">Start Timer</button>
-              <button type="button" id="reshuffleBtn" class="px-3.5 py-2 rounded-xl border border-emerald-400/40 text-emerald-200 text-xs font-semibold hover:bg-emerald-500 hover:text-white transition">Reshuffle</button>
-              <button type="button" id="reattemptBtn" class="px-3.5 py-2 rounded-xl border border-rose-400/40 text-rose-200 text-xs font-semibold hover:bg-rose-500 hover:text-white transition">Reattempt</button>
-              <button type="button" id="submitEarlyBtn" class="px-3.5 py-2 rounded-xl bg-amber-500 text-black text-xs font-semibold hover:bg-amber-400 transition">Submit Early</button>
+              <label class="flex items-center gap-1 text-xs text-slate-200">
+                <span>Qs:</span>
+                <input id="practiceCountInput" type="number" min="1" max="200" value="10" class="w-16 px-2 py-1 rounded-lg border border-white/20 bg-black/40 text-xs font-semibold" />
+              </label>
+              <button type="button" id="applyPracticeCountBtn" class="px-2.5 py-1 rounded-lg bg-white/15 text-white text-xs font-semibold">Apply</button>
+              <div id="timerBox" class="px-3 py-1 rounded-xl bg-black/40 border border-white/15 font-mono text-xs font-semibold text-amber-300">12:00</div>
+              <button type="button" id="toggleTimerBtn" class="px-3 py-1 rounded-xl bg-white/15 text-white text-xs font-semibold">Start Timer</button>
+              <button type="button" id="openOmrFromRoomBtn" class="px-3 py-1 rounded-xl bg-orange-500 text-white text-xs font-semibold">OMR Sheet</button>
             </div>
           </div>
 
-          <div id="subSubjectTabs" class="flex flex-wrap gap-2"></div>
-          <div id="mcqCard" class="upsc-paper-card rounded-lg p-6 sm:p-7 space-y-5"></div>
-
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-            <div class="text-xs text-slate-300">
-              Sub-subject score: <span id="subScoreReadout" class="font-semibold text-white">0 / 0</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <button type="button" id="prevQBtn" class="px-4 py-2 rounded-xl border border-white/15 bg-white/10 text-white text-xs font-semibold hover:bg-white/20 transition">Previous</button>
-              <button type="button" id="nextQBtn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-rose-500 text-white text-xs font-semibold hover:opacity-95 transition">Next Question</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- DEDICATED MISTAKE ROOM -->
-        <div id="mistakeRoomView" class="hidden editorial-card rounded-3xl p-5 sm:p-7 space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
-            <div>
-              <span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/30 text-rose-200 text-[10px] font-semibold uppercase tracking-wide">Dedicated Workspace</span>
-              <h3 class="mt-1 font-serif text-2xl font-semibold text-white">Mistake Room &amp; Revision Bridge</h3>
-              <p class="text-xs text-slate-300">Repractice wrong questions from any subject. Getting one right moves it to both this Revision list and its Subject Room Revision queue.</p>
-            </div>
-            <button type="button" id="closeMistakeRoomBtn" class="px-3.5 py-2 rounded-xl border border-white/15 bg-white/10 text-white text-xs font-semibold hover:bg-white/20 transition">
-              ← Back to Dashboard
-            </button>
-          </div>
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-black/40 border border-white/15">
-              <button type="button" data-mr-tab="practice" class="mr-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white/20 text-white transition">Mistake Practice (<span id="mrMistakeCount">0</span>)</button>
-              <button type="button" data-mr-tab="revision" class="mr-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">Linked Revision (<span id="mrRevisionCount">0</span>)</button>
-            </div>
-            <select id="mrSubjectFilter" class="px-3 py-1.5 rounded-xl border border-white/15 bg-black/40 text-xs font-semibold text-white">
-              <option value="all">All Subjects</option>
-            </select>
-          </div>
-          <div id="mistakeRoomBody" class="space-y-4"></div>
-        </div>
-      </section>
-
-      <!-- Right Sidebar -->
-      <aside class="lg:col-span-4 space-y-4">
-        <div class="editorial-card rounded-3xl p-5 sm:p-6 space-y-4">
-          <div class="flex items-center justify-between">
             <div>
-              <h2 class="font-serif text-xl font-semibold text-white">In-Practice Progress</h2>
-              <p id="liveScopeLabel" class="text-[11px] text-slate-300">Separate subject scoring</p>
+              <span id="activeParentBadge" class="text-xs font-semibold text-orange-300"></span>
+              <h3 id="activeSubTitle" class="font-serif text-xl font-semibold text-white"></h3>
             </div>
-            <span id="liveNetMarks" class="px-2.5 py-1 rounded-xl bg-white/10 border border-white/20 text-white font-mono text-xs font-semibold">0.00</span>
+            <div id="subSubjectTabs" class="flex flex-wrap gap-1.5"></div>
           </div>
-          <div class="grid grid-cols-3 gap-2 text-center">
-            <div class="p-2.5 rounded-xl bg-white/5 border border-white/10">
-              <p class="text-[10px] uppercase text-slate-300">Done</p>
-              <p id="liveDone" class="font-mono text-sm font-semibold text-white">0/0</p>
-            </div>
-            <div class="p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/30">
-              <p class="text-[10px] uppercase text-emerald-300">Right</p>
-              <p id="liveRight" class="font-mono text-sm font-semibold text-emerald-200">0</p>
-            </div>
-            <div class="p-2.5 rounded-xl bg-rose-500/15 border border-rose-400/30">
-              <p class="text-[10px] uppercase text-rose-300">Wrong</p>
-              <p id="liveWrong" class="font-mono text-sm font-semibold text-rose-200">0</p>
-            </div>
-          </div>
-          <div class="space-y-1.5">
-            <div class="flex justify-between text-[11px] text-slate-300">
-              <span>Subject Accuracy</span>
-              <span id="liveAccPct" class="font-semibold text-white">0%</span>
-            </div>
-            <div class="h-2 rounded-full bg-white/10 overflow-hidden">
-              <div id="liveAccBar" class="h-full bg-gradient-to-r from-fuchsia-400 via-cyan-400 to-emerald-400 rounded-full transition-all duration-300" style="width:0%"></div>
-            </div>
-          </div>
-          <div id="separateSubjectMarksList" class="space-y-1.5 pt-2 border-t border-white/10 max-h-44 overflow-y-auto subtle-scroll pr-1"></div>
-        </div>
 
-        <div class="editorial-card rounded-3xl p-5 sm:p-6 space-y-4 sticky top-6">
-          <div>
-            <h2 class="font-serif text-xl font-semibold text-white">Shared Prelims Notes</h2>
-            <p class="text-xs text-slate-300 mt-0.5">Post PYQ traps, elimination cues, or revision targets.</p>
+          <div id="mcqCard" class="upsc-paper-card rounded-lg p-5 sm:p-6 space-y-4"></div>
+
+          <div id="adminMoveBar" class="hidden editorial-card rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-semibold text-amber-300">Admin Only — Move Question:</span>
+            <div class="flex gap-2">
+              <select id="moveQTargetSelect" class="px-2.5 py-1.5 rounded-lg border border-white/20 bg-black/40 text-xs"></select>
+              <button type="button" id="moveQConfirmBtn" class="px-3 py-1.5 rounded-lg bg-amber-500 text-black font-semibold">Move</button>
+            </div>
           </div>
-          <form id="noteForm" class="space-y-3">
-            <select id="noteSubject" class="w-full px-3.5 py-2.5 rounded-xl border border-white/15 bg-black/40 text-sm focus:outline-none focus:ring-2 focus:ring-fuchsia-400/40"></select>
-            <textarea id="noteText" rows="3" required placeholder="Write a quick Prelims takeaway..." class="w-full px-3.5 py-2.5 rounded-xl border border-white/15 bg-black/40 text-sm focus:outline-none focus:ring-2 focus:ring-fuchsia-400/40 resize-none"></textarea>
-            <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:opacity-95 text-white text-sm font-semibold transition">Add Shared Note</button>
+
+          <div class="flex items-center justify-between pt-1">
+            <span id="subScoreReadout" class="text-xs text-slate-300"></span>
+            <div class="flex gap-2">
+              <button type="button" id="prevQBtn" class="px-4 py-2 rounded-xl bg-white/10 text-white text-xs font-semibold">Previous</button>
+              <button type="button" id="nextQBtn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-rose-500 text-white text-xs font-semibold">Next</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="lg:col-span-4 space-y-4">
+        <div class="editorial-card rounded-3xl p-5 space-y-3">
+          <h2 class="font-serif text-xl font-semibold text-white">Shared Prelims Notes</h2>
+          <form id="noteForm" class="space-y-2.5">
+            <select id="noteSubject" class="w-full px-3 py-2 rounded-xl border border-white/15 bg-black/40 text-xs"></select>
+            <textarea id="noteText" rows="2" required placeholder="Add PYQ trap or revision cue..." class="w-full px-3 py-2 rounded-xl border border-white/15 bg-black/40 text-xs"></textarea>
+            <button type="submit" class="w-full py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold">Add Note</button>
           </form>
-          <div id="notesList" class="space-y-3 max-h-[460px] overflow-y-auto subtle-scroll pr-1"></div>
+          <div id="notesList" class="space-y-2 max-h-60 overflow-y-auto subtle-scroll"></div>
         </div>
       </aside>
-    </div>
+    </section>
+
+    <!-- 2) NUMBERED 100Q MOCK TEST ROOMS -->
+    <section id="sectionMocks" class="hidden editorial-card rounded-3xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+        <div>
+          <h2 class="font-serif text-2xl font-semibold text-white">100Q Mock Test Rooms</h2>
+          <p class="text-xs text-slate-300">Each mock attempt gets its own room (Mock #1, #2, …) with an integrated mistakebook linked to subject rooms.</p>
+        </div>
+        <button type="button" id="createMockRoomBtn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-rose-500 text-white text-xs font-semibold">+ Create Mock #Room</button>
+      </div>
+      <div id="mockRoomsTabs" class="flex flex-wrap gap-2"></div>
+      <div id="mockRoomWorkspace" class="hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 id="mockRoomTitle" class="font-serif text-xl font-semibold text-white"></h3>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-mtab="paper" class="mtab-btn px-3 py-1.5 rounded-xl bg-white/20 text-white text-xs font-semibold">100Q Paper</button>
+            <button type="button" data-mtab="mistakes" class="mtab-btn px-3 py-1.5 rounded-xl bg-rose-500/20 text-rose-200 text-xs font-semibold">Integrated Mistakebook (<span id="mockMistakeCount">0</span>)</button>
+            <button type="button" id="openOmrForMockBtn" class="px-3 py-1.5 rounded-xl bg-white/10 text-white text-xs font-semibold">Open OMR View</button>
+            <button type="button" id="evaluateMockRoomBtn" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold">Evaluate Mock</button>
+          </div>
+        </div>
+        <div id="mockPaperList" class="space-y-3 max-h-[540px] overflow-y-auto subtle-scroll pr-1"></div>
+        <div id="mockIntegratedMistakes" class="hidden space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- 3) ARTIFICIAL INTELLIGENCE ROOM -->
+    <section id="sectionAi" class="hidden editorial-card rounded-3xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+        <div>
+          <h2 class="font-serif text-2xl font-semibold text-white">Artificial Intelligence Room</h2>
+          <p class="text-xs text-slate-300">In-portal UPSC mentor aware of your active subject room and linked mistakes.</p>
+        </div>
+        <span id="aiContextBadge" class="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-200 text-xs font-semibold"></span>
+      </div>
+      <div id="aiChatLog" class="space-y-2.5 max-h-80 overflow-y-auto subtle-scroll p-4 rounded-2xl bg-black/30 border border-white/10 text-xs"></div>
+      <form id="aiChatForm" class="flex gap-2">
+        <input id="aiChatInput" type="text" required placeholder="Ask for elimination hints, trap analysis, or GS/CSAT pacing..." class="flex-1 px-4 py-2.5 rounded-xl border border-white/15 bg-black/40 text-sm" />
+        <button type="submit" class="px-5 py-2.5 rounded-xl bg-cyan-600 text-white text-sm font-semibold">Ask AI</button>
+      </form>
+    </section>
+
+    <!-- 4) ADMIN USERS & ACCESS ROOM -->
+    <section id="sectionUsers" class="hidden editorial-card rounded-3xl p-5 sm:p-6 space-y-4">
+      <h2 class="font-serif text-2xl font-semibold text-white">Portal Users &amp; Granted Access</h2>
+      <div id="pendingRequestsBox" class="space-y-2"></div>
+      <div id="grantedUsersBox" class="space-y-2"></div>
+    </section>
   </main>
 
-  <!-- ADMIN PASSWORD & AUTH JSON MODAL -->
-  <div id="authModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-xl editorial-card rounded-3xl p-6 sm:p-7 space-y-5 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-white/10 pb-3">
-        <div>
-          <h3 class="font-serif text-2xl font-semibold text-white">Admin Password Manager</h3>
-          <p class="text-xs text-slate-300">Only Admin can update passwords and export GitHub auth JSON.</p>
-        </div>
-        <button type="button" id="closeAuthModalBtn" class="px-3 py-1.5 rounded-xl bg-white/10 text-white text-xs font-semibold hover:bg-white/20">Close</button>
+  <!-- MODALS -->
+  <div id="addQuestionModal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+    <div class="w-full max-w-xl editorial-card rounded-3xl p-6 space-y-3 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b border-white/10 pb-2">
+        <h3 class="font-serif text-xl font-semibold text-white">Add Question(s)</h3>
+        <button type="button" id="closeAddQuestionBtn" class="px-3 py-1 rounded-lg bg-white/10 text-xs">Close</button>
       </div>
-      <form id="passwordChangeForm" class="space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label for="targetAccount" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Account</label>
-            <select id="targetAccount" class="w-full px-3.5 py-2.5 rounded-xl border border-white/15 bg-black/40 text-sm"></select>
-          </div>
-          <div>
-            <label for="newPasswordInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">New Password</label>
-            <input id="newPasswordInput" type="password" required minlength="6" placeholder="Min 6 characters" class="w-full px-3.5 py-2.5 rounded-xl border border-white/15 bg-black/40 text-sm" />
-          </div>
+      <form id="addQuestionForm" class="space-y-2.5">
+        <select id="newQTarget" class="w-full px-3 py-2 rounded-xl border border-white/15 bg-black/40 text-xs"></select>
+        <input id="newQStem" type="text" required placeholder="Question stem" class="w-full px-3 py-2 rounded-xl border border-white/15 bg-black/40 text-xs" />
+        <div class="grid grid-cols-2 gap-2">
+          <input id="newQOptA" type="text" required placeholder="Option A" class="px-3 py-2 rounded-xl border border-white/15 bg-black/40 text-xs" />
+          <input id="newQOptB" type="text" required placeholder="Option B" class="px-3 py-2 rounded-xl border border-white/15 bg-black/40 text-xs" />
+          <input id="newQOptC" type="text" placeholder="Option C" class="px-3 py-2 rounded-xl border border-white/15 bg-black/40 text-xs" />
+          <input id="newQOptD" type="text" placeholder="Option D" class="px-3 py-2 rounded-xl border border-white/15 bg-black/40 text-xs" />
         </div>
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-terracotta text-white font-semibold text-sm hover:opacity-95 transition">Update SHA-256 Password Hash</button>
+        <input id="newQCorrectText" type="text" required placeholder="Exact correct option text" class="w-full px-3 py-2 rounded-xl border border-white/15 bg-black/40 text-xs" />
+        <input id="newQExp" type="text" placeholder="Explanation" class="w-full px-3 py-2 rounded-xl border border-white/15 bg-black/40 text-xs" />
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold">Save Question</button>
       </form>
-      <div class="pt-4 border-t border-white/10 space-y-3">
-        <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-300">GitHub Cloud Sync (All Devices)</h4>
-        <ol class="text-[11px] text-slate-300 list-decimal pl-4 space-y-1">
-          <li>Update password(s) above.</li>
-          <li>Click <strong>Export auth.json</strong>.</li>
-          <li>Upload/commit <strong>auth.json</strong> to the same GitHub folder as <code>index.html</code>.</li>
-        </ol>
-        <div class="flex flex-wrap gap-2">
-          <button type="button" id="exportAuthBtn" class="px-4 py-2 rounded-xl bg-white/15 text-white text-xs font-semibold hover:bg-white/25">Export auth.json</button>
-          <label class="px-4 py-2 rounded-xl border border-white/20 bg-black/30 text-white text-xs font-semibold cursor-pointer hover:bg-white/10">
-            Import JSON
-            <input id="importAuthInput" type="file" accept="application/json" class="hidden" />
-          </label>
-        </div>
-        <textarea id="authJsonPreview" rows="4" readonly class="w-full p-3 rounded-xl bg-black/50 border border-white/10 font-mono text-xs text-slate-200"></textarea>
+      <div class="flex flex-wrap gap-2 pt-2 border-t border-white/10">
+        <button type="button" id="exportQuestionsBtn" class="px-3 py-1.5 rounded-xl bg-white/15 text-xs font-semibold">Export questions.json</button>
+        <label class="px-3 py-1.5 rounded-xl border border-white/20 text-xs font-semibold cursor-pointer">Import JSON<input id="importQuestionsInput" type="file" accept="application/json" class="hidden" /></label>
       </div>
     </div>
   </div>
 
-  <!-- ADMIN REGISTRATION REQUESTS / NOTIFICATIONS MODAL -->
-  <div id="requestsModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-2xl editorial-card rounded-3xl p-6 sm:p-7 space-y-4 max-h-[85vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-white/10 pb-3">
-        <div>
-          <h3 class="font-serif text-2xl font-semibold text-white">User Registration Requests</h3>
-          <p class="text-xs text-slate-300">Approve or reject new user sign-up requests. After approving, export <code class="font-mono">auth.json</code> to sync across devices.</p>
-        </div>
-        <button type="button" id="closeRequestsModalBtn" class="px-3 py-1.5 rounded-xl bg-white/10 text-white text-xs font-semibold hover:bg-white/20">Close</button>
+  <div id="listModal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl editorial-card rounded-3xl p-6 space-y-3 max-h-[85vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b border-white/10 pb-2">
+        <h3 id="listModalTitle" class="font-serif text-xl font-semibold text-white"></h3>
+        <button type="button" id="closeListModalBtn" class="px-3 py-1 rounded-lg bg-white/10 text-xs">Close</button>
       </div>
-      <div id="requestsList" class="space-y-3"></div>
+      <div id="listModalBody" class="space-y-2.5"></div>
     </div>
   </div>
 
-  <!-- ADD SINGLE OR BULK QUESTIONS MODAL -->
-  <div id="addQuestionModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-2xl editorial-card rounded-3xl p-6 sm:p-7 space-y-4 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-white/10 pb-3">
-        <div>
-          <h3 class="font-serif text-2xl font-semibold text-white">Add Prelims Question(s)</h3>
-          <p class="text-xs text-slate-300">Add one question or bulk-import pipe-separated lines. Comment lines starting with <code class="font-mono">#</code> are ignored automatically.</p>
-        </div>
-        <button type="button" id="closeAddQuestionBtn" class="px-3 py-1.5 rounded-xl bg-white/10 text-white text-xs font-semibold hover:bg-white/20">Close</button>
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+    <div class="w-full max-w-lg editorial-card rounded-3xl p-6 space-y-3">
+      <div class="flex justify-between items-center border-b border-white/10 pb-2">
+        <h3 class="font-serif text-xl font-semibold text-white">Auth JSON &amp; Passwords</h3>
+        <button type="button" id="closeAuthModalBtn" class="px-3 py-1 rounded-lg bg-white/10 text-xs">Close</button>
       </div>
-      <form id="addQuestionForm" class="space-y-3">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="newQTarget" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Subject &amp; Sub-Subject</label>
-            <select id="newQTarget" class="w-full px-3.5 py-2.5 rounded-xl border border-white/15 bg-black/40 text-sm"></select>
-          </div>
-          <div>
-            <label for="newQFormat" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Format</label>
-            <select id="newQFormat" class="w-full px-3.5 py-2.5 rounded-xl border border-white/15 bg-black/40 text-sm">
-              <option value="Statement">Statement</option>
-              <option value="How Many">How Many</option>
-              <option value="MCQ">MCQ</option>
-            </select>
-          </div>
-        </div>
-        <div>
-          <label for="newQStem" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Question Stem</label>
-          <textarea id="newQStem" rows="2" placeholder="Enter a single question (or leave blank to use Bulk Import below)..." class="w-full px-3.5 py-2.5 rounded-xl border border-white/15 bg-black/40 text-sm"></textarea>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <input id="newQOptA" type="text" placeholder="Option 1 text" class="px-3.5 py-2 rounded-xl border border-white/15 bg-black/40 text-sm" />
-          <input id="newQOptB" type="text" placeholder="Option 2 text" class="px-3.5 py-2 rounded-xl border border-white/15 bg-black/40 text-sm" />
-          <input id="newQOptC" type="text" placeholder="Option 3 text" class="px-3.5 py-2 rounded-xl border border-white/15 bg-black/40 text-sm" />
-          <input id="newQOptD" type="text" placeholder="Option 4 text" class="px-3.5 py-2 rounded-xl border border-white/15 bg-black/40 text-sm" />
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="newQCorrectText" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Exact Correct Answer Text</label>
-            <input id="newQCorrectText" type="text" placeholder="Must match one option text above" class="w-full px-3.5 py-2.5 rounded-xl border border-white/15 bg-black/40 text-sm" />
-          </div>
-          <div>
-            <label for="newQExp" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Explanation</label>
-            <input id="newQExp" type="text" placeholder="Short explanation..." class="w-full px-3.5 py-2.5 rounded-xl border border-white/15 bg-black/40 text-sm" />
-          </div>
-        </div>
-        <div class="pt-2 border-t border-white/10">
-          <label for="bulkQInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">
-            Bulk Multiple Questions (1 per line: <code class="font-mono">Stem | Opt1 | Opt2 | Opt3 | Opt4 | CorrectText | Explanation</code>)
-          </label>
-          <textarea id="bulkQInput" rows="4" placeholder="Which river flows west? | Narmada | Godavari | Krishna | Mahanadi | Narmada | Narmada flows in a rift valley." class="w-full px-3.5 py-2.5 rounded-xl border border-white/15 bg-black/40 font-mono text-xs"></textarea>
-        </div>
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white font-semibold text-sm hover:bg-emerald-500 transition">Save Question(s) to Portal</button>
-      </form>
-      <div class="pt-3 border-t border-white/10 space-y-2.5">
-        <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-300">GitHub Cloud Sync (All Devices)</h4>
-        <ol class="text-[11px] text-slate-300 list-decimal pl-4 space-y-0.5">
-          <li>Add or bulk-import questions above.</li>
-          <li>Click <strong>Export questions.json</strong>.</li>
-          <li>Upload/commit <strong>questions.json</strong> to the same GitHub folder as <code>index.html</code>.</li>
-        </ol>
-        <div class="flex flex-wrap gap-2">
-          <button type="button" id="exportQuestionsBtn" class="px-4 py-2 rounded-xl bg-white/15 text-white text-xs font-semibold hover:bg-white/25 transition">Export questions.json</button>
-          <label class="px-4 py-2 rounded-xl border border-white/20 bg-black/30 text-white text-xs font-semibold cursor-pointer hover:bg-white/10 transition">
-            Import JSON
-            <input id="importQuestionsInput" type="file" accept="application/json" class="hidden" />
-          </label>
-        </div>
+      <div class="flex gap-2">
+        <button type="button" id="exportAuthBtn" class="px-3 py-1.5 rounded-xl bg-white/15 text-xs font-semibold">Export auth.json</button>
+        <label class="px-3 py-1.5 rounded-xl border border-white/20 text-xs font-semibold cursor-pointer">Import JSON<input id="importAuthInput" type="file" accept="application/json" class="hidden" /></label>
       </div>
+      <textarea id="authJsonPreview" rows="6" readonly class="w-full p-3 rounded-xl bg-black/50 font-mono text-xs"></textarea>
     </div>
   </div>
 
-  <!-- MISTAKEBOOK MODAL -->
-  <div id="mistakebookModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-3xl editorial-card rounded-3xl p-6 sm:p-7 space-y-4 max-h-[85vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-white/10 pb-3">
-        <div>
-          <h3 id="mistakebookTitle" class="font-serif text-2xl font-semibold text-white">Subject Mistakebook</h3>
-          <p class="text-xs text-slate-300">Repractice wrong questions. Getting one right moves it straight to the Revision queue.</p>
-        </div>
-        <button type="button" id="closeMistakebookBtn" class="px-3 py-1.5 rounded-xl bg-white/10 text-white text-xs font-semibold hover:bg-white/20">Close</button>
-      </div>
-      <div id="mistakeReasonFilters" class="flex flex-wrap gap-1.5">
-        <button type="button" data-reason-filter="all" class="reason-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-white/20 text-white">All Reasons</button>
-        <button type="button" data-reason-filter="Recalling issue" class="reason-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-white/5 border border-white/15 text-slate-200">Recalling issue</button>
-        <button type="button" data-reason-filter="Source issue" class="reason-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-white/5 border border-white/15 text-slate-200">Source issue</button>
-        <button type="button" data-reason-filter="Reading issue" class="reason-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-white/5 border border-white/15 text-slate-200">Reading issue</button>
-        <button type="button" data-reason-filter="Application/focus" class="reason-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-white/5 border border-white/15 text-slate-200">Application/focus</button>
-      </div>
-      <div id="mistakebookContent" class="space-y-4"></div>
-    </div>
-  </div>
-
-  <!-- REVISION QUEUE MODAL -->
-  <div id="revisionModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-3xl editorial-card rounded-3xl p-6 sm:p-7 space-y-4 max-h-[85vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-white/10 pb-3">
-        <div>
-          <h3 id="revisionTitle" class="font-serif text-2xl font-semibold text-white">Needs Revision Queue</h3>
-          <p class="text-xs text-slate-300">Questions you previously got wrong and answered correctly on repractice.</p>
-        </div>
-        <button type="button" id="closeRevisionBtn" class="px-3 py-1.5 rounded-xl bg-white/10 text-white text-xs font-semibold hover:bg-white/20">Close</button>
-      </div>
-      <div id="revisionContent" class="space-y-3"></div>
-    </div>
-  </div>
-
-  <!-- STRENGTH & PRIORITY MODAL -->
-  <div id="strengthModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-3xl editorial-card rounded-3xl p-6 sm:p-7 space-y-4 max-h-[85vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-white/10 pb-3">
-        <div>
-          <h3 class="font-serif text-2xl font-semibold text-white">Strength &amp; Priority Analysis</h3>
-          <p class="text-xs text-slate-300">Linked directly to every subject's mistakes and original sub-subject position.</p>
-        </div>
-        <button type="button" id="closeStrengthBtn" class="px-3 py-1.5 rounded-xl bg-white/10 text-white text-xs font-semibold hover:bg-white/20">Close</button>
-      </div>
-      <div id="strengthContent" class="space-y-3"></div>
-    </div>
-  </div>
-
-  <!-- FULL-SCREEN 100Q BOOKLET + OMR EXAM OVERLAY -->
+  <!-- 100Q OMR OVERLAY -->
   <div id="omrMockOverlay" class="hidden fixed inset-0 z-[90] bg-[#EEF2F6] text-slate-900 flex flex-col">
-    <div id="omrHeaderBar" class="bg-[#0F172A] text-white px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 shrink-0">
-      <div class="flex items-center gap-3 min-w-0">
-        <span class="px-2 py-0.5 rounded bg-orange-500 text-white text-[10px] font-semibold uppercase tracking-wider shrink-0">Series A</span>
-        <h2 class="font-serif text-base sm:text-lg font-semibold truncate">Pailot Prelims Tech Portal — Full Mock Test Booklet &amp; OMR</h2>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <div id="omrTimerBox" class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 font-mono text-sm font-semibold text-amber-300">2:00:00</div>
-        <button type="button" id="omrPauseBtn" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold transition">Pause</button>
-        <button type="button" id="omrPrintBtn" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold transition">Print Paper</button>
-        <button type="button" id="omrExitBtn" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold transition">Exit Full Screen</button>
-        <button type="button" id="omrSubmitTopBtn" class="px-3.5 py-1.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-white text-xs font-semibold transition">Submit</button>
+    <div id="omrHeaderBar" class="bg-[#0F172A] text-white px-4 py-3 flex items-center justify-between gap-2">
+      <h2 id="omrHeading" class="font-serif text-base font-semibold truncate">100Q OMR Sheet</h2>
+      <div class="flex gap-2">
+        <button type="button" id="omrEvaluateBtn" class="px-3 py-1.5 rounded-xl bg-orange-500 text-xs font-semibold">Evaluate</button>
+        <button type="button" id="omrExitBtn" class="px-3 py-1.5 rounded-xl bg-white/15 text-xs font-semibold">Close</button>
       </div>
     </div>
-    <div class="flex-1 flex flex-col lg:flex-row min-h-0 overflow-hidden">
-      <div id="omrLeftPane" class="flex-1 flex flex-col min-w-0 min-h-0 bg-[#F4F6F9]">
-        <div class="px-4 sm:px-6 py-2.5 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
-          <div class="flex items-center gap-2 text-xs font-semibold text-slate-700">
-            <span>Booklet View:</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px]">English (UPSC Style)</span>
-          </div>
-          <div class="flex items-center gap-1.5 text-xs">
-            <span class="text-slate-600 font-medium mr-1">Qs/Pg:</span>
-            <button type="button" data-qpp="4" class="omr-qpp-btn px-2.5 py-1 rounded-lg border border-slate-300 font-semibold text-slate-700">4</button>
-            <button type="button" data-qpp="6" class="omr-qpp-btn px-2.5 py-1 rounded-lg border border-slate-300 font-semibold text-slate-700">6</button>
-            <button type="button" data-qpp="8" class="omr-qpp-btn px-2.5 py-1 rounded-lg border bg-slate-900 text-white font-semibold">8</button>
-          </div>
-        </div>
-        <div class="flex-1 overflow-y-auto subtle-scroll p-4 sm:p-6">
-          <div class="max-w-4xl mx-auto bg-white border-2 border-[#2C2A29] shadow-sm p-5 sm:p-7 space-y-5">
-            <div class="border-b-2 border-[#2C2A29] pb-4 flex flex-wrap items-start justify-between gap-4">
-              <div>
-                <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-neutral-600">Union Public Service Commission (Practice)</p>
-                <h3 class="font-serif text-xl sm:text-2xl font-bold text-black mt-0.5">General Studies — Paper I (Mock Test 01)</h3>
-                <div class="mt-2 flex flex-wrap items-center gap-4 text-xs font-sans text-neutral-700">
-                  <span><strong>CANDIDATE:</strong> <span id="omrCandidateName">Aspirant</span></span>
-                  <span><strong>FM:</strong> 200</span>
-                  <span><strong>NEGATIVE:</strong> −0.66</span>
-                </div>
-              </div>
-              <div class="flex items-center gap-3 shrink-0">
-                <div class="border-2 border-[#2C2A29] px-3 py-1.5 text-center">
-                  <p class="text-[9px] font-bold uppercase tracking-wider text-neutral-600">Series</p>
-                  <p class="font-serif text-xl font-bold text-black leading-none">A</p>
-                </div>
-                <div class="text-right text-[11px] font-mono text-neutral-600">
-                  <p>UPSC-GS-01</p>
-                  <p id="omrPageReadout">Page 1 / 1</p>
-                </div>
-              </div>
-            </div>
-            <div id="omrBookletQuestions" class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6"></div>
-          </div>
-        </div>
-        <div id="omrFooterBar" class="px-4 sm:px-6 py-2.5 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
-          <button type="button" id="omrPrevPageBtn" class="px-3.5 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-800 hover:bg-slate-100 transition">← Prev Page</button>
-          <div id="omrPageButtons" class="flex flex-wrap items-center justify-center gap-1"></div>
-          <button type="button" id="omrNextPageBtn" class="px-3.5 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition">Next Page →</button>
-        </div>
-      </div>
-      <aside id="omrRightPane" class="w-full lg:w-[370px] xl:w-[400px] bg-white border-t lg:border-t-0 lg:border-l border-slate-200 flex flex-col shrink-0 max-h-[42vh] lg:max-h-none">
-        <div class="p-4 border-b border-slate-200 space-y-2.5 shrink-0">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">UPSC Prelims</p>
-              <h3 class="font-serif text-lg font-bold text-slate-900 leading-tight">OMR Answer Sheet</h3>
-            </div>
-            <div class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-bold">SET A</div>
-          </div>
-          <div class="flex items-center justify-between text-xs font-medium text-slate-700">
-            <span>Marked: <strong id="omrMarkedCount" class="text-slate-900">0</strong> · Blank: <strong id="omrBlankCount" class="text-slate-900">0</strong></span>
-            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
-              <input type="checkbox" id="omrLockToggle" class="rounded accent-slate-900" />
-              <span class="text-[11px] font-semibold">Confirm lock</span>
-            </label>
-          </div>
-          <div class="h-1.5 rounded-full bg-slate-200 overflow-hidden">
-            <div id="omrProgressBar" class="h-full bg-slate-900 rounded-full transition-all duration-200" style="width:0%"></div>
-          </div>
-          <p class="text-[10px] text-slate-500 leading-snug">Click a bubble or booklet option to sync both sides. Enable <strong>Confirm lock</strong> for permanent bubbles.</p>
-        </div>
-        <div class="flex-1 overflow-y-auto subtle-scroll p-3">
-          <div id="omrBubbleGrid" class="grid grid-cols-2 gap-2.5"></div>
-        </div>
-        <div class="p-3.5 border-t border-slate-200 bg-slate-50 shrink-0">
-          <button type="button" id="omrEvaluateBtn" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition">Finish &amp; Evaluate OMR</button>
-        </div>
-      </aside>
+    <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-0">
+      <div class="lg:col-span-7 p-4 overflow-y-auto space-y-3" id="omrPaperPane"></div>
+      <div class="lg:col-span-5 bg-white border-l border-slate-200 p-4 overflow-y-auto grid grid-cols-2 gap-2" id="omrBubblePane"></div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEYS = {
+    const K = {
       AUTH: 'upsc_portal_auth_v1',
-      PENDING_USERS: 'upsc_portal_pending_users_v1',
-      ATTEMPTS: 'upsc_prelims_attempts_v1',
+      PEND: 'upsc_portal_pending_users_v1',
+      ATT: 'upsc_prelims_attempts_v1',
       CUSTOM_QS: 'upsc_prelims_custom_qs_v1',
       NOTES: 'upsc_portal_notes_v1',
-      RESULTS: 'upsc_prelims_results_v1',
+      MOCKS: 'upsc_prelims_mock_rooms_v1',
       SESSION: 'upsc_portal_session_v1',
-      LOCAL_BG: 'upsc_portal_local_bg_v1'
+      THEME: 'upsc_portal_theme_v1'
     };
 
     const SUBJECT_PORTALS = [
-      {
-        id: 'current-events', paper: 'gs1', paperLabel: 'GS Paper I', title: '1. Current Events', weightage: '15–22 Qs',
-        subPortals: [
-          { id: 'ce-schemes', name: 'National Schemes & Policy', note: 'Focus on nodal ministries, eligibility criteria, and statutory backing.', questions: [
-            { id: 'ce1', format: 'How Many', stem: 'How many of the following statements about flagship Indian welfare/infrastructure missions are accurate? (1) CSS shares funding with states. (2) Cabinet approval creates a statutory authority. (3) DBT targets leakage reduction.', options: ['Only one', 'Only two', 'All three', 'None'], answer: 'Only two', explanation: 'Statements 1 and 3 are accurate; statutory authorities require an Act.' },
-            { id: 'ce2', format: 'Statement', stem: 'Consider: I. PM Gati Shakti integrates multimodal connectivity. II. NITI Aayog drafts Finance Bills.', options: ['I only', 'II only', 'Both I and II', 'Neither I nor II'], answer: 'I only', explanation: 'Finance Bills are prepared by the Department of Economic Affairs.' }
-          ]},
-          { id: 'ce-ir', name: 'International Relations & Groupings', note: 'Track mandates, headquarters, and strategic corridors.', questions: [
-            { id: 'ce3', format: 'Statement', stem: 'I. Quad includes India, US, Japan, Australia. II. BRICS+ is the UNSC P5 veto bloc.', options: ['I only', 'II only', 'Both I and II', 'Neither I nor II'], answer: 'I only', explanation: 'Quad is the Indo-Pacific grouping; P5 are the permanent UNSC veto members.' }
-          ]}
-        ]
-      },
-      {
-        id: 'history-culture', paper: 'gs1', paperLabel: 'GS Paper I', title: '2. History & Art/Culture', weightage: '14–18 Qs',
-        subPortals: [
-          { id: 'hc-ancient', name: 'Ancient & Art/Culture', note: 'Temple styles, inscriptions, Buddhist/Jain councils, and Harappan sites.', questions: [
-            { id: 'hc1', format: 'How Many', stem: 'How many are Nagara temple features? (1) Curvilinear shikhara (2) Gopuram gateways (3) Garbhagriha.', options: ['Only one', 'Only two', 'All three', 'None'], answer: 'Only two', explanation: 'Gopurams are characteristic of Dravida architecture.' }
-          ]},
-          { id: 'hc-modern', name: 'Modern National Movement', note: 'Acts, sessions, peasant movements, and constitutional milestones.', questions: [
-            { id: 'hc2', format: 'Statement', stem: 'GoI Act 1935: I. Provincial autonomy. II. All-India Federation entered full operation.', options: ['I only', 'II only', 'Both I and II', 'Neither I nor II'], answer: 'I only', explanation: 'The proposed federation never materialized.' }
-          ]}
-        ]
-      },
-      {
-        id: 'geography', paper: 'gs1', paperLabel: 'GS Paper I', title: '3. Geography', weightage: '10–15 Qs',
-        subPortals: [
-          { id: 'geo-geomorphology', name: 'World: Geomorphology', note: 'Plate tectonics, landforms, volcanism, earthquakes, and weathering.', questions: [
-            { id: 'gg1', format: 'Statement', stem: 'I. Mid-oceanic ridges are divergent boundaries. II. Deep-focus quakes occur only on transform faults.', options: ['I only', 'II only', 'Both I and II', 'Neither I nor II'], answer: 'I only', explanation: 'Deep-focus earthquakes occur along convergent subduction zones.' }
-          ]},
-          { id: 'geo-climatology', name: 'World: Climatology', note: 'Atmospheric circulation, jet streams, cyclones, ENSO, and Koppen belts.', questions: [
-            { id: 'gc1', format: 'How Many', stem: 'Conditions favoring tropical cyclones: (1) SST > ~26.5°C (2) Strong vertical wind shear (3) Coriolis force.', options: ['Only one', 'Only two', 'All three', 'None'], answer: 'Only two', explanation: 'Strong vertical wind shear disrupts cyclone formation.' }
-          ]},
-          { id: 'geo-oceanography', name: 'World: Oceanography', note: 'Ocean currents, salinity, upwelling zones, and trenches.', questions: [
-            { id: 'go1', format: 'Statement', stem: 'Cold ocean currents: I. Humboldt Current. II. Gulf Stream.', options: ['I only', 'II only', 'Both I and II', 'Neither I nor II'], answer: 'I only', explanation: 'Gulf Stream is a warm current.' }
-          ]},
-          { id: 'geo-indian', name: 'Indian Geography', note: 'Himalayas, drainage systems, soils, monsoons, and passes.', questions: [
-            { id: 'gi1', format: 'Statement', stem: 'I. Narmada flows westward in a rift valley. II. Godavari deltas on the west coast.', options: ['I only', 'II only', 'Both I and II', 'Neither I nor II'], answer: 'I only', explanation: 'Godavari drains east into the Bay of Bengal.' }
-          ]},
-          { id: 'geo-human-econ', name: 'Human & Economic Geography', note: 'Mineral belts, cropping patterns, migration, and industrial corridors.', questions: [
-            { id: 'gh1', format: 'How Many', stem: 'Kharif crops in India: (1) Paddy (2) Wheat (3) Cotton.', options: ['Only one', 'Only two', 'All three', 'None'], answer: 'Only two', explanation: 'Wheat is a Rabi crop.' }
-          ]}
-        ]
-      },
-      {
-        id: 'polity-governance', paper: 'gs1', paperLabel: 'GS Paper I', title: '4. Polity & Governance', weightage: '15–20 Qs',
-        subPortals: [
-          { id: 'pol-rights', name: 'Fundamental Rights & DPSP', note: 'Articles 12–51, writs, amendments, and judicial review.', questions: [
-            { id: 'pr1', format: 'Statement', stem: 'I. Habeas corpus lies against state and private persons. II. Art. 32 enforces Fundamental Rights.', options: ['I only', 'II only', 'Both I and II', 'Neither I nor II'], answer: 'Both I and II', explanation: 'Both statements are accurate.' }
-          ]},
-          { id: 'pol-institutions', name: 'Parliament, Judiciary & Bodies', note: 'Legislative procedures, federalism, and constitutional/statutory commissions.', questions: [
-            { id: 'pi1', format: 'How Many', stem: 'Constitutional bodies: (1) ECI (2) Finance Commission (3) NITI Aayog.', options: ['Only one', 'Only two', 'All three', 'None'], answer: 'Only two', explanation: 'NITI Aayog is an executive body.' }
-          ]}
-        ]
-      },
-      {
-        id: 'economy-social', paper: 'gs1', paperLabel: 'GS Paper I', title: '5. Economy & Social Development', weightage: '14–18 Qs',
-        subPortals: [
-          { id: 'eco-monetary', name: 'Monetary Policy & Banking', note: 'RBI MPC, repo/CRR/SLR, inflation targeting, and credit instruments.', questions: [
-            { id: 'em1', format: 'Statement', stem: 'Higher CRR: I. Higher reserves with RBI. II. Money multiplier expands.', options: ['I only', 'II only', 'Both I and II', 'Neither I nor II'], answer: 'I only', explanation: 'Higher CRR contracts the money multiplier.' }
-          ]},
-          { id: 'eco-fiscal-ext', name: 'Fiscal, Trade & Inclusion', note: 'Deficits, BoP, capital account convertibility, and demographics.', questions: [
-            { id: 'ef1', format: 'How Many', stem: 'BoP Current Account items: (1) Merchandise trade (2) Remittances (3) FDI equity.', options: ['Only one', 'Only two', 'All three', 'None'], answer: 'Only two', explanation: 'FDI sits in the Capital/Financial Account.' }
-          ]}
-        ]
-      },
-      {
-        id: 'environment-ecology', paper: 'gs1', paperLabel: 'GS Paper I', title: '6. Environment & Ecology', weightage: '12–17 Qs',
-        subPortals: [
-          { id: 'env-biodiversity', name: 'Biodiversity & Protected Areas', note: 'Ecological pyramids, trophic transfer, species habitats, and reserves.', questions: [
-            { id: 'eb1', format: 'Statement', stem: 'Terrestrial ecosystems: I. Biomass pyramids upright. II. Energy flow unidirectional.', options: ['I only', 'II only', 'Both I and II', 'Neither I nor II'], answer: 'Both I and II', explanation: 'Both statements are accurate.' }
-          ]},
-          { id: 'env-conventions', name: 'Climate Conventions & Acts', note: 'UNFCCC, CBD, Ramsar, CITES, and Indian environmental legislation.', questions: [
-            { id: 'ec1', format: 'How Many', stem: 'Biodiversity/wetland treaties: (1) Ramsar (2) Cartagena (3) Basel.', options: ['Only one', 'Only two', 'All three', 'None'], answer: 'Only two', explanation: 'Basel governs hazardous waste.' }
-          ]}
-        ]
-      },
-      {
-        id: 'science-tech', paper: 'gs1', paperLabel: 'GS Paper I', title: '7. General Science & Tech', weightage: '10–14 Qs',
-        subPortals: [
-          { id: 'st-biotech', name: 'Biotech & Health', note: 'CRISPR, mRNA platforms, stem cells, immunity, and diagnostics.', questions: [
-            { id: 'stb1', format: 'Statement', stem: 'mRNA vaccines: I. Encode target antigen. II. Integrate into host DNA.', options: ['I only', 'II only', 'Both I and II', 'Neither I nor II'], answer: 'I only', explanation: 'mRNA does not alter genomic DNA.' }
-          ]},
-          { id: 'st-space-it', name: 'Space, Defence & Emerging Tech', note: 'Orbits, launch vehicles, quantum/AI basics, and semiconductors.', questions: [
-            { id: 'sts1', format: 'How Many', stem: 'Lagrange points: (1) Gravity balances centrifugal force (2) L1 allows solar viewing.', options: ['Only one', 'Only two', 'All three', 'None'], answer: 'Only two', explanation: 'Both statements hold.' }
-          ]}
-        ]
-      },
-      {
-        id: 'csat', paper: 'csat', paperLabel: 'CSAT (Paper II)', title: 'CSAT — Qualifying Drills', weightage: '80 Qs · 33% Cutoff',
-        subPortals: [
-          { id: 'csat-rc-logic', name: 'RC & Analytical Reasoning', note: 'Inference precision and assumption filtering without outside knowledge.', questions: [
-            { id: 'cr1', format: 'Statement', stem: 'Passage: "Transit expands only when bus lanes are protected." Logical corollary?', options: ['Protected lanes are necessary', 'Cars must be banned', 'Metro cannot help', 'Fares must stop'], answer: 'Protected lanes are necessary', explanation: 'Necessary condition directly follows.' }
-          ]},
-          { id: 'csat-numeracy', name: 'Numeracy & Data Interpretation', note: 'Ratios, percentages, number theory, and time-speed accuracy.', questions: [
-            { id: 'cn1', format: 'MCQ', stem: '25% above 66 qualifying marks on CSAT is?', options: ['82.5', '79.2', '66.0', '90.0'], answer: '82.5', explanation: '66 × 1.25 = 82.5.' }
-          ]}
-        ]
-      }
+      { id: 'current-events', paper: 'gs1', paperLabel: 'GS I', title: '1. Current Events', subPortals: [{ id: 'ce-1', name: 'Schemes & IR', questions: [
+        { id: 'ce1', stem: 'CSS shares funding with states and DBT targets leakage reduction.', options: ['Accurate', 'Inaccurate'], answer: 'Accurate', explanation: 'Core scheme mechanics.' }
+      ]}] },
+      { id: 'history-culture', paper: 'gs1', paperLabel: 'GS I', title: '2. History & Culture', subPortals: [{ id: 'hc-1', name: 'Ancient & Modern', questions: [
+        { id: 'hc1', stem: 'Gopuram gateways are characteristic of Nagara architecture.', options: ['True', 'False'], answer: 'False', explanation: 'Gopurams belong to Dravida architecture.' }
+      ]}] },
+      { id: 'geography', paper: 'gs1', paperLabel: 'GS I', title: '3. Geography', subPortals: [{ id: 'geo-1', name: 'Indian & World', questions: [
+        { id: 'g1', stem: 'Narmada flows westward in a rift valley.', options: ['True', 'False'], answer: 'True', explanation: 'Rift valley drainage.' },
+        { id: 'g2', stem: 'Humboldt Current is a warm ocean current.', options: ['True', 'False'], answer: 'False', explanation: 'Humboldt is a cold current.' }
+      ]}] },
+      { id: 'polity-governance', paper: 'gs1', paperLabel: 'GS I', title: '4. Polity & Governance', subPortals: [{ id: 'pol-1', name: 'Rights & Bodies', questions: [
+        { id: 'p1', stem: 'Article 32 enforces Fundamental Rights.', options: ['True', 'False'], answer: 'True', explanation: 'Constitutional remedies.' }
+      ]}] },
+      { id: 'economy-social', paper: 'gs1', paperLabel: 'GS I', title: '5. Economy', subPortals: [{ id: 'eco-1', name: 'Monetary & Fiscal', questions: [
+        { id: 'e1', stem: 'Higher CRR expands the money multiplier.', options: ['True', 'False'], answer: 'False', explanation: 'Higher CRR contracts credit.' }
+      ]}] },
+      { id: 'environment-ecology', paper: 'gs1', paperLabel: 'GS I', title: '6. Environment', subPortals: [{ id: 'env-1', name: 'Biodiversity', questions: [
+        { id: 'en1', stem: 'Energy flow in terrestrial ecosystems is unidirectional.', options: ['True', 'False'], answer: 'True', explanation: 'Lindeman law.' }
+      ]}] },
+      { id: 'science-tech', paper: 'gs1', paperLabel: 'GS I', title: '7. Science & Tech', subPortals: [{ id: 'st-1', name: 'Biotech & Space', questions: [
+        { id: 'st1', stem: 'mRNA vaccines integrate into host genomic DNA.', options: ['True', 'False'], answer: 'False', explanation: 'mRNA does not alter DNA.' }
+      ]}] },
+      { id: 'csat', paper: 'csat', paperLabel: 'CSAT', title: 'CSAT (Paper II)', subPortals: [{ id: 'cs-1', name: 'RC & Numeracy', questions: [
+        { id: 'c1', stem: '25% above 66 qualifying marks is 82.5.', options: ['True', 'False'], answer: 'True', explanation: '66 × 1.25 = 82.5.' }
+      ]}] }
     ];
 
-    async function sha256(text) {
-      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
-    }
+    let session = null, activeFilter = 'all', activeSubjectId = 'geography', activeSubId = 'geo-1', inRoom = false, qIdx = 0;
+    let practiceCount = 10, secLeft = 720, timerId = null, activeMockId = null, mockTab = 'paper', omrSourceMockId = null;
 
-    function showToast(msg, tone = 'info') {
-      const colors = { info: 'bg-slate-800/95 border border-white/15 text-white', success: 'bg-emerald-600 text-white', error: 'bg-rose-600 text-white' };
+    const sha = async t => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))).map(b => b.toString(16).padStart(2, '0')).join('');
+    const sk = b => `${b}_${session?.username || 'anon'}`;
+    const toast = (m, tone = 'info') => {
+      const cls = tone === 'success' ? 'bg-emerald-600' : tone === 'error' ? 'bg-rose-600' : 'bg-slate-800';
       const el = document.createElement('div');
-      el.className = `px-4 py-3 rounded-2xl shadow-lg text-sm font-medium pointer-events-auto ${colors[tone] || colors.info}`;
-      el.textContent = msg;
-      document.getElementById('toastContainer').appendChild(el);
-      setTimeout(() => el.remove(), 3400);
+      el.className = `px-4 py-2.5 rounded-2xl text-white text-xs font-semibold shadow-lg pointer-events-auto ${cls}`;
+      el.textContent = m; toastContainer.appendChild(el); setTimeout(() => el.remove(), 3000);
+    };
+    const getAuth = () => JSON.parse(localStorage.getItem(K.AUTH) || 'null');
+    const getPend = () => JSON.parse(localStorage.getItem(K.PEND) || '[]');
+    const getCustomQs = () => JSON.parse(localStorage.getItem(K.CUSTOM_QS) || '{}');
+    const getAtt = () => JSON.parse(localStorage.getItem(sk(K.ATT)) || '{}');
+    const saveAtt = v => localStorage.setItem(sk(K.ATT), JSON.stringify(v));
+    const getNotes = () => JSON.parse(localStorage.getItem(K.NOTES) || '[]');
+    const getMocks = () => JSON.parse(localStorage.getItem(sk(K.MOCKS)) || '[]');
+    const saveMocks = v => localStorage.setItem(sk(K.MOCKS), JSON.stringify(v));
+    const subQs = sp => [...sp.questions, ...(getCustomQs()[sp.id] || [])];
+    const subjObj = () => SUBJECT_PORTALS.find(s => s.id === activeSubjectId) || SUBJECT_PORTALS[0];
+    const subObj = () => subjObj().subPortals.find(sp => sp.id === activeSubId) || subjObj().subPortals[0];
+    const fmt = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+
+    async function seedAuth() {
+      if (getAuth()) return;
+      localStorage.setItem(K.AUTH, JSON.stringify({ users: {
+        admin: { username: 'admin', role: 'admin', label: 'Admin (You)', hash: await sha('upsc@admin'), grantedAt: 'Owner' },
+        friend: { username: 'friend', role: 'user', label: 'Friend', hash: await sha('upsc@friend'), grantedAt: 'Seeded' }
+      }}));
     }
 
-    function syncOnlineGate() {
-      document.getElementById('offlineOverlay').classList.toggle('hidden', navigator.onLine);
+    function applyTheme(m) {
+      document.body.classList.toggle('light-mode', m === 'light');
+      themeToggleBtn.textContent = m === 'light' ? 'Dark Mode' : 'Light Mode';
+      localStorage.setItem(K.THEME, m);
     }
 
-    function applyLocalBgPhoto(customDataUrl = null) {
-      const dataUrl = customDataUrl || localStorage.getItem(STORAGE_KEYS.LOCAL_BG);
-      if (!dataUrl) return;
-      ['ambientBgPhoto', 'loginBgPhoto'].forEach((id) => {
-        const img = document.getElementById(id);
-        if (img) { img.src = dataUrl; img.style.display = 'block'; }
-      });
-    }
-
-    async function ensureDefaultAuth() {
-      try {
-        const res = await fetch('./auth.json', { cache: 'no-store' });
-        if (res.ok) {
-          const remote = await res.json();
-          if (remote?.users?.admin?.hash) {
-            localStorage.setItem(STORAGE_KEYS.AUTH, JSON.stringify(remote));
-            return remote;
-          }
-        }
-      } catch {}
-      const existing = localStorage.getItem(STORAGE_KEYS.AUTH);
-      if (existing) { try { return JSON.parse(existing); } catch {} }
-      const seeded = {
-        version: 1,
-        users: {
-          admin: { username: 'admin', role: 'admin', label: 'Admin (You)', hash: await sha256('upsc@admin') },
-          friend: { username: 'friend', role: 'user', label: 'Friend', hash: await sha256('upsc@friend') }
-        }
-      };
-      localStorage.setItem(STORAGE_KEYS.AUTH, JSON.stringify(seeded));
-      return seeded;
-    }
-
-    async function loadRemoteQuestions() {
-      try {
-        const res = await fetch('./questions.json', { cache: 'no-store' });
-        if (!res.ok) return;
-        const remote = await res.json();
-        if (!remote || typeof remote !== 'object') return;
-        const local = getCustomQuestions();
-        const merged = { ...local };
-        Object.keys(remote).forEach((subId) => {
-          const remoteList = Array.isArray(remote[subId]) ? remote[subId] : [];
-          const localList = Array.isArray(local[subId]) ? local[subId] : [];
-          const seen = new Set(remoteList.map((q) => q.id));
-          merged[subId] = [...remoteList, ...localList.filter((q) => !seen.has(q.id))];
-        });
-        localStorage.setItem(STORAGE_KEYS.CUSTOM_QS, JSON.stringify(merged));
-      } catch {}
-    }
-
-    let currentSession = null, activeFilter = 'all', activeSubjectId = SUBJECT_PORTALS[2].id, activeSubId = SUBJECT_PORTALS[2].subPortals[0].id;
-    let activeQuestionIndex = 0, optionOrderMap = {}, timerSeconds = 72, timerInterval = null, activeReasonFilter = 'all';
-    let randomMockPool = null, practiceLimit = 'all';
-    let inSubjectRoom = false;
-    let mistakeScopeSubjectId = null, revisionScopeSubjectId = null;
-    let roomTestMode = 'practice', examSubmitted = false, examResponses = {};
-    let inMistakeRoom = false, mrActiveTab = 'practice', mrSubjectFilter = 'all';
-
-    function getScopedKey(base) {
-      const uname = currentSession?.username || 'anonymous';
-      return `${base}_${uname}`;
-    }
-    function getCustomQuestions() { try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_QS)) || {}; } catch { return {}; } }
-    function getQuestionsForSub(sub) { return [...sub.questions, ...(getCustomQuestions()[sub.id] || [])]; }
-    function getAttempts() { try { return JSON.parse(localStorage.getItem(getScopedKey(STORAGE_KEYS.ATTEMPTS))) || {}; } catch { return {}; } }
-    function saveAttempts(a) { localStorage.setItem(getScopedKey(STORAGE_KEYS.ATTEMPTS), JSON.stringify(a)); }
-    function getResults() { try { return JSON.parse(localStorage.getItem(getScopedKey(STORAGE_KEYS.RESULTS))) || []; } catch { return []; } }
-    function saveResults(r) { localStorage.setItem(getScopedKey(STORAGE_KEYS.RESULTS), JSON.stringify(r)); }
-    function getNotes() { try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.NOTES)) || []; } catch { return []; } }
-    function saveNotes(n) { localStorage.setItem(STORAGE_KEYS.NOTES, JSON.stringify(n)); }
-    function getPendingUsers() { try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.PENDING_USERS)) || []; } catch { return []; } }
-    function savePendingUsers(list) { localStorage.setItem(STORAGE_KEYS.PENDING_USERS, JSON.stringify(list)); updatePendingReqBadge(); }
-    function updatePendingReqBadge() {
-      const el = document.getElementById('pendingReqCountBadge');
-      if (el) el.textContent = getPendingUsers().length;
-    }
-
-    function getActiveSubject() { return SUBJECT_PORTALS.find((s) => s.id === activeSubjectId) || SUBJECT_PORTALS[0]; }
-    function getActiveSubPortal(subject) { return subject.subPortals.find((sp) => sp.id === activeSubId) || subject.subPortals[0]; }
-
-    function formatTime(totalSecs) {
-      const hrs = Math.floor(totalSecs / 3600);
-      const mins = String(Math.floor((totalSecs % 3600) / 60)).padStart(2, '0');
-      const secs = String(totalSecs % 60).padStart(2, '0');
-      return hrs > 0 ? `${hrs}:${mins}:${secs}` : `${mins}:${secs}`;
-    }
-
-    function calcMarks(correct, wrong) {
-      return Number(((correct * 2) - (wrong * (2 / 3))).toFixed(2));
-    }
-
-    function renderLiveSidebar() {
-      const attempts = getAttempts();
-      const subj = getActiveSubject();
-      const pool = randomMockPool ? randomMockPool : subj.subPortals.flatMap((sp) => getQuestionsForSub(sp));
-      const limitedPool = practiceLimit === 'all' ? pool : pool.slice(0, Number(practiceLimit));
-      let done = 0, right = 0, wrong = 0;
-      limitedPool.forEach((q) => {
-        const r = attempts[q.id];
-        if (!r) return;
-        done += 1;
-        if (r.correct) right += 1; else wrong += 1;
-      });
-      const acc = done ? Math.round((right / done) * 100) : 0;
-      document.getElementById('liveScopeLabel').textContent = randomMockPool ? '100Q Mixed Random Mock' : `${subj.title} (isolated)`;
-      document.getElementById('liveNetMarks').textContent = calcMarks(right, wrong).toFixed(2);
-      document.getElementById('liveDone').textContent = `${done}/${limitedPool.length}`;
-      document.getElementById('liveRight').textContent = right;
-      document.getElementById('liveWrong').textContent = wrong;
-      document.getElementById('liveAccPct').textContent = `${acc}%`;
-      document.getElementById('liveAccBar').style.width = `${acc}%`;
-
-      document.getElementById('separateSubjectMarksList').innerHTML = SUBJECT_PORTALS.map((s) => {
-        let sc = 0, sw = 0;
-        s.subPortals.forEach((sp) => getQuestionsForSub(sp).forEach((q) => {
-          const r = attempts[q.id];
-          if (!r) return;
-          if (r.correct) sc += 1; else sw += 1;
-        }));
-        const sMarks = calcMarks(sc, sw).toFixed(2);
-        return `<div class="flex items-center justify-between text-[11px] px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10">
-          <span class="truncate font-medium text-slate-200">${s.title}</span>
-          <span class="font-mono font-semibold ${sc + sw ? 'text-white' : 'text-slate-400'}">${sMarks}</span>
-        </div>`;
-      }).join('');
-    }
-
-    function recordSubmittedResult(label = 'Current Session') {
-      const attempts = getAttempts();
-      const subj = getActiveSubject();
-      const pool = randomMockPool ? randomMockPool : subj.subPortals.flatMap((sp) => getQuestionsForSub(sp));
-      const limitedPool = practiceLimit === 'all' ? pool : pool.slice(0, Number(practiceLimit));
-      let correct = 0, wrong = 0;
-      if (roomTestMode === 'exam') {
-        limitedPool.forEach((q) => {
-          const chosen = examResponses[q.id];
-          if (!chosen) return;
-          const isCorrect = chosen === q.answer;
-          if (isCorrect) correct += 1; else wrong += 1;
-          const prev = attempts[q.id];
-          const status = isCorrect ? (prev?.status === 'mistake' || prev?.status === 'revision' ? 'revision' : 'mastered') : 'mistake';
-          attempts[q.id] = { selected: chosen, correct: isCorrect, status, updatedAt: Date.now() };
-        });
-        saveAttempts(attempts);
-        examSubmitted = true;
-      } else {
-        limitedPool.forEach((q) => {
-          const r = attempts[q.id];
-          if (!r) return;
-          if (r.correct) correct += 1; else wrong += 1;
-        });
-      }
-      const attempted = correct + wrong;
-      const marks = calcMarks(correct, wrong);
-      const acc = attempted ? Math.round((correct / attempted) * 100) : 0;
-      const entry = {
-        id: String(Date.now()),
-        subjectId: randomMockPool ? 'mixed-100q' : subj.id,
-        label, marks, correct, wrong, attempted, acc,
-        time: new Date().toLocaleString()
-      };
-      const history = getResults();
-      history.unshift(entry);
-      saveResults(history.slice(0, 30));
-      renderLatestResult(entry);
-      return entry;
-    }
-
-    function renderLatestResult(entry) {
-      const banner = document.getElementById('latestResultBanner');
-      if (!entry || !banner) return;
-      banner.classList.remove('hidden');
-      document.getElementById('resultTitle').textContent = `${entry.marks.toFixed(2)} Marks (${entry.label})`;
-      document.getElementById('resultMeta').textContent = `Submitted ${entry.time} · Attempted ${entry.attempted} Qs · UPSC +2 / −0.66 marking`;
-      document.getElementById('resultCorrect').textContent = entry.correct;
-      document.getElementById('resultWrong').textContent = entry.wrong;
-      document.getElementById('resultAcc').textContent = `${entry.acc}%`;
+    function calcUpscSeconds(paper, count) {
+      return Math.max(30, Number(count || 1) * (paper === 'csat' ? 90 : 72));
     }
 
     function resetTimer() {
-      clearInterval(timerInterval); timerInterval = null;
-      const mode = document.getElementById('timerModeSelect')?.value || 'q';
-      timerSeconds = mode === 'paper' ? 7200 : (getActiveSubject().paper === 'csat' ? 90 : 72);
-      document.getElementById('timerBox').textContent = formatTime(timerSeconds);
-      document.getElementById('toggleTimerBtn').textContent = 'Start Timer';
-    }
-
-    function toggleTimer() {
-      const btn = document.getElementById('toggleTimerBtn');
-      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; btn.textContent = 'Resume Timer'; return; }
-      btn.textContent = 'Pause Timer';
-      timerInterval = setInterval(() => {
-        timerSeconds -= 1;
-        if (timerSeconds <= 0) {
-          resetTimer();
-          const entry = recordSubmittedResult(randomMockPool ? '100Q Mixed Mock · Auto-Submit' : `${getActiveSubject().title} · Auto-Submit`);
-          showToast(`Time up! Scored ${entry.marks.toFixed(2)} marks (${entry.acc}% accuracy).`, 'info');
-          return;
-        }
-        document.getElementById('timerBox').textContent = formatTime(timerSeconds);
-      }, 1000);
-    }
-
-    function shuffleOptions(q, force = false) {
-      if (!force && Array.isArray(optionOrderMap[q.id])) return optionOrderMap[q.id];
-      const copy = [...q.options];
-      for (let i = copy.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [copy[i], copy[j]] = [copy[j], copy[i]]; }
-      optionOrderMap[q.id] = copy;
-      return copy;
+      clearInterval(timerId); timerId = null; toggleTimerBtn.textContent = 'Start Timer';
+      const s = subjObj(), total = subQs(subObj()).length;
+      secLeft = calcUpscSeconds(s.paper, Math.min(practiceCount, total || 1));
+      timerBox.textContent = fmt(secLeft);
     }
 
     function updateKPIs() {
-      const attempts = getAttempts();
-      let att = 0, cor = 0, gs1A = 0, gs1C = 0, gs1W = 0, csatA = 0, csatC = 0, mistakes = 0, revisions = 0;
-      SUBJECT_PORTALS.forEach((subj) => subj.subPortals.forEach((sp) => getQuestionsForSub(sp).forEach((q) => {
-        const r = attempts[q.id]; if (!r) return;
-        att += 1; if (r.correct) cor += 1;
-        if (r.status === 'mistake') mistakes += 1;
-        if (r.status === 'revision') revisions += 1;
-        if (subj.paper === 'gs1') { gs1A += 1; if (r.correct) gs1C += 1; else gs1W += 1; } else { csatA += 1; if (r.correct) csatC += 1; }
+      const att = getAtt();
+      let total = 0, right = 0, gsC = 0, gsW = 0, csatC = 0, csatT = 0, mis = 0, rev = 0;
+      SUBJECT_PORTALS.forEach(s => s.subPortals.forEach(sp => subQs(sp).forEach(q => {
+        const r = att[q.id]; if (!r) return;
+        total++; if (r.correct) right++;
+        if (r.status === 'mistake') mis++; if (r.status === 'revision') rev++;
+        if (s.paper === 'csat') { csatT++; if (r.correct) csatC++; }
+        else { if (r.correct) gsC++; else gsW++; }
       })));
-      const pct = att ? Math.round((cor / att) * 100) : 0;
-      document.getElementById('kpiOverall').textContent = `${pct}%`;
-      document.getElementById('kpiOverallBar').style.width = `${pct}%`;
-      document.getElementById('kpiGs1Marks').textContent = calcMarks(gs1C, gs1W).toFixed(2);
-      document.getElementById('kpiGs1').textContent = `${gs1C}/${gs1A} · ${gs1W} wrong`;
-      document.getElementById('kpiCsat').textContent = `${csatC}/${csatA}`;
-      document.getElementById('mistakeCountBadge').textContent = mistakes;
-      document.getElementById('revisionCountBadge').textContent = revisions;
-      renderLiveSidebar();
+      kpiOverall.textContent = `${total ? Math.round((right / total) * 100) : 0}%`;
+      kpiGs1Marks.textContent = (gsC * 2 - gsW * (2 / 3)).toFixed(2);
+      kpiCsat.textContent = `${csatC}/${csatT}`;
+      kpiNotes.textContent = getNotes().length;
+      mistakeCountBadge.textContent = mis;
+      revisionCountBadge.textContent = rev;
+      mockCountBadge.textContent = getMocks().length;
+      pendingReqCountBadge.textContent = getPend().length;
     }
 
-    function jumpToQuestion(subjId, subId, qId) {
-      randomMockPool = null;
-      inSubjectRoom = true;
-      inMistakeRoom = false;
-      activeSubjectId = subjId; activeSubId = subId;
-      const sub = getActiveSubPortal(getActiveSubject());
-      const idx = getQuestionsForSub(sub).findIndex((q) => q.id === qId);
-      activeQuestionIndex = idx >= 0 ? idx : 0;
-      resetTimer(); renderSubjects(); renderPracticeWorkspace();
+    function setTopTab(tab) {
+      if (tab === 'users' && session?.role !== 'admin') return toast('Admin only.', 'error');
+      sectionRooms.classList.toggle('hidden', tab !== 'rooms');
+      sectionMocks.classList.toggle('hidden', tab !== 'mocks');
+      sectionAi.classList.toggle('hidden', tab !== 'ai');
+      sectionUsers.classList.toggle('hidden', tab !== 'users');
+      if (tab === 'mocks') renderMocks();
+      if (tab === 'ai') aiContextBadge.textContent = `Room: ${subjObj().title}`;
+      if (tab === 'users') renderUsers();
     }
 
     function renderSubjects() {
-      const attempts = getAttempts();
-      const filtered = SUBJECT_PORTALS.filter((s) => activeFilter === 'all' || s.paper === activeFilter);
-      if (!filtered.some((s) => s.id === activeSubjectId) && filtered.length) {
-        activeSubjectId = filtered[0].id; activeSubId = filtered[0].subPortals[0].id; activeQuestionIndex = 0;
-      }
-      const container = document.getElementById('subjectsContainer');
-      container.classList.toggle('hidden', inSubjectRoom || inMistakeRoom);
-      document.getElementById('practiceWorkspace').classList.toggle('hidden', !inSubjectRoom || inMistakeRoom);
-      document.getElementById('mistakeRoomView').classList.toggle('hidden', !inMistakeRoom);
-
-      container.innerHTML = filtered.map((subj) => {
-        const qs = subj.subPortals.flatMap((sp) => getQuestionsForSub(sp));
-        const cor = qs.filter((q) => attempts[q.id]?.correct).length;
-        const wrg = qs.filter((q) => attempts[q.id] && !attempts[q.id].correct).length;
-        const mis = qs.filter((q) => attempts[q.id]?.status === 'mistake').length;
-        const sMarks = calcMarks(cor, wrg).toFixed(2);
-        return `<button type="button" data-subject-id="${subj.id}" class="subj-card subj-${subj.id} text-left rounded-2xl p-5">
-          <div class="flex items-center justify-between text-[11px]">
-            <span class="font-semibold uppercase tracking-wide text-white/85">${subj.paperLabel} · ${subj.weightage}</span>
-            <span class="font-mono font-semibold px-2 py-0.5 rounded-full bg-black/25 border border-white/20 text-white">${sMarks} marks</span>
-          </div>
-          <p class="mt-2 font-serif text-xl font-semibold text-white">${subj.title}</p>
-          <p class="mt-1 text-xs text-white/80">${subj.subPortals.length} sub-subject portal(s) · ${cor}/${qs.length} right · ${mis} mistake(s)</p>
-          <div class="mt-3.5 inline-flex items-center text-xs font-semibold text-white/95">Enter Subject Room →</div>
-        </button>`;
-      }).join('');
-      container.querySelectorAll('[data-subject-id]').forEach((btn) => btn.addEventListener('click', () => {
-        randomMockPool = null;
-        inSubjectRoom = true;
-        inMistakeRoom = false;
-        examSubmitted = false;
-        examResponses = {};
-        activeSubjectId = btn.dataset.subjectId; activeSubId = getActiveSubject().subPortals[0].id; activeQuestionIndex = 0;
-        const latestForSubj = getResults().find((r) => r.subjectId === activeSubjectId);
-        const banner = document.getElementById('latestResultBanner');
-        if (latestForSubj) renderLatestResult(latestForSubj);
-        else if (banner) banner.classList.add('hidden');
-        resetTimer(); renderSubjects(); renderPracticeWorkspace();
-      }));
+      const list = SUBJECT_PORTALS.filter(s => activeFilter === 'all' || s.paper === activeFilter);
+      subjectsContainer.classList.toggle('hidden', inRoom);
+      practiceWorkspace.classList.toggle('hidden', !inRoom);
+      subjectsContainer.innerHTML = list.map(s => `<button type="button" data-sid="${s.id}" class="subj-card subj-${s.id} rounded-2xl p-5 text-left"><p class="text-[11px] uppercase opacity-90">${s.paperLabel}</p><p class="mt-1 font-serif text-xl font-semibold">${s.title}</p><p class="mt-2 text-xs font-semibold">Enter Room →</p></button>`).join('');
+      subjectsContainer.querySelectorAll('[data-sid]').forEach(b => b.onclick = () => {
+        activeSubjectId = b.dataset.sid; activeSubId = subjObj().subPortals[0].id; qIdx = 0; inRoom = true; resetTimer(); renderSubjects(); renderRoom();
+      });
       updateKPIs();
     }
 
-    function renderPracticeWorkspace() {
-      const subj = getActiveSubject(), sub = getActiveSubPortal(subj), attempts = getAttempts();
-      const subjQs = subj.subPortals.flatMap((sp) => getQuestionsForSub(sp));
-      const roomMistakes = subjQs.filter((q) => attempts[q.id]?.status === 'mistake').length;
-      const roomRevisions = subjQs.filter((q) => attempts[q.id]?.status === 'revision').length;
-      document.getElementById('roomMistakeCount').textContent = roomMistakes;
-      document.getElementById('roomRevisionCount').textContent = roomRevisions;
+    function renderRoom() {
+      const s = subjObj(), sp = subObj(), all = subQs(sp), qs = all.slice(0, Math.min(practiceCount, all.length || 1));
+      qIdx %= qs.length; const q = qs[qIdx], att = getAtt(), rec = att[q.id];
+      const isAdmin = session?.role === 'admin';
+      activeParentBadge.textContent = `${s.title} (${s.paperLabel})`;
+      activeSubTitle.textContent = sp.name;
+      practiceCountInput.value = practiceCount;
+      subSubjectTabs.innerHTML = s.subPortals.map(x => `<button type="button" data-sp="${x.id}" class="px-2.5 py-1 rounded-lg text-xs font-semibold ${x.id === sp.id ? 'bg-orange-500 text-white' : 'bg-white/10 text-slate-200'}">${x.name}</button>`).join('');
+      subSubjectTabs.querySelectorAll('[data-sp]').forEach(b => b.onclick = () => { activeSubId = b.dataset.sp; qIdx = 0; resetTimer(); renderRoom(); });
 
-      document.getElementById('activeParentBadge').textContent = randomMockPool ? '100Q Mixed Mock' : subj.title;
-      document.getElementById('activeSubBadge').textContent = randomMockPool ? 'All Subjects' : sub.name;
-      document.getElementById('activeSubTitle').textContent = randomMockPool ? '100Q Random Mixed Mock' : `${sub.name} — Prelims Practice Portal`;
-      document.getElementById('activeSubNote').textContent = randomMockPool ? 'Randomly drawn questions across all 7 GS I subjects and CSAT.' : sub.note;
+      mcqCard.innerHTML = `
+        <div class="flex justify-between text-xs border-b pb-2"><strong>${s.paperLabel}</strong><span>${rec ? 'Locked' : 'Unanswered'}</span></div>
+        <p class="font-medium">${qIdx + 1}. ${q.stem}</p>
+        <div class="space-y-2">${q.options.map(o => {
+          const locked = Boolean(rec);
+          let cls = 'upsc-paper-opt';
+          if (locked) cls = o === q.answer ? 'border-emerald-600 bg-emerald-50 font-semibold' : (o === rec.selected ? 'border-rose-500 bg-rose-50' : 'upsc-paper-opt opacity-60');
+          return `<button type="button" data-opt="${o.replace(/"/g, '&quot;')}" ${locked ? 'disabled' : ''} class="w-full text-left px-3.5 py-2 rounded text-sm ${cls} ${locked ? 'cursor-not-allowed' : ''}">${o}</button>`;
+        }).join('')}</div>
+        ${rec ? `<div class="p-3 bg-[#F4F1EA] border-l-2 border-black text-xs"><strong>Explanation:</strong> ${q.explanation}</div>` : ''}`;
 
-      const tabsEl = document.getElementById('subSubjectTabs');
-      tabsEl.innerHTML = randomMockPool ? '' : subj.subPortals.map((sp) => `<button type="button" data-sub-id="${sp.id}" class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition ${sp.id === sub.id ? 'bg-orange-500 text-white border-orange-400' : 'bg-white/10 text-slate-200 border-white/15 hover:bg-white/20'}">${sp.name}</button>`).join('');
-      tabsEl.querySelectorAll('[data-sub-id]').forEach((btn) => btn.addEventListener('click', () => { activeSubId = btn.dataset.subId; activeQuestionIndex = 0; resetTimer(); renderPracticeWorkspace(); }));
+      mcqCard.querySelectorAll('[data-opt]').forEach(b => b.onclick = () => {
+        if (getAtt()[q.id]) return;
+        const ok = b.dataset.opt === q.answer, next = getAtt(), prev = next[q.id];
+        next[q.id] = { selected: b.dataset.opt, correct: ok, status: ok ? (prev?.status === 'mistake' ? 'revision' : 'mastered') : 'mistake', subjectId: s.id };
+        saveAtt(next); updateKPIs(); renderRoom();
+      });
 
-      const baseQs = randomMockPool ? randomMockPool : getQuestionsForSub(sub);
-      const qs = practiceLimit === 'all' ? baseQs : baseQs.slice(0, Number(practiceLimit));
-      if (activeQuestionIndex >= qs.length) activeQuestionIndex = 0;
-      const q = qs[activeQuestionIndex], ordered = shuffleOptions(q);
-      const isExam = roomTestMode === 'exam';
-      const showFeedback = !isExam || examSubmitted;
-      const prior = isExam && !examSubmitted
-        ? (examResponses[q.id] ? { selected: examResponses[q.id] } : null)
-        : attempts[q.id];
-      document.getElementById('subScoreReadout').textContent = isExam && !examSubmitted
-        ? `${Object.keys(examResponses).length} / ${qs.length} marked · Q${activeQuestionIndex + 1} of ${qs.length}`
-        : `${qs.filter((i) => attempts[i.id]?.correct).length} / ${qs.length} correct · Q${activeQuestionIndex + 1} of ${qs.length}`;
-
-      const moveOptionsHtml = SUBJECT_PORTALS.flatMap((s) =>
-        s.subPortals.map((sp) => `<option value="${sp.id}" ${sp.id === sub.id ? 'selected' : ''}>${s.title} · ${sp.name}</option>`)
-      ).join('');
-
-      const cardEl = document.getElementById('mcqCard');
-      cardEl.innerHTML = `
-        <div class="flex items-center justify-between border-b border-black/25 pb-2 text-[11px] font-sans uppercase tracking-wider text-neutral-700">
-          <span class="font-bold text-black">Series A · ${randomMockPool ? 'General Studies (Mixed)' : subj.paperLabel} · ${isExam ? 'EXAM MODE' : 'PRACTICE MODE'}</span>
-          <span class="font-semibold ${showFeedback && prior?.status === 'mistake' ? 'text-rose-600' : showFeedback && prior?.status === 'revision' ? 'text-amber-600' : showFeedback && prior?.correct ? 'text-emerald-700' : 'text-neutral-600'}">${
-            isExam && !examSubmitted
-              ? (prior ? 'Marked' : 'Unanswered')
-              : (prior ? (prior.status === 'revision' ? 'Moved to Revision' : prior.correct ? 'Correct' : 'In Mistakebook') : q.format)
-          }</span>
-        </div>
-        <div class="flex items-start gap-3 text-[15px] sm:text-base leading-relaxed text-black">
-          <span class="font-bold shrink-0">${activeQuestionIndex + 1}.</span>
-          <p class="font-medium">${q.stem}</p>
-        </div>
-        <div class="space-y-2 pl-6 sm:pl-7">
-          ${ordered.map((opt, i) => {
-            const isChosen = prior?.selected === opt, isRight = showFeedback && prior && opt === q.answer;
-            let cls = 'upsc-paper-opt';
-            if (isExam && !examSubmitted && isChosen) cls = 'border-2 border-slate-900 bg-slate-900 text-white font-semibold';
-            else if (showFeedback && prior) {
-              if (isRight) cls = 'border border-emerald-600 bg-emerald-50 text-black font-semibold';
-              else if (isChosen) cls = 'border border-rose-500 bg-rose-50 text-black';
-            }
-            return `<button type="button" data-opt="${opt.replace(/"/g, '&quot;')}" class="w-full text-left px-3.5 py-2.5 text-sm sm:text-[15px] flex items-baseline gap-2.5 transition ${cls}">
-              <span class="font-semibold shrink-0">(${String.fromCharCode(97 + i)})</span>
-              <span>${opt}</span>
-            </button>`;
-          }).join('')}
-        </div>
-        ${showFeedback && prior ? `<div class="mt-3 p-3.5 border-l-2 border-black bg-[#F4F1EA] font-sans text-xs sm:text-sm text-neutral-800"><strong>Explanation:</strong> ${q.explanation}</div>` : ''}
-        <div class="pt-3 border-t border-dashed border-neutral-300 flex flex-wrap items-center justify-between gap-2 font-sans text-xs">
-          <span class="font-semibold text-neutral-700">Move question to:</span>
-          <div class="flex flex-wrap items-center gap-2">
-            <select id="moveQTargetSelect" class="px-2.5 py-1.5 rounded-lg border border-neutral-300 bg-white text-xs text-slate-900">
-              ${moveOptionsHtml}
-            </select>
-            <button type="button" id="moveQConfirmBtn" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white font-semibold hover:bg-slate-800 transition">
-              Move
-            </button>
-          </div>
-        </div>
-      `;
-
-      cardEl.querySelectorAll('[data-opt]').forEach((btn) => btn.addEventListener('click', () => {
-        const chosen = btn.dataset.opt;
-        if (isExam && !examSubmitted) {
-          examResponses[q.id] = chosen;
-          renderPracticeWorkspace();
-          showToast(`Q.${activeQuestionIndex + 1} marked in Exam Mode. Submit Early to evaluate.`, 'info');
-          return;
-        }
-        const isCorrect = chosen === q.answer;
-        const next = getAttempts(), prev = next[q.id];
-        const status = isCorrect ? (prev?.status === 'mistake' || prev?.status === 'revision' ? 'revision' : 'mastered') : 'mistake';
-        next[q.id] = { selected: chosen, correct: isCorrect, status, updatedAt: Date.now() };
-        saveAttempts(next);
-        showToast(status === 'revision' ? 'Correct on repractice! Moved to Revision queue.' : isCorrect ? 'Correct answer.' : 'Added to subject Mistakebook.', isCorrect ? 'success' : 'error');
-        renderSubjects(); renderPracticeWorkspace();
-      }));
-
-      const moveBtn = document.getElementById('moveQConfirmBtn');
-      if (moveBtn) {
-        moveBtn.addEventListener('click', () => {
-          const targetSubId = document.getElementById('moveQTargetSelect').value;
-          if (targetSubId === sub.id) return showToast('Question is already in this sub-subject.', 'info');
-          if (!String(q.id).startsWith('custom_')) {
-            return showToast('Built-in starter questions are locked. Custom/bulk uploaded questions can be moved freely.', 'info');
-          }
-          const allCustom = getCustomQuestions();
-          const sourceArr = allCustom[sub.id] || [];
-          const idx = sourceArr.findIndex((item) => item.id === q.id);
-          if (idx === -1) return showToast('Could not locate custom question.', 'error');
-          const [moved] = sourceArr.splice(idx, 1);
-          allCustom[sub.id] = sourceArr;
-          allCustom[targetSubId] = [...(allCustom[targetSubId] || []), moved];
-          localStorage.setItem(STORAGE_KEYS.CUSTOM_QS, JSON.stringify(allCustom));
-          showToast('Question moved to the selected Subject / Sub-Subject.', 'success');
-          renderSubjects(); renderPracticeWorkspace();
-        });
+      adminMoveBar.classList.toggle('hidden', !isAdmin);
+      if (isAdmin) {
+        moveQTargetSelect.innerHTML = SUBJECT_PORTALS.flatMap(x => x.subPortals.map(y => `<option value="${y.id}" ${y.id === sp.id ? 'selected' : ''}>${x.title} · ${y.name}</option>`)).join('');
       }
+      subScoreReadout.textContent = `Q${qIdx + 1} / ${qs.length}`;
     }
 
-    function renderMistakeRoom() {
-      const attempts = getAttempts();
-      const sel = document.getElementById('mrSubjectFilter');
-      if (sel && sel.options.length <= 1) {
-        sel.innerHTML = `<option value="all">All Subjects</option>` + SUBJECT_PORTALS.map((s) => `<option value="${s.id}">${s.title}</option>`).join('');
-      }
-      const targetSubjects = mrSubjectFilter === 'all' ? SUBJECT_PORTALS : SUBJECT_PORTALS.filter((s) => s.id === mrSubjectFilter);
-      const mistakes = targetSubjects.flatMap((subj) => subj.subPortals.flatMap((sp) => getQuestionsForSub(sp).filter((q) => attempts[q.id]?.status === 'mistake').map((q) => ({ subj, sp, q, rec: attempts[q.id] }))));
-      const revisions = targetSubjects.flatMap((subj) => subj.subPortals.flatMap((sp) => getQuestionsForSub(sp).filter((q) => attempts[q.id]?.status === 'revision').map((q) => ({ subj, sp, q, rec: attempts[q.id] }))));
-      document.getElementById('mrMistakeCount').textContent = mistakes.length;
-      document.getElementById('mrRevisionCount').textContent = revisions.length;
-      const body = document.getElementById('mistakeRoomBody');
-      if (mrActiveTab === 'practice') {
-        body.innerHTML = mistakes.length
-          ? mistakes.map(({ subj, sp, q }, idx) => `
-            <div class="upsc-paper-card rounded-lg p-5 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-sans uppercase text-neutral-600 border-b border-black/15 pb-1.5">
-                <span class="font-bold text-black">${subj.title} · ${sp.name}</span>
-                <span class="text-rose-600 font-semibold">Mistake Practice #${idx + 1}</span>
-              </div>
-              <p class="text-[15px] font-medium text-black">${q.stem}</p>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                ${q.options.map((opt, oi) => `
-                  <button type="button" data-mr-q="${q.id}" data-mr-ans="${q.answer.replace(/"/g, '&quot;')}" data-mr-opt="${opt.replace(/"/g, '&quot;')}"
-                    class="upsc-paper-opt text-left px-3 py-2 text-sm flex items-baseline gap-2">
-                    <span class="font-semibold">(${String.fromCharCode(97 + oi)})</span><span>${opt}</span>
-                  </button>`).join('')}
-              </div>
-            </div>`).join('')
-          : `<p class="text-sm text-slate-300 text-center py-8">No active mistakes in this filter. Great job!</p>`;
-        body.querySelectorAll('[data-mr-q]').forEach((btn) => btn.addEventListener('click', () => {
-          const qId = btn.dataset.mrQ, chosen = btn.dataset.mrOpt, isCorrect = chosen === btn.dataset.mrAns;
-          const next = getAttempts();
-          if (isCorrect) {
-            next[qId] = { ...next[qId], selected: chosen, correct: true, status: 'revision', updatedAt: Date.now() };
-            showToast('Correct! Moved to Revision list (linked with its Subject Room).', 'success');
-          } else {
-            next[qId] = { ...next[qId], selected: chosen, correct: false, status: 'mistake', updatedAt: Date.now() };
-            showToast('Still incorrect — kept in Mistake Room.', 'error');
-          }
-          saveAttempts(next); updateKPIs(); renderMistakeRoom();
-        }));
-      } else {
-        body.innerHTML = revisions.length
-          ? revisions.map(({ subj, sp, q }) => `
-            <div class="p-4 rounded-2xl bg-white/5 border border-emerald-400/30 flex flex-wrap items-center justify-between gap-3 text-xs">
-              <div class="space-y-1">
-                <span class="font-semibold text-emerald-300">${subj.title} · ${sp.name}</span>
-                <p class="font-medium text-white text-sm">${q.stem}</p>
-                <p class="text-emerald-200">Answer: ${q.answer}</p>
-              </div>
-              <button type="button" data-mr-jump="${subj.id}|${sp.id}|${q.id}" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white font-semibold shrink-0 hover:bg-emerald-500">Open in Subject Room</button>
-            </div>`).join('')
-          : `<p class="text-sm text-slate-300 text-center py-8">No questions moved to Revision yet.</p>`;
-        body.querySelectorAll('[data-mr-jump]').forEach((btn) => btn.addEventListener('click', () => {
-          const [s, sp, q] = btn.dataset.mrJump.split('|'); jumpToQuestion(s, sp, q);
-        }));
-      }
+    function renderMocks() {
+      const mocks = getMocks();
+      if (!activeMockId && mocks.length) activeMockId = mocks[0].id;
+      mockRoomsTabs.innerHTML = mocks.map(m => `<button type="button" data-mid="${m.id}" class="px-3.5 py-2 rounded-xl text-xs font-semibold border ${m.id === activeMockId ? 'bg-orange-500 text-white border-orange-500' : 'bg-white/10 border-white/15'}">Mock #${m.num}</button>`).join('') || '<p class="text-xs text-slate-300">No 100Q mock rooms yet.</p>';
+      mockRoomsTabs.querySelectorAll('[data-mid]').forEach(b => b.onclick = () => { activeMockId = b.dataset.mid; renderMocks(); });
+      const cur = mocks.find(m => m.id === activeMockId);
+      mockRoomWorkspace.classList.toggle('hidden', !cur);
+      if (!cur) return;
+      mockRoomTitle.textContent = `Mock #${cur.num} ${cur.evaluated ? `· Net ${cur.marks.toFixed(2)}` : '· Open'}`;
+      mockPaperList.classList.toggle('hidden', mockTab !== 'paper');
+      mockIntegratedMistakes.classList.toggle('hidden', mockTab !== 'mistakes');
+      mockPaperList.innerHTML = cur.qs.map((q, i) => {
+        const chosen = cur.answers[q.id];
+        return `<div class="upsc-paper-card rounded-lg p-3.5 space-y-2"><p class="text-sm font-medium">${i + 1}. <span class="text-xs font-sans px-1.5 py-0.5 bg-neutral-200 rounded mr-1">${q.subjectTitle}</span>${q.stem}</p><div class="flex flex-wrap gap-2">${q.options.map(o => `<button type="button" data-mq="${q.id}" data-mo="${o.replace(/"/g, '&quot;')}" ${chosen ? 'disabled' : ''} class="px-2.5 py-1 rounded text-xs border ${chosen === o ? 'bg-slate-900 text-white' : 'bg-white'} ${chosen ? 'cursor-not-allowed' : ''}">${o}</button>`).join('')}</div></div>`;
+      }).join('');
+      mockPaperList.querySelectorAll('[data-mq]').forEach(b => b.onclick = () => {
+        const list = getMocks(), m = list.find(x => x.id === cur.id);
+        if (m.answers[b.dataset.mq]) return;
+        m.answers[b.dataset.mq] = b.dataset.mo; saveMocks(list); renderMocks();
+      });
+      const mistakes = cur.qs.filter(q => cur.answers[q.id] && cur.answers[q.id] !== q.answer);
+      mockMistakeCount.textContent = mistakes.length;
+      mockIntegratedMistakes.innerHTML = mistakes.length ? mistakes.map(q => `<div class="p-3 rounded-xl bg-rose-500/10 border border-rose-400/30 flex justify-between items-center gap-2 text-xs"><div><b>${q.subjectTitle}:</b> ${q.stem}</div><button type="button" data-jump-s="${q.subjectId}" class="px-3 py-1 rounded-lg bg-rose-500 text-white font-semibold">Subject Room</button></div>`).join('') : '<p class="text-xs text-slate-300">No integrated mistakes in this mock.</p>';
+      mockIntegratedMistakes.querySelectorAll('[data-jump-s]').forEach(b => b.onclick = () => { activeSubjectId = b.dataset.jump-s; activeSubId = subjObj().subPortals[0].id; inRoom = true; setTopTab('rooms'); renderSubjects(); renderRoom(); });
+    }
+
+    function renderUsers() {
+      const auth = getAuth(), pend = getPend();
+      pendingRequestsBox.innerHTML = `<h3 class="text-xs uppercase font-bold text-amber-300">Pending Requests (${pend.length})</h3>` + (pend.map(p => `<div class="flex justify-between items-center p-3 rounded-xl bg-white/5 text-xs"><span><b>${p.label}</b> (@${p.username})</span><div class="flex gap-2"><button type="button" data-app="${p.username}" class="px-3 py-1 rounded-lg bg-emerald-600 text-white">Grant</button><button type="button" data-rej="${p.username}" class="px-3 py-1 rounded-lg bg-rose-600 text-white">Reject</button></div></div>`).join('') || '<p class="text-xs text-slate-400">None</p>');
+      grantedUsersBox.innerHTML = `<h3 class="text-xs uppercase font-bold text-emerald-300">Users With Granted Access</h3>` + Object.values(auth.users).map(u => `<div class="flex justify-between p-3 rounded-xl bg-white/5 text-xs"><span><b>${u.label}</b> (@${u.username}) · ${u.role}</span><span class="text-slate-400">${u.grantedAt || 'Active'}</span></div>`).join('');
+      pendingRequestsBox.querySelectorAll('[data-app]').forEach(b => b.onclick = () => {
+        const list = getPend(), i = list.findIndex(x => x.username === b.dataset.app); if (i < 0) return;
+        const [u] = list.splice(i, 1), a = getAuth(); a.users[u.username] = { ...u, grantedAt: new Date().toLocaleDateString() };
+        localStorage.setItem(K.AUTH, JSON.stringify(a)); localStorage.setItem(K.PEND, JSON.stringify(list)); updateKPIs(); renderUsers(); toast(`Granted access to @${u.username}`, 'success');
+      });
+      pendingRequestsBox.querySelectorAll('[data-rej]').forEach(b => b.onclick = () => {
+        localStorage.setItem(K.PEND, JSON.stringify(getPend().filter(x => x.username !== b.dataset.rej))); updateKPIs(); renderUsers();
+      });
     }
 
     function renderNotes() {
       const notes = getNotes();
-      document.getElementById('kpiNotes').textContent = notes.length;
-      document.getElementById('notesList').innerHTML = notes.length
-        ? notes.map((n) => `<div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-1"><div class="flex justify-between text-[11px]"><span class="font-semibold text-white">${n.author}</span><span class="text-orange-300 truncate">${n.subject}</span></div><p class="text-xs text-slate-200">${n.text}</p></div>`).join('')
-        : `<p class="text-xs text-slate-400 text-center py-6">No shared notes yet.</p>`;
+      notesList.innerHTML = notes.map(n => `<div class="p-2.5 rounded-xl bg-white/5 text-xs"><div class="flex justify-between"><b>${n.author}</b><span class="text-orange-300">${n.subject}</span></div><p class="mt-1">${n.text}</p></div>`).join('') || '<p class="text-xs text-slate-400">No notes yet.</p>';
     }
 
-    function populateNoteSubjects() {
-      document.getElementById('noteSubject').innerHTML = SUBJECT_PORTALS.flatMap((s) => s.subPortals.map((sp) => `<option value="${s.title} · ${sp.name}">${s.title} · ${sp.name}</option>`)).join('');
+    function applySession(s) {
+      session = s;
+      loginView.classList.toggle('hidden', Boolean(s));
+      dashboardView.classList.toggle('hidden', !s);
+      sessionBadge.textContent = s ? `${s.label} (${s.role})` : 'Not Signed In';
+      if (!s) return;
+      const isAdmin = s.role === 'admin';
+      rolePill.textContent = s.label;
+      roleCapabilityNote.textContent = isAdmin ? 'Admin: full access, user access room, and question moving enabled.' : `${s.label}: answers lock once chosen; moving questions is Admin-only.`;
+      openUsersRoomBtn.classList.toggle('hidden', !isAdmin);
+      openAuthModalBtn.classList.toggle('hidden', !isAdmin);
+      noteSubject.innerHTML = SUBJECT_PORTALS.map(x => `<option value="${x.title}">${x.title}</option>`).join('');
+      setTopTab('rooms'); renderSubjects(); renderNotes();
     }
 
-    function applySessionUI(session) {
-      currentSession = session;
-      document.getElementById('loginView').classList.toggle('hidden', Boolean(session));
-      document.getElementById('dashboardView').classList.toggle('hidden', !session);
-      document.getElementById('sessionBadge').textContent = session ? `${session.label} (${session.role})` : 'Not Signed In';
-      if (!session) return;
-      document.getElementById('rolePill').textContent = session.label;
-      document.getElementById('openAuthModalBtn').classList.toggle('hidden', session.role !== 'admin');
-      document.getElementById('openRequestsModalBtn').classList.toggle('hidden', session.role !== 'admin');
-      updatePendingReqBadge();
-      populateNoteSubjects(); renderSubjects(); renderNotes();
-    }
+    // Events
+    themeToggleBtn.onclick = () => applyTheme(document.body.classList.contains('light-mode') ? 'dark' : 'light');
+    document.querySelectorAll('.top-tab').forEach(b => b.onclick = () => setTopTab(b.dataset.topTab));
+    toggleRegisterBtn.onclick = () => registerForm.classList.toggle('hidden');
+    demoPreviewBtn.onclick = () => { const s = { username: 'guest', role: 'guest', label: 'Guest Preview' }; localStorage.setItem(K.SESSION, JSON.stringify(s)); applySession(s); };
+    logoutBtn.onclick = () => { localStorage.removeItem(K.SESSION); clearInterval(timerId); applySession(null); };
+    backToRoomsBtn.onclick = () => { inRoom = false; clearInterval(timerId); renderSubjects(); };
+    document.querySelectorAll('.filter-btn').forEach(b => b.onclick = () => { activeFilter = b.dataset.filter; inRoom = false; renderSubjects(); });
+    applyPracticeCountBtn.onclick = () => { practiceCount = Math.max(1, Number(practiceCountInput.value) || 1); qIdx = 0; resetTimer(); renderRoom(); };
+    toggleTimerBtn.onclick = () => {
+      if (timerId) { clearInterval(timerId); timerId = null; toggleTimerBtn.textContent = 'Start Timer'; return; }
+      toggleTimerBtn.textContent = 'Pause Timer';
+      timerId = setInterval(() => { secLeft = Math.max(0, secLeft - 1); timerBox.textContent = fmt(secLeft); if (!secLeft) { clearInterval(timerId); timerId = null; toast('Time up.', 'info'); } }, 1000);
+    };
+    prevQBtn.onclick = () => { qIdx = (qIdx - 1 + subQs(subObj()).length) % subQs(subObj()).length; resetTimer(); renderRoom(); };
+    nextQBtn.onclick = () => { qIdx = (qIdx + 1) % subQs(subObj()).length; resetTimer(); renderRoom(); };
 
-    document.querySelectorAll('.role-tab').forEach((btn) => btn.addEventListener('click', () => {
-      document.querySelectorAll('.role-tab').forEach((b) => b.className = `role-tab py-2.5 px-3 rounded-xl text-sm font-semibold ${b === btn ? 'bg-white/15 text-white border border-white/20' : 'text-slate-300 hover:text-white'}`);
-      document.getElementById('loginUsername').value = btn.dataset.role === 'admin' ? 'admin' : '';
-    }));
-    document.getElementById('toggleRegisterBtn').addEventListener('click', () => document.getElementById('registerForm').classList.toggle('hidden'));
+    moveQConfirmBtn.onclick = () => {
+      if (session?.role !== 'admin') return toast('Admin only.', 'error');
+      const srcSp = subObj(), dstSpId = moveQTargetSelect.value, q = subQs(srcSp)[qIdx];
+      if (!q || srcSp.id === dstSpId) return;
+      const cq = getCustomQs();
+      cq[srcSp.id] = (cq[srcSp.id] || []).filter(x => x.id !== q.id);
+      srcSp.questions = srcSp.questions.filter(x => x.id !== q.id);
+      cq[dstSpId] = [...(cq[dstSpId] || []), q];
+      localStorage.setItem(K.CUSTOM_QS, JSON.stringify(cq));
+      qIdx = 0; renderRoom(); toast('Question moved.', 'success');
+    };
 
-    document.getElementById('registerForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!navigator.onLine) return showToast('Online connection required.', 'error');
-      const auth = await ensureDefaultAuth();
-      const pending = getPendingUsers();
-      const uname = document.getElementById('regUsername').value.trim().toLowerCase();
-      if (auth.users[uname]) return showToast('Username already exists.', 'error');
-      if (pending.some((p) => p.username === uname)) return showToast('Request already pending Admin approval.', 'info');
-      pending.unshift({
-        username: uname, role: 'user',
-        label: document.getElementById('regName').value.trim(),
-        hash: await sha256(document.getElementById('regPassword').value),
-        requestedAt: new Date().toLocaleString()
+    createMockRoomBtn.onclick = () => {
+      const bank = SUBJECT_PORTALS.flatMap(s => s.subPortals.flatMap(sp => subQs(sp).map(q => ({ ...q, subjectId: s.id, subjectTitle: s.title }))));
+      const qs = Array.from({ length: 100 }, (_, i) => ({ ...bank[i % bank.length], id: `m_${Date.now()}_${i}` }));
+      const list = getMocks(), mock = { id: String(Date.now()), num: list.length + 1, qs, answers: {}, evaluated: false, marks: 0 };
+      list.unshift(mock); saveMocks(list); activeMockId = mock.id; mockTab = 'paper'; updateKPIs(); renderMocks(); toast(`Created Mock #${mock.num} room.`, 'success');
+    };
+    document.querySelectorAll('.mtab-btn').forEach(b => b.onclick = () => { mockTab = b.dataset.mtab; renderMocks(); });
+    evaluateMockRoomBtn.onclick = () => {
+      const list = getMocks(), m = list.find(x => x.id === activeMockId); if (!m) return;
+      const att = getAtt(); let c = 0, w = 0;
+      m.qs.forEach(q => { const ch = m.answers[q.id]; if (!ch) return; if (ch === q.answer) c++; else { w++; att[q.id] = { selected: ch, correct: false, status: 'mistake', subjectId: q.subjectId }; } });
+      m.marks = Number((c * 2 - w * (2 / 3)).toFixed(2)); m.evaluated = true;
+      saveAtt(att); saveMocks(list); updateKPIs(); renderMocks(); toast(`Mock #${m.num}: ${m.marks.toFixed(2)} marks.`, 'success');
+    };
+
+    function openOmr(mockId) {
+      omrSourceMockId = mockId;
+      const m = getMocks().find(x => x.id === mockId); if (!m) return;
+      omrHeading.textContent = `Mock #${m.num} — OMR Booklet`;
+      omrPaperPane.innerHTML = m.qs.map((q, i) => `<div class="upsc-paper-card rounded p-3 mb-2"><p class="text-xs font-medium">${i + 1}. ${q.stem}</p><div class="flex gap-2 mt-1.5">${q.options.map(o => `<button type="button" data-oq="${q.id}" data-oo="${o.replace(/"/g, '&quot;')}" ${m.answers[q.id] ? 'disabled' : ''} class="px-2 py-0.5 text-xs border rounded ${m.answers[q.id] === o ? 'bg-slate-900 text-white' : 'bg-white'}">${o}</button>`).join('')}</div></div>`).join('');
+      omrBubblePane.innerHTML = m.qs.map((q, i) => `<div class="p-1.5 border rounded flex items-center justify-between text-xs"><span class="font-mono font-bold">${i + 1}</span><div class="flex gap-1">${q.options.map((o, oi) => `<button type="button" data-oq="${q.id}" data-oo="${o.replace(/"/g, '&quot;')}" class="omr-bubble ${m.answers[q.id] === o ? 'filled' : ''}">${String.fromCharCode(65 + oi)}</button>`).join('')}</div></div>`).join('');
+      omrMockOverlay.querySelectorAll('[data-oq]').forEach(b => b.onclick = () => {
+        const list = getMocks(), obj = list.find(x => x.id === omrSourceMockId);
+        if (!obj || obj.answers[b.dataset.oq]) return;
+        obj.answers[b.dataset.oq] = b.dataset.oo; saveMocks(list); openOmr(omrSourceMockId);
       });
-      savePendingUsers(pending);
-      document.getElementById('registerForm').reset();
-      document.getElementById('registerForm').classList.add('hidden');
-      showToast('Registration request sent! Waiting for Admin approval.', 'success');
-    });
+      omrMockOverlay.classList.remove('hidden');
+    }
+    openOmrForMockBtn.onclick = () => activeMockId && openOmr(activeMockId);
+    openOmrFromRoomBtn.onclick = () => { const m = getMocks()[0]; if (!m) return toast('Create a 100Q Mock Room first.', 'info'); openOmr(m.id); };
+    omrEvaluateBtn.onclick = () => { omrMockOverlay.classList.add('hidden'); evaluateMockRoomBtn.click(); };
+    omrExitBtn.onclick = () => { omrMockOverlay.classList.add('hidden'); renderMocks(); };
 
-    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    aiChatForm.onsubmit = e => {
       e.preventDefault();
-      if (!navigator.onLine) return showToast('Online connection required.', 'error');
-      const auth = await ensureDefaultAuth();
-      const uname = document.getElementById('loginUsername').value.trim().toLowerCase();
-      if (!auth.users[uname] && getPendingUsers().some((p) => p.username === uname)) {
-        return showToast('Your account request is still pending Admin approval.', 'info');
-      }
-      const user = auth.users[uname];
-      if (!user || (await sha256(document.getElementById('loginPassword').value)) !== user.hash) return showToast('Invalid credentials.', 'error');
-      const session = { username: user.username, role: user.role, label: user.label };
-      localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(session));
-      applySessionUI(session);
-      showToast(`Welcome, ${user.label}.`, 'success');
-    });
+      const q = aiChatInput.value.trim(), s = subjObj(), mis = Object.values(getAtt()).filter(x => !x.correct).length;
+      const ans = `${s.title} (${s.paperLabel === 'csat' ? '90s/Q' : '72s/Q'}): ${mis} linked mistake(s). For "${q}", eliminate absolute qualifiers first and re-check statutory vs executive wording.`;
+      aiChatLog.innerHTML += `<div class="mb-2"><b>You:</b> ${q}<br><span class="text-cyan-300"><b>AI:</b> ${ans}</span></div>`;
+      aiChatInput.value = ''; aiChatLog.scrollTop = aiChatLog.scrollHeight;
+    };
 
-    document.getElementById('demoPreviewBtn').addEventListener('click', () => {
-      const session = { username: 'guest', role: 'guest', label: 'Guest Preview' };
-      localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(session)); applySessionUI(session);
-    });
-    document.getElementById('logoutBtn').addEventListener('click', () => { localStorage.removeItem(STORAGE_KEYS.SESSION); resetTimer(); applySessionUI(null); });
-
-    document.getElementById('localPhotoPicker').addEventListener('change', (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = async () => {
-        const dataUrl = reader.result;
-        localStorage.setItem(STORAGE_KEYS.LOCAL_BG, dataUrl);
-        applyLocalBgPhoto(dataUrl);
-        if (window.portalCloud?.savePortalPhoto) {
-          await window.portalCloud.savePortalPhoto(dataUrl);
-          showToast('Portal photo synced online in real time.', 'success');
-        } else {
-          showToast('Portal background photo updated locally.', 'success');
-        }
-      };
-      reader.readAsDataURL(file);
-    });
-
-    document.querySelectorAll('.filter-btn').forEach((btn) => btn.addEventListener('click', () => {
-      activeFilter = btn.dataset.filter;
-      document.querySelectorAll('.filter-btn').forEach((b) => b.className = `filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold ${b === btn ? 'bg-white/20 text-white' : 'text-slate-300 hover:text-white'}`);
-      renderSubjects();
-      if (inSubjectRoom) renderPracticeWorkspace();
-    }));
-
-    document.getElementById('backToRoomsBtn').addEventListener('click', () => {
-      inSubjectRoom = false; inMistakeRoom = false; randomMockPool = null; examSubmitted = false; examResponses = {};
-      resetTimer(); renderSubjects(); showToast('Returned to all Subject Rooms.', 'info');
-    });
-
-    document.querySelectorAll('.room-mode-btn').forEach((btn) => btn.addEventListener('click', () => {
-      roomTestMode = btn.dataset.roomMode; examSubmitted = false; examResponses = {};
-      document.querySelectorAll('.room-mode-btn').forEach((b) => b.className = `room-mode-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${b === btn ? 'bg-white/20 text-white' : 'text-slate-300 hover:text-white'}`);
-      document.getElementById('roomModeHint').textContent = roomTestMode === 'exam' ? 'Answers hidden until Submit Early / timer end' : 'Instant answers & explanations shown';
-      renderPracticeWorkspace();
-    }));
-
-    document.getElementById('openMistakeRoomBtn').addEventListener('click', () => { inMistakeRoom = true; inSubjectRoom = false; renderSubjects(); renderMistakeRoom(); });
-    document.getElementById('closeMistakeRoomBtn').addEventListener('click', () => { inMistakeRoom = false; renderSubjects(); });
-    document.querySelectorAll('.mr-tab-btn').forEach((btn) => btn.addEventListener('click', () => {
-      mrActiveTab = btn.dataset.mrTab;
-      document.querySelectorAll('.mr-tab-btn').forEach((b) => b.className = `mr-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${b === btn ? 'bg-white/20 text-white' : 'text-slate-300 hover:text-white'}`);
-      renderMistakeRoom();
-    }));
-    document.getElementById('mrSubjectFilter').addEventListener('change', (e) => { mrSubjectFilter = e.target.value; renderMistakeRoom(); });
-
-    document.getElementById('submitEarlyBtn').addEventListener('click', () => {
-      resetTimer();
-      const entry = recordSubmittedResult(randomMockPool ? '100Q Mixed Mock' : `${getActiveSubject().title} · ${roomTestMode === 'exam' ? 'Exam Mode' : 'Practice Mode'}`);
-      updateKPIs();
-      if (inSubjectRoom) renderPracticeWorkspace();
-      showToast(`Submitted early! Score: ${entry.marks.toFixed(2)} marks (${entry.acc}% accuracy).`, 'success');
-    });
-
-    document.getElementById('prevQBtn').addEventListener('click', () => {
-      const baseQs = randomMockPool ? randomMockPool : getQuestionsForSub(getActiveSubPortal(getActiveSubject()));
-      const qs = practiceLimit === 'all' ? baseQs : baseQs.slice(0, Number(practiceLimit));
-      activeQuestionIndex = (activeQuestionIndex - 1 + qs.length) % qs.length; resetTimer(); renderPracticeWorkspace();
-    });
-    document.getElementById('nextQBtn').addEventListener('click', () => {
-      const baseQs = randomMockPool ? randomMockPool : getQuestionsForSub(getActiveSubPortal(getActiveSubject()));
-      const qs = practiceLimit === 'all' ? baseQs : baseQs.slice(0, Number(practiceLimit));
-      activeQuestionIndex = (activeQuestionIndex + 1) % qs.length; resetTimer(); renderPracticeWorkspace();
-    });
-    document.getElementById('toggleTimerBtn').addEventListener('click', toggleTimer);
-    document.getElementById('timerModeSelect').addEventListener('change', resetTimer);
-    document.getElementById('practiceCountSelect').addEventListener('change', (e) => {
-      practiceLimit = e.target.value; activeQuestionIndex = 0; renderLiveSidebar();
-      if (inSubjectRoom) renderPracticeWorkspace();
-    });
-    document.getElementById('startRandom100Btn').addEventListener('click', openOmrMockTest);
-
-    // 100Q Booklet + OMR
-    let omrQuestions = [], omrAnswers = {}, omrPage = 1, omrQpp = 8, omrSeconds = 7200, omrTimer = null, omrPaused = false;
-    function openOmrMockTest() {
-      const bank = SUBJECT_PORTALS.flatMap((s) => s.subPortals.flatMap((sp) => getQuestionsForSub(sp).map((q) => ({ ...q, _subjId: s.id }))));
-      const shuffled = [...bank];
-      for (let i = shuffled.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]; }
-      omrQuestions = shuffled.slice(0, 100); omrAnswers = {}; omrPage = 1; omrSeconds = 7200; omrPaused = false;
-      document.getElementById('omrCandidateName').textContent = currentSession?.label || 'Aspirant';
-      document.getElementById('omrPauseBtn').textContent = 'Pause';
-      document.getElementById('omrTimerBox').textContent = formatTime(omrSeconds);
-      clearInterval(omrTimer);
-      omrTimer = setInterval(() => {
-        if (omrPaused) return;
-        omrSeconds -= 1;
-        if (omrSeconds <= 0) { evaluateOmrMock('100Q Booklet OMR · Auto-Submit'); return; }
-        document.getElementById('omrTimerBox').textContent = formatTime(omrSeconds);
-      }, 1000);
-      document.getElementById('omrMockOverlay').classList.remove('hidden');
-      renderOmrMock();
-    }
-    function closeOmrMock() { clearInterval(omrTimer); omrTimer = null; document.getElementById('omrMockOverlay').classList.add('hidden'); }
-    function selectOmrOption(qIndex, optText) {
-      const q = omrQuestions[qIndex]; if (!q) return;
-      if (document.getElementById('omrLockToggle').checked && omrAnswers[q.id]) return showToast(`Q.${qIndex + 1} is locked.`, 'info');
-      omrAnswers[q.id] = optText; renderOmrMock();
-    }
-    function renderOmrMock() {
-      const total = omrQuestions.length, totalPages = Math.max(1, Math.ceil(total / omrQpp));
-      if (omrPage > totalPages) omrPage = totalPages;
-      const start = (omrPage - 1) * omrQpp, pageItems = omrQuestions.slice(start, start + omrQpp);
-      const locked = document.getElementById('omrLockToggle').checked;
-      document.getElementById('omrPageReadout').textContent = `Page ${omrPage} / ${totalPages}`;
-      const bookletEl = document.getElementById('omrBookletQuestions');
-      bookletEl.innerHTML = pageItems.map((q, offset) => {
-        const idx = start + offset, chosen = omrAnswers[q.id];
-        return `<div class="border-b border-dashed border-neutral-300 pb-4 space-y-2.5 font-serif text-black">
-          <div class="flex items-start gap-2.5 text-[14px] leading-relaxed"><span class="font-bold font-sans text-xs px-1.5 py-0.5 rounded bg-neutral-100 border border-neutral-300 shrink-0">${idx + 1}.</span><p class="font-medium">${q.stem}</p></div>
-          <div class="grid grid-cols-1 gap-1.5 pl-7">${q.options.map((opt, oi) => `<button type="button" data-omr-q="${idx}" data-omr-opt="${opt.replace(/"/g, '&quot;')}" class="text-left px-2.5 py-1.5 rounded text-[13px] flex items-baseline gap-2 border transition ${chosen === opt ? 'bg-slate-900 text-white border-slate-900 font-semibold' : 'bg-white border-neutral-200 hover:bg-neutral-50 text-black'}"><span class="font-bold shrink-0">(${String.fromCharCode(65 + oi)})</span><span>${opt}</span></button>`).join('')}</div>
-        </div>`;
-      }).join('');
-      bookletEl.querySelectorAll('[data-omr-q]').forEach((btn) => btn.addEventListener('click', () => selectOmrOption(Number(btn.dataset.omrQ), btn.dataset.omrOpt)));
-      const pagesEl = document.getElementById('omrPageButtons');
-      pagesEl.innerHTML = Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => `<button type="button" data-omr-page="${p}" class="w-7 h-7 rounded-lg text-xs font-semibold border transition ${p === omrPage ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-800 border-slate-300 hover:bg-slate-100'}">${p}</button>`).join('');
-      pagesEl.querySelectorAll('[data-omr-page]').forEach((btn) => btn.addEventListener('click', () => { omrPage = Number(btn.dataset.omrPage); renderOmrMock(); }));
-      const mid = Math.ceil(total / 2);
-      const renderCol = (items, offsetStart) => `<div class="rounded-xl border border-slate-200 overflow-hidden"><div class="bg-slate-900 text-white text-[9px] font-bold px-2 py-1 flex justify-between"><span>Q.NO</span><span class="tracking-[0.65em] pr-0.5">ABCD</span></div><div class="divide-y divide-slate-200">${items.map((q, i) => {
-        const qNum = offsetStart + i, chosen = omrAnswers[q.id];
-        return `<div class="px-1.5 py-1 flex items-center justify-between gap-1 ${qNum >= start && qNum < start + omrQpp ? 'bg-amber-50/70' : 'bg-white'}"><span class="font-mono text-[10px] font-bold text-slate-900 w-5">${String(qNum + 1).padStart(2, '0')}</span><div class="flex items-center gap-1">${q.options.slice(0, 4).map((opt, oi) => `<button type="button" data-bubble-q="${qNum}" data-bubble-opt="${opt.replace(/"/g, '&quot;')}" class="omr-bubble ${chosen === opt ? 'filled' : ''} ${locked && chosen ? 'locked' : ''}">${String.fromCharCode(65 + oi)}</button>`).join('')}</div></div>`;
-      }).join('')}</div></div>`;
-      const bubbleEl = document.getElementById('omrBubbleGrid');
-      bubbleEl.innerHTML = renderCol(omrQuestions.slice(0, mid), 0) + (total > mid ? renderCol(omrQuestions.slice(mid), mid) : '');
-      bubbleEl.querySelectorAll('[data-bubble-q]').forEach((btn) => btn.addEventListener('click', () => selectOmrOption(Number(btn.dataset.bubbleQ), btn.dataset.bubbleOpt)));
-      const marked = Object.keys(omrAnswers).length;
-      document.getElementById('omrMarkedCount').textContent = marked;
-      document.getElementById('omrBlankCount').textContent = Math.max(0, total - marked);
-      document.getElementById('omrProgressBar').style.width = `${total ? Math.round((marked / total) * 100) : 0}%`;
-    }
-    function evaluateOmrMock(label = '100Q Booklet OMR Mock') {
-      closeOmrMock();
-      const attempts = getAttempts(); let correct = 0, wrong = 0;
-      omrQuestions.forEach((q) => {
-        const chosen = omrAnswers[q.id]; if (!chosen) return;
-        const isCorrect = chosen === q.answer;
-        if (isCorrect) correct += 1; else wrong += 1;
-        const prev = attempts[q.id];
-        const status = isCorrect ? (prev?.status === 'mistake' || prev?.status === 'revision' ? 'revision' : 'mastered') : 'mistake';
-        attempts[q.id] = { selected: chosen, correct: isCorrect, status, updatedAt: Date.now() };
-      });
-      saveAttempts(attempts);
-      const attempted = correct + wrong, marks = calcMarks(correct, wrong), acc = attempted ? Math.round((correct / attempted) * 100) : 0;
-      const entry = { id: String(Date.now()), subjectId: 'mixed-100q', label, marks, correct, wrong, attempted, acc, time: new Date().toLocaleString() };
-      const history = getResults(); history.unshift(entry); saveResults(history.slice(0, 30));
-      renderLatestResult(entry); renderSubjects();
-      showToast(`OMR Evaluated: ${marks.toFixed(2)} marks (${correct} right, ${wrong} wrong).`, 'success');
-    }
-    document.getElementById('omrPauseBtn').addEventListener('click', () => { omrPaused = !omrPaused; document.getElementById('omrPauseBtn').textContent = omrPaused ? 'Resume' : 'Pause'; });
-    document.getElementById('omrPrintBtn').addEventListener('click', () => window.print());
-    document.getElementById('omrExitBtn').addEventListener('click', closeOmrMock);
-    document.getElementById('omrSubmitTopBtn').addEventListener('click', () => evaluateOmrMock());
-    document.getElementById('omrEvaluateBtn').addEventListener('click', () => evaluateOmrMock());
-    document.getElementById('omrPrevPageBtn').addEventListener('click', () => { if (omrPage > 1) { omrPage -= 1; renderOmrMock(); } });
-    document.getElementById('omrNextPageBtn').addEventListener('click', () => { const tp = Math.max(1, Math.ceil(omrQuestions.length / omrQpp)); if (omrPage < tp) { omrPage += 1; renderOmrMock(); } });
-    document.getElementById('omrLockToggle').addEventListener('change', renderOmrMock);
-    document.querySelectorAll('.omr-qpp-btn').forEach((btn) => btn.addEventListener('click', () => {
-      omrQpp = Number(btn.dataset.qpp); omrPage = 1;
-      document.querySelectorAll('.omr-qpp-btn').forEach((b) => b.className = `omr-qpp-btn px-2.5 py-1 rounded-lg border font-semibold ${b === btn ? 'bg-slate-900 text-white' : 'border-slate-300 text-slate-700'}`);
-      renderOmrMock();
-    }));
-
-    document.getElementById('reshuffleBtn').addEventListener('click', () => {
-      const baseQs = randomMockPool ? randomMockPool : getQuestionsForSub(getActiveSubPortal(getActiveSubject()));
-      shuffleOptions(baseQs[activeQuestionIndex], true); renderPracticeWorkspace();
-    });
-    document.getElementById('reattemptBtn').addEventListener('click', () => {
-      const baseQs = randomMockPool ? randomMockPool : getQuestionsForSub(getActiveSubPortal(getActiveSubject()));
-      const q = baseQs[activeQuestionIndex]; const a = getAttempts(); delete a[q.id]; saveAttempts(a); resetTimer(); renderSubjects(); renderPracticeWorkspace();
-    });
-
-    document.getElementById('noteForm').addEventListener('submit', (e) => {
+    noteForm.onsubmit = e => {
       e.preventDefault();
-      const notes = getNotes();
-      notes.unshift({ id: String(Date.now()), author: currentSession.label, subject: document.getElementById('noteSubject').value, text: document.getElementById('noteText').value.trim() });
-      saveNotes(notes); document.getElementById('noteText').value = ''; renderNotes();
-    });
+      const notes = getNotes(); notes.unshift({ author: session.label, subject: noteSubject.value, text: noteText.value.trim() });
+      localStorage.setItem(K.NOTES, JSON.stringify(notes)); noteText.value = ''; updateKPIs(); renderNotes();
+    };
 
-    document.getElementById('openAddQuestionBtn').addEventListener('click', () => {
-      const sel = document.getElementById('newQTarget');
-      sel.innerHTML = SUBJECT_PORTALS.flatMap((s) => s.subPortals.map((sp) => `<option value="${sp.id}">${s.title} · ${sp.name}</option>`)).join('');
-      sel.value = activeSubId; document.getElementById('addQuestionModal').classList.remove('hidden');
-    });
-    document.getElementById('closeAddQuestionBtn').addEventListener('click', () => document.getElementById('addQuestionModal').classList.add('hidden'));
-    document.getElementById('addQuestionForm').addEventListener('submit', (e) => {
+    openAddQuestionBtn.onclick = () => { newQTarget.innerHTML = SUBJECT_PORTALS.flatMap(s => s.subPortals.map(sp => `<option value="${sp.id}">${s.title} · ${sp.name}</option>`)).join(''); addQuestionModal.classList.remove('hidden'); };
+    closeAddQuestionBtn.onclick = () => addQuestionModal.classList.add('hidden');
+    addQuestionForm.onsubmit = e => {
       e.preventDefault();
-      const targetSubId = document.getElementById('newQTarget').value, format = document.getElementById('newQFormat').value;
-      const allCustom = getCustomQuestions(), bucket = allCustom[targetSubId] || []; let added = 0;
-      const stem = document.getElementById('newQStem').value.trim();
-      if (stem) {
-        const opts = ['newQOptA', 'newQOptB', 'newQOptC', 'newQOptD'].map((id) => document.getElementById(id).value.trim()).filter(Boolean);
-        const correctText = document.getElementById('newQCorrectText').value.trim();
-        if (opts.length < 2 || !opts.includes(correctText)) return showToast('Correct answer must match one option.', 'error');
-        bucket.push({ id: `custom_${Date.now()}_${added}`, format, stem, options: opts, answer: correctText, explanation: document.getElementById('newQExp').value.trim() || 'Custom question.' });
-        added += 1;
-      }
-      const bulk = document.getElementById('bulkQInput').value.trim();
-      if (bulk) {
-        bulk.split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).forEach((line, idx) => {
-          const parts = line.split('|').map((p) => p.trim());
-          if (parts.length < 6) return;
-          const [bStem, o1, o2, o3, o4, bAns, bExp] = parts;
-          const bOpts = [o1, o2, o3, o4].filter(Boolean);
-          if (!bStem || !bOpts.includes(bAns)) return;
-          bucket.push({ id: `custom_${Date.now()}_b${idx}`, format, stem: bStem, options: bOpts, answer: bAns, explanation: bExp || 'Imported question.' });
-          added += 1;
-        });
-      }
-      if (!added) return showToast('Enter a valid single question or bulk lines.', 'error');
-      allCustom[targetSubId] = bucket; localStorage.setItem(STORAGE_KEYS.CUSTOM_QS, JSON.stringify(allCustom));
-      document.getElementById('addQuestionForm').reset(); document.getElementById('addQuestionModal').classList.add('hidden');
-      renderSubjects(); if (inSubjectRoom) renderPracticeWorkspace();
-      showToast(`Added ${added} question(s) to portal.`, 'success');
-    });
+      const opts = [newQOptA.value, newQOptB.value, newQOptC.value, newQOptD.value].map(x => x.trim()).filter(Boolean);
+      const ans = newQCorrectText.value.trim(); if (!opts.includes(ans)) return toast('Answer must match an option.', 'error');
+      const cq = getCustomQs(), tid = newQTarget.value;
+      cq[tid] = [...(cq[tid] || []), { id: `custom_${Date.now()}`, stem: newQStem.value.trim(), options: opts, answer: ans, explanation: newQExp.value.trim() || 'Custom question.' }];
+      localStorage.setItem(K.CUSTOM_QS, JSON.stringify(cq)); addQuestionForm.reset(); addQuestionModal.classList.add('hidden');
+      if (inRoom) renderRoom(); toast('Question saved.', 'success');
+    };
+    exportQuestionsBtn.onclick = () => { const b = new Blob([JSON.stringify(getCustomQs(), null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'questions.json'; a.click(); };
+    importQuestionsInput.onchange = async e => { const f = e.target.files?.[0]; if (!f) return; localStorage.setItem(K.CUSTOM_QS, JSON.stringify(JSON.parse(await f.text()))); if (inRoom) renderRoom(); toast('Imported questions.json.', 'success'); };
 
-    document.getElementById('exportQuestionsBtn').addEventListener('click', () => {
-      const data = getCustomQuestions();
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = 'questions.json'; a.click();
-      URL.revokeObjectURL(url);
-      showToast('Exported questions.json — upload it beside index.html on GitHub.', 'success');
-    });
-    document.getElementById('importQuestionsInput').addEventListener('change', async (e) => {
-      const file = e.target.files?.[0]; if (!file) return;
-      try {
-        const parsed = JSON.parse(await file.text());
-        if (!parsed || typeof parsed !== 'object') throw new Error('Invalid');
-        localStorage.setItem(STORAGE_KEYS.CUSTOM_QS, JSON.stringify(parsed));
-        renderSubjects(); if (inSubjectRoom) renderPracticeWorkspace();
-        showToast('Imported questions.json successfully.', 'success');
-      } catch {
-        showToast('Invalid questions.json file.', 'error');
-      }
-    });
-
-    function renderMistakebookModal() {
-      const attempts = getAttempts();
-      const targetSubjects = mistakeScopeSubjectId ? SUBJECT_PORTALS.filter((s) => s.id === mistakeScopeSubjectId) : SUBJECT_PORTALS;
-      document.getElementById('mistakebookTitle').textContent = mistakeScopeSubjectId ? `${targetSubjects[0].title} — Room Mistakebook` : 'All Subjects Mistakebook';
-      const html = targetSubjects.map((subj) => {
-        const items = subj.subPortals.flatMap((sp) => getQuestionsForSub(sp).filter((q) => {
-          const r = attempts[q.id]; if (r?.status !== 'mistake') return false;
-          return activeReasonFilter === 'all' || (r.reason || 'Unassigned') === activeReasonFilter;
-        }).map((q) => ({ sp, q, rec: attempts[q.id] })));
-        if (!items.length) return '';
-        return `<div class="rounded-2xl border border-white/15 bg-white/5 p-4 space-y-2"><h4 class="font-serif text-lg font-semibold text-white">${subj.title} (${items.length})</h4>${items.map(({ sp, q, rec }) => `<div class="p-3 rounded-xl bg-black/30 border border-rose-400/25 space-y-2 text-xs"><div class="flex items-start justify-between gap-3"><div class="space-y-1"><span class="font-semibold text-rose-300">${sp.name}</span><p class="font-medium text-white">${q.stem}</p><p class="text-emerald-300">Answer: ${q.answer}</p></div><button type="button" data-jump="${subj.id}|${sp.id}|${q.id}" class="px-3 py-1.5 rounded-lg bg-rose-500 text-white font-semibold shrink-0 hover:bg-rose-400">Repractice</button></div><div class="flex items-center gap-2 pt-1 border-t border-white/10"><span class="text-slate-300">Reason:</span><select data-reason-q="${q.id}" class="px-2 py-1 rounded-lg border border-white/15 bg-black/40 text-[11px] font-medium text-white"><option value="">Tag reason...</option>${['Recalling issue', 'Source issue', 'Reading issue', 'Application/focus'].map((lbl) => `<option value="${lbl}" ${rec.reason === lbl ? 'selected' : ''}>${lbl}</option>`).join('')}</select></div></div>`).join('')}</div>`;
-      }).filter(Boolean).join('');
-      document.getElementById('mistakebookContent').innerHTML = html || `<p class="text-sm text-slate-300 text-center py-8">No mistakes match this filter.</p>`;
-      document.querySelectorAll('[data-jump]').forEach((b) => b.addEventListener('click', () => { const [s, sp, q] = b.dataset.jump.split('|'); document.getElementById('mistakebookModal').classList.add('hidden'); jumpToQuestion(s, sp, q); }));
-      document.querySelectorAll('[data-reason-q]').forEach((sel) => sel.addEventListener('change', () => { const a = getAttempts(); if (a[sel.dataset.reasonQ]) { a[sel.dataset.reasonQ].reason = sel.value; saveAttempts(a); showToast('Mistake reason saved.', 'info'); } }));
+    function openListModal(title, items) {
+      listModalTitle.textContent = title;
+      listModalBody.innerHTML = items.length ? items.map(x => `<div class="p-3 rounded-xl bg-white/5 border border-white/10 text-xs"><b>${x.subj}:</b> ${x.stem} <span class="text-emerald-300">(${x.answer})</span></div>`).join('') : '<p class="text-xs text-slate-400">Empty.</p>';
+      listModal.classList.remove('hidden');
     }
-    document.querySelectorAll('.reason-filter-btn').forEach((btn) => btn.addEventListener('click', () => {
-      activeReasonFilter = btn.dataset.reasonFilter;
-      document.querySelectorAll('.reason-filter-btn').forEach((b) => b.className = `reason-filter-btn px-3 py-1 rounded-full text-xs font-semibold ${b === btn ? 'bg-white/20 text-white' : 'bg-white/5 border border-white/15 text-slate-200'}`);
-      renderMistakebookModal();
-    }));
-    document.getElementById('openMistakebookBtn').addEventListener('click', () => { mistakeScopeSubjectId = null; renderMistakebookModal(); document.getElementById('mistakebookModal').classList.remove('hidden'); });
-    document.getElementById('roomMistakebookBtn').addEventListener('click', () => { mistakeScopeSubjectId = getActiveSubject().id; renderMistakebookModal(); document.getElementById('mistakebookModal').classList.remove('hidden'); });
-    document.getElementById('closeMistakebookBtn').addEventListener('click', () => document.getElementById('mistakebookModal').classList.add('hidden'));
+    openMistakebookBtn.onclick = () => { const att = getAtt(); openListModal('All Mistakes', SUBJECT_PORTALS.flatMap(s => s.subPortals.flatMap(sp => subQs(sp).filter(q => att[q.id]?.status === 'mistake').map(q => ({ subj: s.title, ...q }))))); };
+    openRevisionBtn.onclick = () => { const att = getAtt(); openListModal('Revision Queue', SUBJECT_PORTALS.flatMap(s => s.subPortals.flatMap(sp => subQs(sp).filter(q => att[q.id]?.status === 'revision').map(q => ({ subj: s.title, ...q }))))); };
+    openStrengthBtn.onclick = () => { const att = getAtt(); openListModal('Strength & Priority', SUBJECT_PORTALS.map(s => { const qs = s.subPortals.flatMap(sp => subQs(sp)); const mis = qs.filter(q => att[q.id]?.status === 'mistake').length; return { subj: s.title, stem: `${mis} active mistake(s)`, answer: mis ? 'High Priority' : 'Steady' }; })); };
+    closeListModalBtn.onclick = () => listModal.classList.add('hidden');
 
-    function renderRevisionModal() {
-      const attempts = getAttempts();
-      const targetSubjects = revisionScopeSubjectId ? SUBJECT_PORTALS.filter((s) => s.id === revisionScopeSubjectId) : SUBJECT_PORTALS;
-      document.getElementById('revisionTitle').textContent = revisionScopeSubjectId ? `${targetSubjects[0].title} — Room Revision` : 'All Subjects Revision Queue';
-      const rows = targetSubjects.flatMap((subj) => subj.subPortals.flatMap((sp) => getQuestionsForSub(sp).filter((q) => attempts[q.id]?.status === 'revision').map((q) => `<div class="p-3.5 rounded-xl bg-white/5 border border-emerald-400/25 flex items-center justify-between gap-3 text-xs"><div><p class="font-semibold text-emerald-300">${subj.title} · ${sp.name}</p><p class="font-medium text-white mt-0.5">${q.stem}</p></div><button type="button" data-rev="${subj.id}|${sp.id}|${q.id}" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-semibold shrink-0 hover:bg-emerald-500">Open</button></div>`)));
-      document.getElementById('revisionContent').innerHTML = rows.join('') || `<p class="text-sm text-slate-300 text-center py-8">No questions in Revision yet.</p>`;
-      document.querySelectorAll('[data-rev]').forEach((b) => b.addEventListener('click', () => { const [s, sp, q] = b.dataset.rev.split('|'); document.getElementById('revisionModal').classList.add('hidden'); jumpToQuestion(s, sp, q); }));
-    }
-    document.getElementById('openRevisionBtn').addEventListener('click', () => { revisionScopeSubjectId = null; renderRevisionModal(); document.getElementById('revisionModal').classList.remove('hidden'); });
-    document.getElementById('roomRevisionBtn').addEventListener('click', () => { revisionScopeSubjectId = getActiveSubject().id; renderRevisionModal(); document.getElementById('revisionModal').classList.remove('hidden'); });
-    document.getElementById('closeRevisionBtn').addEventListener('click', () => document.getElementById('revisionModal').classList.add('hidden'));
+    openAuthModalBtn.onclick = () => { if (session?.role === 'admin') { authJsonPreview.value = JSON.stringify(getAuth(), null, 2); authModal.classList.remove('hidden'); } };
+    closeAuthModalBtn.onclick = () => authModal.classList.add('hidden');
+    exportAuthBtn.onclick = () => { const b = new Blob([JSON.stringify(getAuth(), null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'auth.json'; a.click(); };
+    importAuthInput.onchange = async e => { const f = e.target.files?.[0]; if (!f) return; const p = JSON.parse(await f.text()); if (p?.users?.admin?.hash) { localStorage.setItem(K.AUTH, JSON.stringify(p)); authJsonPreview.value = JSON.stringify(p, null, 2); toast('Imported auth.json.', 'success'); } };
 
-    document.getElementById('openStrengthBtn').addEventListener('click', () => {
-      const attempts = getAttempts();
-      const ranked = SUBJECT_PORTALS.map((subj) => {
-        const mistakes = []; let att = 0, cor = 0;
-        subj.subPortals.forEach((sp) => getQuestionsForSub(sp).forEach((q) => {
-          const r = attempts[q.id]; if (!r) return; att += 1; if (r.correct) cor += 1;
-          if (r.status === 'mistake') mistakes.push({ sp, q });
-        }));
-        const acc = att ? Math.round((cor / att) * 100) : 0;
-        return { subj, att, cor, acc, mistakes };
-      }).sort((a, b) => a.acc - b.acc || b.mistakes.length - a.mistakes.length);
-      document.getElementById('strengthContent').innerHTML = ranked.map((r) => `<div class="p-4 rounded-2xl border border-white/15 bg-white/5 space-y-2"><div class="flex justify-between items-center"><span class="font-serif text-lg font-semibold text-white">${r.subj.title}</span><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${r.mistakes.length ? 'bg-rose-500/20 text-rose-200 border border-rose-400/30' : 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/30'}">${r.mistakes.length ? 'High Priority' : 'Strong'} · ${r.acc}%</span></div>${r.mistakes.map((m) => `<button type="button" data-link="${r.subj.id}|${m.sp.id}|${m.q.id}" class="block w-full text-left p-2.5 rounded-xl bg-black/30 border border-white/10 text-xs text-slate-200 hover:border-orange-400"><strong>${m.sp.name}:</strong> ${m.q.stem}</button>`).join('')}</div>`).join('');
-      document.querySelectorAll('[data-link]').forEach((b) => b.addEventListener('click', () => { const [s, sp, q] = b.dataset.link.split('|'); document.getElementById('strengthModal').classList.add('hidden'); jumpToQuestion(s, sp, q); }));
-      document.getElementById('strengthModal').classList.remove('hidden');
-    });
-    document.getElementById('closeStrengthBtn').addEventListener('click', () => document.getElementById('strengthModal').classList.add('hidden'));
+    registerForm.onsubmit = async e => {
+      e.preventDefault(); const list = getPend();
+      list.unshift({ username: regUsername.value.trim().toLowerCase(), role: 'user', label: regName.value.trim(), hash: await sha(regPassword.value), requestedAt: new Date().toLocaleString() });
+      localStorage.setItem(K.PEND, JSON.stringify(list)); registerForm.reset(); registerForm.classList.add('hidden'); updateKPIs(); toast('Request sent to Admin.', 'success');
+    };
+    loginForm.onsubmit = async e => {
+      e.preventDefault(); await seedAuth();
+      const u = getAuth().users[loginUsername.value.trim().toLowerCase()];
+      if (!u || (await sha(loginPassword.value)) !== u.hash) return toast('Invalid credentials.', 'error');
+      const s = { username: u.username, role: u.role, label: u.label };
+      localStorage.setItem(K.SESSION, JSON.stringify(s)); applySession(s); toast(`Welcome, ${u.label}.`, 'success');
+    };
 
-    function renderRequestsModal() {
-      const pending = getPendingUsers();
-      const listEl = document.getElementById('requestsList');
-      if (!pending.length) {
-        listEl.innerHTML = `<p class="text-sm text-slate-300 text-center py-8">No pending user registration requests right now.</p>`;
-        return;
-      }
-      listEl.innerHTML = pending.map((req) => `
-        <div class="p-4 rounded-2xl bg-white/5 border border-white/15 flex flex-wrap items-center justify-between gap-3">
-          <div class="space-y-0.5">
-            <p class="font-semibold text-sm text-white">${req.label} <span class="font-mono text-xs text-slate-300">(@${req.username})</span></p>
-            <p class="text-[11px] text-slate-400">Requested: ${req.requestedAt}</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <button type="button" data-approve-user="${req.username}" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-500 transition">Approve</button>
-            <button type="button" data-reject-user="${req.username}" class="px-3.5 py-1.5 rounded-xl border border-rose-400/40 text-rose-200 text-xs font-semibold hover:bg-rose-500 hover:text-white transition">Reject</button>
-          </div>
-        </div>`).join('');
-      listEl.querySelectorAll('[data-approve-user]').forEach((btn) => btn.addEventListener('click', async () => {
-        if (currentSession?.role !== 'admin') return;
-        const uname = btn.dataset.approveUser, list = getPendingUsers(), idx = list.findIndex((r) => r.username === uname);
-        if (idx === -1) return;
-        const [req] = list.splice(idx, 1);
-        const auth = await ensureDefaultAuth();
-        auth.users[req.username] = { username: req.username, role: 'user', label: req.label, hash: req.hash };
-        localStorage.setItem(STORAGE_KEYS.AUTH, JSON.stringify(auth));
-        savePendingUsers(list); renderRequestsModal();
-        showToast(`Approved ${req.label} (@${req.username}). Export auth.json to sync to GitHub Pages.`, 'success');
-      }));
-      listEl.querySelectorAll('[data-reject-user]').forEach((btn) => btn.addEventListener('click', () => {
-        if (currentSession?.role !== 'admin') return;
-        const uname = btn.dataset.rejectUser;
-        savePendingUsers(getPendingUsers().filter((r) => r.username !== uname));
-        renderRequestsModal(); showToast(`Rejected request for @${uname}.`, 'info');
-      }));
-    }
-    document.getElementById('openRequestsModalBtn').addEventListener('click', () => {
-      if (currentSession?.role !== 'admin') return showToast('Admin only.', 'error');
-      renderRequestsModal(); document.getElementById('requestsModal').classList.remove('hidden');
-    });
-    document.getElementById('closeRequestsModalBtn').addEventListener('click', () => document.getElementById('requestsModal').classList.add('hidden'));
-
-    document.getElementById('openAuthModalBtn').addEventListener('click', async () => {
-      if (currentSession?.role !== 'admin') return showToast('Admin only.', 'error');
-      const auth = await ensureDefaultAuth();
-      document.getElementById('targetAccount').innerHTML = Object.keys(auth.users).map((u) => `<option value="${u}">${auth.users[u].label} (${u})</option>`).join('');
-      document.getElementById('authJsonPreview').value = JSON.stringify(auth, null, 2);
-      document.getElementById('authModal').classList.remove('hidden');
-    });
-    document.getElementById('closeAuthModalBtn').addEventListener('click', () => document.getElementById('authModal').classList.add('hidden'));
-    document.getElementById('passwordChangeForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (currentSession?.role !== 'admin') return showToast('Admin only.', 'error');
-      const auth = await ensureDefaultAuth(), target = document.getElementById('targetAccount').value;
-      auth.users[target].hash = await sha256(document.getElementById('newPasswordInput').value);
-      localStorage.setItem(STORAGE_KEYS.AUTH, JSON.stringify(auth));
-      document.getElementById('passwordChangeForm').reset();
-      document.getElementById('authJsonPreview').value = JSON.stringify(auth, null, 2);
-      showToast(`Updated ${target} password hash.`, 'success');
-    });
-    document.getElementById('exportAuthBtn').addEventListener('click', async () => {
-      if (currentSession?.role !== 'admin') return;
-      const blob = new Blob([JSON.stringify(await ensureDefaultAuth(), null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'auth.json'; a.click(); URL.revokeObjectURL(url);
-    });
-    document.getElementById('importAuthInput').addEventListener('change', async (e) => {
-      if (currentSession?.role !== 'admin') return;
-      const file = e.target.files?.[0]; if (!file) return;
-      const parsed = JSON.parse(await file.text());
-      if (!parsed?.users?.admin?.hash) return showToast('Invalid auth.json', 'error');
-      localStorage.setItem(STORAGE_KEYS.AUTH, JSON.stringify(parsed));
-      document.getElementById('authJsonPreview').value = JSON.stringify(parsed, null, 2);
-      showToast('Imported auth.json.', 'success');
-    });
-
-    window.addEventListener('online', syncOnlineGate);
-    window.addEventListener('offline', syncOnlineGate);
-
-    (async function init() {
-      syncOnlineGate();
-      applyLocalBgPhoto();
-      await ensureDefaultAuth();
-      await loadRemoteQuestions();
-      document.getElementById('loginUsername').value = 'admin';
-      try { const s = JSON.parse(localStorage.getItem(STORAGE_KEYS.SESSION)); if (s?.role) applySessionUI(s); } catch {}
+    (async () => {
+      applyTheme(localStorage.getItem(K.THEME) || 'dark');
+      await seedAuth();
+      try { const s = JSON.parse(localStorage.getItem(K.SESSION)); if (s?.role) applySession(s); } catch {}
     })();
-  </script>
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'pailot-prelims-portal';
-    const rawConfig = typeof __firebase_config !== 'undefined' ? __firebase_config : '';
-
-    if (rawConfig) {
-      try {
-        const firebaseConfig = JSON.parse(rawConfig);
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
-
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
-
-        const portalDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'portal_state', 'shared');
-
-        window.portalCloud = {
-          async savePortalPhoto(dataUrl) {
-            if (!auth.currentUser || dataUrl.length > 900000) return;
-            await setDoc(portalDocRef, { bgPhoto: dataUrl, updatedAt: Date.now() }, { merge: true });
-          },
-          async syncQuestions(customQs) {
-            if (!auth.currentUser) return;
-            await setDoc(portalDocRef, { customQuestions: customQs, updatedAt: Date.now() }, { merge: true });
-          },
-          async syncNotes(notes) {
-            if (!auth.currentUser) return;
-            await setDoc(portalDocRef, { notes, updatedAt: Date.now() }, { merge: true });
-          },
-          async syncPendingUsers(pendingUsers) {
-            if (!auth.currentUser) return;
-            await setDoc(portalDocRef, { pendingUsers, updatedAt: Date.now() }, { merge: true });
-          }
-        };
-
-        onSnapshot(portalDocRef, (snap) => {
-          if (!snap.exists()) return;
-          const data = snap.data();
-          if (data.bgPhoto) {
-            localStorage.setItem(STORAGE_KEYS.LOCAL_BG, data.bgPhoto);
-            applyLocalBgPhoto(data.bgPhoto);
-          }
-          if (data.customQuestions) {
-            localStorage.setItem(STORAGE_KEYS.CUSTOM_QS, JSON.stringify(data.customQuestions));
-            if (currentSession) {
-              renderSubjects();
-              if (inSubjectRoom) renderPracticeWorkspace();
-            }
-          }
-          if (Array.isArray(data.notes)) {
-            localStorage.setItem(STORAGE_KEYS.NOTES, JSON.stringify(data.notes));
-            if (currentSession) renderNotes();
-          }
-          if (Array.isArray(data.pendingUsers)) {
-            localStorage.setItem(STORAGE_KEYS.PENDING_USERS, JSON.stringify(data.pendingUsers));
-            updatePendingReqBadge();
-          }
-        }, () => {});
-      } catch {}
-    }
   </script>
 </body>
 </html>

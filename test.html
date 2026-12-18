@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pailot Prelims Tech Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { background:#060913; color:#f8fafc; font-family:'Inter',sans-serif; }
+    body.light { background:#eef4fa; color:#0f172a; }
+    .card { background:rgba(15,20,36,.74); border:1px solid rgba(255,255,255,.14); backdrop-filter:blur(14px); }
+    body.light .card { background:rgba(255,255,255,.88); border-color:rgba(15,23,42,.12); color:#0f172a; }
+    .paper { background:#fcfbf7; color:#111; border:1.5px solid #2c2a29; font-family:Georgia,serif; }
+    input,select,textarea { color:inherit; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <header class="sticky top-0 z-30 border-b border-white/10 bg-black/55 backdrop-blur px-4 py-2.5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+      <span class="font-serif font-bold">Pailot Prelims Tech Portal</span>
+      <div class="flex items-center gap-2">
+        <span id="badge" class="text-xs px-2.5 py-1 rounded-full bg-white/10">Not Signed In</span>
+        <button id="themeBtn" type="button" class="text-xs px-3 py-1 rounded-full bg-white/15 font-semibold">Light Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <section id="loginView" class="max-w-md mx-auto mt-14 p-6 card rounded-2xl space-y-4">
+    <h1 class="font-serif text-2xl font-bold">Sign In</h1>
+    <form id="loginForm" class="space-y-3">
+      <input id="uIn" required placeholder="Username (admin / friend)" class="w-full px-3 py-2 rounded-xl bg-black/30 border border-white/15 text-sm" />
+      <input id="pIn" type="password" required placeholder="Password" class="w-full px-3 py-2 rounded-xl bg-black/30 border border-white/15 text-sm" />
+      <button class="w-full py-2.5 rounded-xl bg-orange-500 text-white font-semibold text-sm">Enter Portal</button>
+    </form>
+    <button id="guestBtn" type="button" class="w-full py-2 rounded-xl border border-white/20 text-xs font-semibold">Guest Preview</button>
+    <button id="toggleReqBtn" type="button" class="w-full text-xs text-emerald-400 underline">Request User Access</button>
+    <form id="reqForm" class="hidden space-y-2 pt-2 border-t border-white/10">
+      <input id="reqName" required placeholder="Display Name" class="w-full px-3 py-2 rounded-xl bg-black/30 border border-white/15 text-sm" />
+      <input id="reqUser" required placeholder="Username" class="w-full px-3 py-2 rounded-xl bg-black/30 border border-white/15 text-sm" />
+      <input id="reqPass" type="password" required minlength="6" placeholder="Password" class="w-full px-3 py-2 rounded-xl bg-black/30 border border-white/15 text-sm" />
+      <button class="w-full py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold">Send Request</button>
+    </form>
+  </section>
+
+  <main id="appView" class="hidden max-w-7xl mx-auto p-4 sm:p-6 space-y-6">
+    <div class="card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="font-serif text-2xl font-bold">Prelims Workspace</h1>
+        <p id="roleNote" class="text-xs opacity-75"></p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button data-nav="rooms" type="button" class="navBtn px-3.5 py-2 rounded-xl bg-white/15 text-xs font-semibold">Subject Rooms</button>
+        <button data-nav="mocks" type="button" class="navBtn px-3.5 py-2 rounded-xl bg-orange-500 text-white text-xs font-semibold">100Q Mock Rooms</button>
+        <button data-nav="ai" type="button" class="navBtn px-3.5 py-2 rounded-xl bg-cyan-600 text-white text-xs font-semibold">AI Room</button>
+        <button id="usersRoomBtn" data-nav="users" type="button" class="navBtn hidden px-3.5 py-2 rounded-xl bg-amber-500 text-black text-xs font-semibold">Users &amp; Access</button>
+        <button id="logoutBtn" type="button" class="px-3.5 py-2 rounded-xl border border-rose-400/50 text-rose-300 text-xs font-semibold">Sign Out</button>
+      </div>
+    </div>
+
+    <!-- SUBJECT ROOMS -->
+    <section id="roomsSec" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-4 space-y-3">
+        <div id="subjectsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3"></div>
+        <div class="card rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-wider opacity-75">Linked Subject Mistakes</h3>
+            <span id="subjMistakeBadge" class="text-xs px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300">0</span>
+          </div>
+          <div id="subjMistakeList" class="space-y-1.5 max-h-48 overflow-y-auto text-xs"></div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-8 paper rounded-xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs border-b pb-2.5">
+          <div>
+            <strong id="roomTitle">Geography</strong>
+            <span id="paperTag" class="ml-2 px-2 py-0.5 rounded bg-slate-900 text-white text-[10px]">GS I</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 font-sans">
+            <label class="flex items-center gap-1">
+              <span>Qs:</span>
+              <input id="qCountInput" type="number" min="1" max="200" value="10" class="w-16 px-2 py-1 rounded border bg-white text-black font-semibold" />
+            </label>
+            <button id="applyCountBtn" type="button" class="px-2.5 py-1 rounded bg-slate-800 text-white font-semibold">Set</button>
+            <span id="timerReadout" class="px-2.5 py-1 rounded bg-amber-100 text-amber-900 font-mono font-bold">12:00</span>
+            <button id="timerToggleBtn" type="button" class="px-2.5 py-1 rounded border font-semibold">Start</button>
+            <span id="qCounter" class="font-semibold">Q1 / 1</span>
+          </div>
+        </div>
+
+        <p id="qStem" class="font-medium"></p>
+        <div id="qOpts" class="space-y-2"></div>
+        <p id="qExp" class="hidden text-xs bg-neutral-100 p-3 border-l-2 border-black"></p>
+
+        <div id="moveBar" class="hidden pt-3 border-t border-dashed flex flex-wrap items-center justify-between gap-2 text-xs font-sans">
+          <span>Admin Move Question:</span>
+          <div class="flex gap-2">
+            <select id="moveSelect" class="border rounded px-2 py-1 bg-white text-black"></select>
+            <button id="moveBtn" type="button" class="px-3 py-1 rounded bg-slate-900 text-white font-semibold">Move</button>
+          </div>
+        </div>
+
+        <div class="flex justify-between pt-2 font-sans">
+          <button id="prevBtn" type="button" class="px-3 py-1.5 rounded border text-xs font-semibold">Prev</button>
+          <button id="nextBtn" type="button" class="px-3 py-1.5 rounded bg-slate-900 text-white text-xs font-semibold">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 100Q MOCK TEST ROOMS -->
+    <section id="mocksSec" class="hidden card rounded-2xl p-5 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+        <div>
+          <h2 class="font-serif text-2xl font-bold">100Q Mock Test Rooms</h2>
+          <p class="text-xs opacity-75">Each mock attempt gets its own numbered room (Mock #1, #2, …) with integrated mistakes linked to Subject Rooms.</p>
+        </div>
+        <button id="newMockBtn" type="button" class="px-4 py-2 rounded-xl bg-orange-500 text-white text-xs font-semibold">+ Start New 100Q Mock</button>
+      </div>
+
+      <div id="mockRoomsList" class="flex flex-wrap gap-2"></div>
+
+      <div id="activeMockPanel" class="hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 id="mockRoomHeading" class="font-serif text-xl font-bold">Mock #1</h3>
+          <div class="flex gap-2">
+            <button data-mtab="paper" type="button" class="mtab px-3 py-1.5 rounded-lg bg-white/15 text-xs font-semibold">100Q Sheet</button>
+            <button data-mtab="mistakes" type="button" class="mtab px-3 py-1.5 rounded-lg bg-rose-500/20 text-rose-200 text-xs font-semibold">Integrated Mistakebook</button>
+            <button id="submitMockBtn" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold">Evaluate Mock</button>
+          </div>
+        </div>
+        <div id="mockPaperBody" class="space-y-3 max-h-[520px] overflow-y-auto pr-1"></div>
+        <div id="mockMistakesBody" class="hidden space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ARTIFICIAL INTELLIGENCE ROOM -->
+    <section id="aiSec" class="hidden card rounded-2xl p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+        <div>
+          <h2 class="font-serif text-2xl font-bold">Artificial Intelligence Room</h2>
+          <p class="text-xs opacity-75">In-portal UPSC Prelims mentor: elimination logic, current room context, and mistake breakdown.</p>
+        </div>
+        <span id="aiCtx" class="text-xs px-2.5 py-1 rounded-full bg-cyan-500/20 text-cyan-200">Context: Geography</span>
+      </div>
+      <div id="aiLog" class="space-y-2.5 max-h-80 overflow-y-auto p-3 rounded-xl bg-black/25 text-xs"></div>
+      <form id="aiForm" class="flex gap-2">
+        <input id="aiInput" required placeholder="Ask about current question, UPSC trap, or CSAT time..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-black/30 border border-white/15 text-sm" />
+        <button class="px-4 py-2.5 rounded-xl bg-cyan-600 text-white text-sm font-semibold">Ask AI</button>
+      </form>
+    </section>
+
+    <!-- ADMIN USERS & ACCESS ROOM -->
+    <section id="usersSec" class="hidden card rounded-2xl p-5 space-y-4">
+      <h2 class="font-serif text-xl font-bold">Portal Users &amp; Granted Access</h2>
+      <div id="pendingList" class="space-y-2"></div>
+      <div id="grantedList" class="space-y-2"></div>
+    </section>
+  </main>
+
+  <script>
+    const K = { AUTH:'p_auth', PEND:'p_pend', SESS:'p_sess', THEME:'p_theme', QS:'p_qs', ATT:'p_att', MOCKS:'p_mocks' };
+    const ROOMS = [
+      { id:'geo', name:'Geography', paper:'GS', qs:[
+        { id:'g1', stem:'Narmada flows westward in a rift valley.', opts:['True','False'], ans:'True', exp:'Rift valley drainage.' },
+        { id:'g2', stem:'Humboldt Current is a warm current.', opts:['True','False'], ans:'False', exp:'Humboldt is cold.' }
+      ]},
+      { id:'pol', name:'Polity', paper:'GS', qs:[
+        { id:'p1', stem:'Article 32 enforces Fundamental Rights.', opts:['True','False'], ans:'True', exp:'Constitutional remedies.' },
+        { id:'p2', stem:'NITI Aayog is a constitutional body.', opts:['True','False'], ans:'False', exp:'Executive resolution.' }
+      ]},
+      { id:'eco', name:'Economy', paper:'GS', qs:[
+        { id:'e1', stem:'Higher CRR expands money multiplier.', opts:['True','False'], ans:'False', exp:'Contracts credit.' }
+      ]},
+      { id:'csat', name:'CSAT', paper:'CSAT', qs:[
+        { id:'c1', stem:'25% above 66 qualifying marks is 82.5.', opts:['True','False'], ans:'True', exp:'66 × 1.25 = 82.5.' }
+      ]}
+    ];
+
+    let session = null, rIdx = 0, qIdx = 0, practiceCount = 10, secLeft = 720, timerId = null, activeMockId = null, mockTab = 'paper';
+    const sha = async t => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))).map(b=>b.toString(16).padStart(2,'0')).join('');
+    const sk = base => `${base}_${session?.username || 'anon'}`;
+    const getAuth = () => JSON.parse(localStorage.getItem(K.AUTH) || 'null');
+    const getPend = () => JSON.parse(localStorage.getItem(K.PEND) || '[]');
+    const getCustomQs = () => JSON.parse(localStorage.getItem(K.QS) || '{}');
+    const getAtt = () => JSON.parse(localStorage.getItem(sk(K.ATT)) || '{}');
+    const saveAtt = v => localStorage.setItem(sk(K.ATT), JSON.stringify(v));
+    const getMocks = () => JSON.parse(localStorage.getItem(sk(K.MOCKS)) || '[]');
+    const saveMocks = v => localStorage.setItem(sk(K.MOCKS), JSON.stringify(v));
+    const roomQs = r => [...r.qs, ...(getCustomQs()[r.id] || [])];
+
+    function calcUpscSeconds(paper, count){
+      const perQ = paper === 'CSAT' ? 90 : 72; // UPSC aligned: 120m/100q GS (72s), 120m/80q CSAT (90s)
+      return Math.max(30, Number(count || 1) * perQ);
+    }
+    const fmt = s => `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+
+    async function seedAuth(){
+      if (getAuth()) return;
+      localStorage.setItem(K.AUTH, JSON.stringify({ users:{
+        admin:{ username:'admin', role:'admin', label:'Admin (You)', hash:await sha('upsc@admin'), grantedAt:'Owner' },
+        friend:{ username:'friend', role:'user', label:'Friend', hash:await sha('upsc@friend'), grantedAt:'Seeded' }
+      }}));
+    }
+
+    function applyTheme(m){
+      document.body.classList.toggle('light', m === 'light');
+      themeBtn.textContent = m === 'light' ? 'Dark Mode' : 'Light Mode';
+      localStorage.setItem(K.THEME, m);
+    }
+
+    function setSection(name){
+      if (name === 'users' && session?.role !== 'admin') return;
+      roomsSec.classList.toggle('hidden', name !== 'rooms');
+      mocksSec.classList.toggle('hidden', name !== 'mocks');
+      aiSec.classList.toggle('hidden', name !== 'ai');
+      usersSec.classList.toggle('hidden', name !== 'users');
+      if (name === 'mocks') renderMocks();
+      if (name === 'ai') aiCtx.textContent = `Context: ${ROOMS[rIdx].name}`;
+      if (name === 'users') renderUsers();
+    }
+
+    function resetRoomTimer(){
+      clearInterval(timerId); timerId = null; timerToggleBtn.textContent = 'Start';
+      const r = ROOMS[rIdx], total = roomQs(r).length;
+      const n = Math.min(practiceCount, total || 1);
+      secLeft = calcUpscSeconds(r.paper, n);
+      timerReadout.textContent = fmt(secLeft);
+    }
+
+    function renderRooms(){
+      const r = ROOMS[rIdx], allQs = roomQs(r), n = Math.min(practiceCount, allQs.length || 1), qs = allQs.slice(0, n);
+      qIdx %= qs.length; const q = qs[qIdx], att = getAtt(), rec = att[q.id];
+      const isAdmin = session?.role === 'admin';
+
+      moveBar.classList.toggle('hidden', !isAdmin);
+      roomTitle.textContent = r.name; paperTag.textContent = r.paper;
+      qCountInput.value = practiceCount;
+      qCounter.textContent = `Q${qIdx+1} / ${qs.length}`;
+      qStem.textContent = q.stem;
+
+      qOpts.innerHTML = q.opts.map(o=>{
+        const locked = Boolean(rec);
+        let cls = 'bg-white';
+        if (locked){
+          if (o === q.ans) cls = 'bg-emerald-100 border-emerald-600 font-semibold';
+          else if (o === rec.selected) cls = 'bg-rose-100 border-rose-600';
+        }
+        return `<button data-o="${o}" ${locked?'disabled':''} class="w-full text-left px-3 py-2 border rounded text-sm ${cls} ${locked?'cursor-not-allowed opacity-95':''}">${o}</button>`;
+      }).join('');
+
+      qOpts.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{
+        if (getAtt()[q.id]) return; // hard lock once chosen
+        const ok = b.dataset.o === q.ans;
+        const next = getAtt();
+        next[q.id] = { selected:b.dataset.o, correct:ok, roomId:r.id };
+        saveAtt(next); renderRooms();
+      });
+
+      qExp.classList.toggle('hidden', !rec);
+      if (rec) qExp.textContent = `${rec.correct?'Locked · Correct':'Locked · Mistake (linked)'}: ${q.exp}`;
+      if (isAdmin) moveSelect.innerHTML = ROOMS.map(x=>`<option value="${x.id}" ${x.id===r.id?'selected':''}>${x.name}</option>`).join('');
+
+      subjectsGrid.innerHTML = ROOMS.map((x,i)=>`<button data-r="${i}" class="card rounded-xl p-3.5 text-left font-serif font-bold ${i===rIdx?'ring-2 ring-orange-400':''}">${x.name} <span class="text-xs font-sans opacity-70">(${x.paper})</span></button>`).join('');
+      subjectsGrid.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{ rIdx=+b.dataset.r; qIdx=0; resetRoomTimer(); renderRooms(); });
+
+      const mistakes = ROOMS.flatMap(x=>roomQs(x).filter(item=>att[item.id] && !att[item.id].correct).map(item=>({ room:x, q:item })));
+      subjMistakeBadge.textContent = mistakes.length;
+      subjMistakeList.innerHTML = mistakes.length ? mistakes.map(m=>`<div class="p-2 rounded bg-rose-500/10 border border-rose-400/25"><b>${m.room.name}:</b> ${m.q.stem}</div>`).join('') : '<p class="opacity-60">No mistakes yet.</p>';
+    }
+
+    function renderMocks(){
+      const mocks = getMocks();
+      if (!activeMockId && mocks.length) activeMockId = mocks[0].id;
+      mockRoomsList.innerHTML = mocks.map(m=>`<button data-mid="${m.id}" class="px-3.5 py-2 rounded-xl text-xs font-semibold border ${m.id===activeMockId?'bg-orange-500 text-white border-orange-500':'bg-white/10 border-white/15'}">Mock #${m.num} (${m.evaluated?'Done':'Open'})</button>`).join('') || '<p class="text-xs opacity-70">No 100Q mocks yet. Click "+ Start New 100Q Mock".</p>';
+      mockRoomsList.querySelectorAll('[data-mid]').forEach(b=>b.onclick=()=>{ activeMockId=b.dataset.mid; renderMocks(); });
+      const cur = mocks.find(m=>m.id===activeMockId);
+      activeMockPanel.classList.toggle('hidden', !cur);
+      if (!cur) return;
+      mockRoomHeading.textContent = `Mock #${cur.num} · ${cur.evaluated ? `Score: ${cur.marks.toFixed(2)}` : 'In Progress'}`;
+      mockPaperBody.classList.toggle('hidden', mockTab!=='paper');
+      mockMistakesBody.classList.toggle('hidden', mockTab!=='mistakes');
+
+      mockPaperBody.innerHTML = cur.qs.map((q,i)=>{
+        const chosen = cur.answers[q.id];
+        return `<div class="paper rounded-lg p-3.5 space-y-2"><p class="text-sm font-medium">${i+1}. <span class="text-xs font-sans px-1.5 py-0.5 bg-neutral-200 rounded mr-1">${q.roomName}</span>${q.stem}</p><div class="flex flex-wrap gap-2">${q.opts.map(o=>`<button data-mq="${q.id}" data-mo="${o}" ${chosen?'disabled':''} class="px-2.5 py-1 border rounded text-xs ${chosen===o?'bg-slate-900 text-white':''}">${o}</button>`).join('')}</div></div>`;
+      }).join('');
+      mockPaperBody.querySelectorAll('[data-mq]').forEach(b=>b.onclick=()=>{
+        const list = getMocks(), m = list.find(x=>x.id===cur.id);
+        if (m.answers[b.dataset.mq]) return; // lock once chosen
+        m.answers[b.dataset.mq] = b.dataset.mo;
+        saveMocks(list); renderMocks();
+      });
+
+      const mList = cur.qs.filter(q=>cur.answers[q.id] && cur.answers[q.id]!==q.ans);
+      mockMistakesBody.innerHTML = mList.length ? mList.map(q=>`<div class="p-3 rounded-xl bg-rose-500/10 border border-rose-400/30 text-xs"><b>${q.roomName}:</b> ${q.stem} — <i>${q.exp}</i></div>`).join('') : '<p class="text-xs opacity-70">No integrated mistakes in this mock.</p>';
+    }
+
+    function renderUsers(){
+      const auth = getAuth(), pend = getPend();
+      pendingList.innerHTML = `<h3 class="text-xs font-bold uppercase opacity-70">Pending (${pend.length})</h3>` + (pend.map(p=>`<div class="flex justify-between p-3 rounded-xl bg-white/5 text-xs"><span><b>${p.label}</b> (@${p.username})</span><div class="flex gap-2"><button data-app="${p.username}" class="px-2.5 py-1 rounded bg-emerald-600 text-white">Grant</button><button data-rej="${p.username}" class="px-2.5 py-1 rounded bg-rose-600 text-white">Reject</button></div></div>`).join('') || '<p class="text-xs opacity-60">None</p>');
+      grantedList.innerHTML = `<h3 class="text-xs font-bold uppercase opacity-70">Granted Access</h3>` + Object.values(auth.users).map(u=>`<div class="flex justify-between p-3 rounded-xl bg-white/5 text-xs"><span><b>${u.label}</b> (@${u.username}) · ${u.role}</span><span>${u.grantedAt||'Active'}</span></div>`).join('');
+      pendingList.querySelectorAll('[data-app]').forEach(b=>b.onclick=()=>{
+        const list=getPend(), i=list.findIndex(x=>x.username===b.dataset.app); if(i<0) return;
+        const [u]=list.splice(i,1); const a=getAuth(); a.users[u.username]={...u,grantedAt:new Date().toLocaleDateString()};
+        localStorage.setItem(K.AUTH,JSON.stringify(a)); localStorage.setItem(K.PEND,JSON.stringify(list)); renderUsers();
+      });
+      pendingList.querySelectorAll('[data-rej]').forEach(b=>b.onclick=()=>{
+        localStorage.setItem(K.PEND,JSON.stringify(getPend().filter(x=>x.username!==b.dataset.rej))); renderUsers();
+      });
+    }
+
+    function render(){
+      badge.textContent = session ? `${session.label} (${session.role})` : 'Not Signed In';
+      loginView.classList.toggle('hidden', !!session);
+      appView.classList.toggle('hidden', !session);
+      if (!session) return;
+      usersRoomBtn.classList.toggle('hidden', session.role !== 'admin');
+      roleNote.textContent = session.role === 'admin' ? 'Admin: full access & question moving enabled.' : `${session.label}: options lock after selection; moving questions is Admin-only.`;
+      renderRooms();
+    }
+
+    themeBtn.onclick = ()=>applyTheme(document.body.classList.contains('light')?'dark':'light');
+    document.querySelectorAll('.navBtn').forEach(b=>b.onclick=()=>setSection(b.dataset.nav));
+    toggleReqBtn.onclick = ()=>reqForm.classList.toggle('hidden');
+    guestBtn.onclick = ()=>{ session={username:'guest',role:'guest',label:'Guest Preview'}; localStorage.setItem(K.SESS,JSON.stringify(session)); resetRoomTimer(); render(); };
+    logoutBtn.onclick = ()=>{ session=null; localStorage.removeItem(K.SESS); clearInterval(timerId); render(); };
+
+    applyCountBtn.onclick = ()=>{ practiceCount = Math.max(1, Number(qCountInput.value)||1); qIdx=0; resetRoomTimer(); renderRooms(); };
+    timerToggleBtn.onclick = ()=>{
+      if (timerId){ clearInterval(timerId); timerId=null; timerToggleBtn.textContent='Start'; return; }
+      timerToggleBtn.textContent='Pause';
+      timerId = setInterval(()=>{ secLeft=Math.max(0,secLeft-1); timerReadout.textContent=fmt(secLeft); if(!secLeft){ clearInterval(timerId); timerId=null; } },1000);
+    };
+    prevBtn.onclick = ()=>{ const n=Math.min(practiceCount,roomQs(ROOMS[rIdx]).length); qIdx=(qIdx-1+n)%n; renderRooms(); };
+    nextBtn.onclick = ()=>{ const n=Math.min(practiceCount,roomQs(ROOMS[rIdx]).length); qIdx=(qIdx+1)%n; renderRooms(); };
+
+    moveBtn.onclick = ()=>{
+      if (session?.role !== 'admin') return alert('Admin only.');
+      const src=ROOMS[rIdx], dstId=moveSelect.value, q=roomQs(src)[qIdx];
+      if (src.id===dstId || !q) return;
+      const cq=getCustomQs();
+      cq[src.id]=(cq[src.id]||[]).filter(x=>x.id!==q.id);
+      src.qs=src.qs.filter(x=>x.id!==q.id);
+      cq[dstId]=[...(cq[dstId]||[]),q];
+      localStorage.setItem(K.QS,JSON.stringify(cq)); qIdx=0; renderRooms();
+    };
+
+    newMockBtn.onclick = ()=>{
+      const bank = ROOMS.flatMap(r=>roomQs(r).map(q=>({...q,roomId:r.id,roomName:r.name})));
+      const qs = Array.from({length:100},(_,i)=>({...bank[i%bank.length],id:`m_${Date.now()}_${i}`}));
+      const list = getMocks();
+      const mock = { id:String(Date.now()), num:list.length+1, qs, answers:{}, evaluated:false, marks:0 };
+      list.unshift(mock); saveMocks(list); activeMockId=mock.id; mockTab='paper'; renderMocks();
+    };
+    document.querySelectorAll('.mtab').forEach(b=>b.onclick=()=>{ mockTab=b.dataset.mtab; renderMocks(); });
+    submitMockBtn.onclick = ()=>{
+      const list=getMocks(), m=list.find(x=>x.id===activeMockId); if(!m) return;
+      const att=getAtt(); let c=0,w=0;
+      m.qs.forEach(q=>{ const ch=m.answers[q.id]; if(!ch) return; const ok=ch===q.ans; if(ok)c++; else{ w++; att[q.id]={selected:ch,correct:false,roomId:q.roomId}; } });
+      m.marks = Number((c*2 - w*(2/3)).toFixed(2)); m.evaluated = true;
+      saveAtt(att); saveMocks(list); renderRooms(); renderMocks();
+    };
+
+    aiForm.onsubmit = e=>{
+      e.preventDefault();
+      const prompt = aiInput.value.trim(), r = ROOMS[rIdx], att = getAtt();
+      const wrongCount = Object.values(att).filter(x=>!x.correct).length;
+      const reply = `Room ${r.name} (${r.paper}): ${r.paper==='CSAT'?'90s/Q':'72s/Q'} pacing. You have ${wrongCount} linked mistake(s). For "${prompt}", isolate extreme/scope qualifiers first and verify against the core rule.`;
+      aiLog.innerHTML += `<div class="mb-2"><b>You:</b> ${prompt}<br><span class="text-cyan-300"><b>AI:</b> ${reply}</span></div>`;
+      aiInput.value=''; aiLog.scrollTop = aiLog.scrollHeight;
+    };
+
+    reqForm.onsubmit = async e=>{
+      e.preventDefault();
+      const list=getPend();
+      list.unshift({username:reqUser.value.trim().toLowerCase(),role:'user',label:reqName.value.trim(),hash:await sha(reqPass.value)});
+      localStorage.setItem(K.PEND,JSON.stringify(list)); reqForm.reset(); reqForm.classList.add('hidden'); alert('Request sent.');
+    };
+    loginForm.onsubmit = async e=>{
+      e.preventDefault(); await seedAuth();
+      const u=getAuth().users[uIn.value.trim().toLowerCase()];
+      if(!u || (await sha(pIn.value))!==u.hash) return alert('Invalid credentials.');
+      session={username:u.username,role:u.role,label:u.label}; localStorage.setItem(K.SESS,JSON.stringify(session)); resetRoomTimer(); render();
+    };
+
+    (async()=>{
+      applyTheme(localStorage.getItem(K.THEME)||'dark');
+      await seedAuth();
+      try { session=JSON.parse(localStorage.getItem(K.SESS)); } catch {}
+      resetRoomTimer(); render();
+    })();
+  </script>
+</body>
+</html>

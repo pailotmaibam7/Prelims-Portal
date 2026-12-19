@@ -1096,6 +1096,7 @@
   results jsonb not null default '[]'::jsonb,
   mock_history jsonb not null default '[]'::jsonb,
   bookmarks jsonb not null default '[]'::jsonb,
+  custom_questions jsonb not null default '{}'::jsonb,
   updated_at timestamptz not null default now()
 );</textarea>
       </div>
@@ -1328,6 +1329,10 @@
       return `${base}_${uname}`;
     }
     function getCustomQuestions() { try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_QS)) || {}; } catch { return {}; } }
+    function saveCustomQuestions(cq) {
+      localStorage.setItem(STORAGE_KEYS.CUSTOM_QS, JSON.stringify(cq || {}));
+      if (typeof scheduleCloudPush === 'function') scheduleCloudPush();
+    }
     function getQuestionsForSub(sub) { return [...sub.questions, ...(getCustomQuestions()[sub.id] || [])]; }
     function getAttempts() { try { return JSON.parse(localStorage.getItem(getScopedKey(STORAGE_KEYS.ATTEMPTS))) || {}; } catch { return {}; } }
     function saveAttempts(a) { localStorage.setItem(getScopedKey(STORAGE_KEYS.ATTEMPTS), JSON.stringify(a)); scheduleCloudPush(); }
@@ -2826,6 +2831,7 @@ Explanation: ${q.explanation}`;
         results: getResults(),
         mock_history: getMockHistory(),
         bookmarks: getBookmarks(),
+        custom_questions: getCustomQuestions(),
         updated_at: new Date().toISOString()
       };
       const { error } = await supabaseClient.from('portal_progress').upsert(payload, { onConflict: 'username' });
@@ -2845,7 +2851,7 @@ Explanation: ${q.explanation}`;
       updateCloudSyncLabel('Loading…');
       const { data, error } = await supabaseClient
         .from('portal_progress')
-        .select('attempts, results, mock_history, bookmarks, updated_at')
+        .select('attempts, results, mock_history, bookmarks, custom_questions, updated_at')
         .eq('username', currentSession.username)
         .maybeSingle();
       if (error) {
@@ -2859,6 +2865,17 @@ Explanation: ${q.explanation}`;
         if (Array.isArray(data.results)) localStorage.setItem(getScopedKey(STORAGE_KEYS.RESULTS), JSON.stringify(data.results));
         if (Array.isArray(data.mock_history)) localStorage.setItem(getScopedKey(STORAGE_KEYS.MOCK_HISTORY), JSON.stringify(data.mock_history));
         if (Array.isArray(data.bookmarks)) localStorage.setItem(getScopedKey(STORAGE_KEYS.BOOKMARKS), JSON.stringify(data.bookmarks));
+        if (data.custom_questions && typeof data.custom_questions === 'object') {
+          const localCq = getCustomQuestions();
+          const mergedCq = { ...localCq };
+          Object.keys(data.custom_questions).forEach((subId) => {
+            const remoteList = Array.isArray(data.custom_questions[subId]) ? data.custom_questions[subId] : [];
+            const localList = Array.isArray(localCq[subId]) ? localCq[subId] : [];
+            const seen = new Set(remoteList.map((q) => q.id));
+            mergedCq[subId] = [...remoteList, ...localList.filter((q) => !seen.has(q.id))];
+          });
+          localStorage.setItem(STORAGE_KEYS.CUSTOM_QS, JSON.stringify(mergedCq));
+        }
         updateMockBadge();
         renderSubjects();
         if (activeView === 'subject') renderPracticeWorkspace();

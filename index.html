@@ -1211,27 +1211,43 @@
     }
 
     async function ensureDefaultAuth() {
+      let remote = null;
       try {
         const res = await fetch('./auth.json', { cache: 'no-store' });
         if (res.ok) {
-          const remote = await res.json();
-          if (remote?.users?.pailotmaibam7?.hash || remote?.users?.admin?.hash) {
-            localStorage.setItem(STORAGE_KEYS.AUTH, JSON.stringify(remote));
-            return remote;
+          const parsed = await res.json();
+          if (parsed?.users && (parsed.users.pailotmaibam7?.hash || parsed.users.admin?.hash)) {
+            remote = parsed;
           }
         }
       } catch {}
-      const existing = localStorage.getItem(STORAGE_KEYS.AUTH);
-      if (existing) { try { return JSON.parse(existing); } catch {} }
-      const seeded = {
-        version: 1,
-        users: {
-          pailotmaibam7: { username: 'pailotmaibam7', role: 'admin', label: 'Pailot Maibam', grantedAt: 'Owner', hash: await sha256('upsc@admin') },
-          friend: { username: 'friend', role: 'user', label: 'Friend', grantedAt: 'Pre-approved', hash: await sha256('upsc@friend') }
-        }
-      };
-      localStorage.setItem(STORAGE_KEYS.AUTH, JSON.stringify(seeded));
-      return seeded;
+
+      const existingRaw = localStorage.getItem(STORAGE_KEYS.AUTH);
+      let existing = null;
+      if (existingRaw) { try { existing = JSON.parse(existingRaw); } catch {} }
+
+      // Exported auth.json is the source of truth when present
+      let base = remote || existing;
+      if (!base?.users) {
+        base = {
+          version: 1,
+          users: {
+            pailotmaibam7: { username: 'pailotmaibam7', role: 'admin', label: 'Pailot Maibam', grantedAt: 'Owner', hash: await sha256('upsc@admin') },
+            friend: { username: 'friend', role: 'user', label: 'Friend', grantedAt: 'Pre-approved', hash: await sha256('upsc@friend') }
+          }
+        };
+      }
+
+      if (base.users.admin && !base.users.pailotmaibam7) {
+        base.users.pailotmaibam7 = {
+          ...base.users.admin,
+          username: 'pailotmaibam7',
+          label: 'Pailot Maibam'
+        };
+      }
+
+      localStorage.setItem(STORAGE_KEYS.AUTH, JSON.stringify(base));
+      return base;
     }
 
     async function loadRemoteQuestions() {
@@ -2059,7 +2075,8 @@ Explanation: ${q.explanation}`;
       e.preventDefault();
       if (!navigator.onLine) return showToast('Online connection required.', 'error');
       const auth = await ensureDefaultAuth();
-      const uname = document.getElementById('loginUsername').value.trim().toLowerCase();
+      let uname = document.getElementById('loginUsername').value.trim().toLowerCase();
+      if (uname === 'admin' && !auth.users.admin && auth.users.pailotmaibam7) uname = 'pailotmaibam7';
       if (!auth.users[uname] && getPendingUsers().some((p) => p.username === uname)) {
         return showToast('Your account request is still pending Admin approval.', 'info');
       }
@@ -2524,6 +2541,8 @@ Explanation: ${q.explanation}`;
         const [req] = list.splice(idx, 1);
         const auth = await ensureDefaultAuth();
         auth.users[req.username] = { username: req.username, role: 'user', label: req.label, grantedAt: new Date().toLocaleString(), hash: req.hash };
+        auth.localOverride = true;
+        auth.updatedAt = Date.now();
         localStorage.setItem(STORAGE_KEYS.AUTH, JSON.stringify(auth));
         savePendingUsers(list); renderRequestsModal();
         setSyncDirty('auth', true); showToast(`Approved ${req.label} (@${req.username}). Export auth.json to sync to GitHub Pages.`, 'success');
@@ -2554,6 +2573,8 @@ Explanation: ${q.explanation}`;
       if (currentSession?.role !== 'admin') return showToast('Admin only.', 'error');
       const auth = await ensureDefaultAuth(), target = document.getElementById('targetAccount').value;
       auth.users[target].hash = await sha256(document.getElementById('newPasswordInput').value);
+      auth.localOverride = true;
+      auth.updatedAt = Date.now();
       localStorage.setItem(STORAGE_KEYS.AUTH, JSON.stringify(auth));
       document.getElementById('passwordChangeForm').reset();
       document.getElementById('authJsonPreview').value = JSON.stringify(auth, null, 2);
@@ -2640,7 +2661,8 @@ Explanation: ${q.explanation}`;
       applyLocalBgPhoto();
       await ensureDefaultAuth();
       await loadRemoteQuestions();
-      document.getElementById('loginUsername').value = 'pailotmaibam7';
+
+            document.getElementById('loginUsername').value = 'pailotmaibam7';
       try { const s = JSON.parse(localStorage.getItem(STORAGE_KEYS.SESSION)); if (s?.role) applySessionUI(s); } catch {}
     })();
   </script>

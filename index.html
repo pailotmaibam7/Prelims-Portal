@@ -423,6 +423,27 @@
     }
     .omr-flag.on { background: var(--accent); color: #0f172a; border-color: var(--accent); }
 
+
+    .sfg-room-toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 10px 14px; border-radius: 14px;
+      background: var(--surface); border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm); margin-bottom: 14px;
+    }
+    .sfg-room-left, .sfg-room-right {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .sfg-time-pill {
+      padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      background: var(--surface-soft); border: 1px solid var(--border-strong); color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .cloud-meta-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 12px 0; margin-top: 8px; border-top: 1px solid var(--border);
+      font-size: 12.5px; color: var(--ink-muted);
+    }
+
   </style>
 </head>
 <body>
@@ -660,12 +681,21 @@
   <!-- ==================== FULLSCREEN SERIES A OMR (Download All Qs as A4) ==================== -->
   <div id="omrOverlay" class="hidden">
     <div class="omr-top">
-      <div><strong id="omrTitle">100 MCQ — Series A Booklet</strong></div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm" id="omrExitBtn">← Home</button>
+        <strong id="omrTitle" style="font-size:14px;">100 MCQ — Series A Booklet</strong>
+        <span class="pill pill-accent" id="omrPageBadge">Page 1 / 1</span>
+      </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <span class="pill pill-accent" id="omrTimer">2:00:00</span>
-        <button type="button" class="btn btn-sm" id="omrDlAllA4">Download All Qs (A4 PDF)</button>
-        <button type="button" class="btn btn-sm" id="omrExitBtn">Exit</button>
-        <button type="button" class="btn btn-sm btn-accent" id="omrSubmitBtn">Submit &amp; Score</button>
+        <span class="sfg-time-pill" id="omrTimer">TIME: 120:00</span>
+        <button type="button" class="btn btn-sm btn-brand" id="omrStartPauseBtn">Pause</button>
+        <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;cursor:pointer;color:#f8fafc;">
+          <input type="checkbox" id="omrElimChk" /> Elimination Mode
+        </label>
+        <button type="button" class="btn btn-sm" id="omrZoomOut">A-</button>
+        <button type="button" class="btn btn-sm" id="omrZoomIn">A+</button>
+        <button type="button" class="btn btn-sm" id="omrDlAllA4">A4 PDF</button>
+        <button type="button" class="btn btn-sm btn-accent" id="omrSubmitBtn">Submit Test</button>
       </div>
     </div>
     <div class="omr-body">
@@ -978,20 +1008,29 @@
     async function autoPushCloud() {
       if (!sb || !session || session.role === 'guest') return;
       try {
+        const customQs = getCustom();
+        const pyqBank = getPyqBank();
         await sb.from('portal_progress').upsert({
           username: session.username,
           attempts: getAtt(),
           results: getHist(),
           mock_history: getPyqHist(),
-          custom_questions: getCustom(),
+          custom_questions: customQs,
           updated_at: new Date().toISOString()
         }, { onConflict: 'username' });
+        if (session.role === 'admin') {
+          await sb.from('portal_progress').upsert({
+            username: '__shared_bank__',
+            custom_questions: { custom_questions: customQs, pyq_bank: pyqBank },
+            updated_at: new Date().toISOString()
+          }, { onConflict: 'username' });
+        }
         await sb.from('portal_progress').upsert({
           username: '__pending_users__',
           results: read(KEYS.PENDING, []),
           updated_at: new Date().toISOString()
         }, { onConflict: 'username' });
-        $('cloudPill').textContent = 'Synced';
+        $('cloudPill').textContent = 'Synced'; recordSyncLabel('Synced');
       } catch { $('cloudPill').textContent = 'Err'; }
     }
     async function autoPullCloud() {
@@ -1005,6 +1044,34 @@
             if (data.custom_questions) write(KEYS.CUSTOM_QS, { ...getCustom(), ...data.custom_questions });
           }
         }
+        try {
+          const { data: shared } = await sb.from('portal_progress').select('custom_questions').eq('username', '__shared_bank__').maybeSingle();
+          const sc = shared?.custom_questions;
+          if (sc) {
+            if (sc.custom_questions && typeof sc.custom_questions === 'object') {
+              const mergedC = { ...sc.custom_questions, ...getCustom() };
+              Object.keys(sc.custom_questions).forEach((k) => {
+                const a = sc.custom_questions[k] || [];
+                const b = getCustom()[k] || [];
+                const map = new Map();
+                [...a, ...b].forEach((q) => map.set(q.id, q));
+                mergedC[k] = Array.from(map.values());
+              });
+              write(KEYS.CUSTOM_QS, mergedC);
+            }
+            if (sc.pyq_bank && typeof sc.pyq_bank === 'object') {
+              const mergedP = { ...sc.pyq_bank, ...getPyqBank() };
+              Object.keys(sc.pyq_bank).forEach((k) => {
+                const a = sc.pyq_bank[k] || [];
+                const b = getPyqBank()[k] || [];
+                const map = new Map();
+                [...a, ...b].forEach((q) => map.set(q.id, q));
+                mergedP[k] = Array.from(map.values());
+              });
+              write(KEYS.PYQ_BANK, mergedP);
+            }
+          }
+        } catch {}
         await pullGatewayPhotoCloud();
         const { data: reqs } = await sb.from('portal_progress').select('results').eq('username', '__pending_users__').maybeSingle();
         if (reqs && Array.isArray(reqs.results)) {
@@ -1306,7 +1373,7 @@
         const subOpts = SUBJECTS.filter((s) => s.paper === 'gs1').flatMap((s) => s.subs.map((sp) => `<option value="${sp.id}" ${sp.id === pyqSubId ? 'selected' : ''}>${esc(s.title)} · ${esc(sp.name)}</option>`)).join('');
         body.innerHTML = `<div class="card" style="display:flex;flex-direction:column;gap:12px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-            <h3 style="margin:0;">Upload Independent PYQs (Sub-Subject Scoped)</h3>
+            <h3 style="margin:0;">Upload Independent PYQs <span class="pill" style="margin-left:6px;">${allPyq.length} Total Available</span></h3>
             <select id="pyqUpSub" class="btn btn-sm">${subOpts}</select>
           </div>
           <textarea id="pyqIn" rows="6" style="width:100%;padding:12px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface-soft);color:var(--ink);font-family:monospace;font-size:12px;" placeholder="Stem | OptA | OptB | OptC | OptD | Answer | Explanation"></textarea>
@@ -1363,7 +1430,14 @@
           <label style="font-size:12px;font-weight:700;">Count: <input id="pyqCountIn" type="number" min="1" max="200" value="${pyqLimit}" style="width:70px;padding:5px 8px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface-soft);color:var(--ink);" /></label>
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
-          <div><h3 style="margin:0 0 4px;">${allPyq.length} PYQ(s) in bank</h3><p style="margin:0;font-size:13px;color:var(--ink-muted);">Proportionately sampled across selected scope into Series A OMR.</p></div>
+          <div>
+            <h3 style="margin:0 0 4px;">${allPyq.length} PYQ(s) available in bank</h3>
+            <p style="margin:0;font-size:13px;color:var(--ink-muted);">
+              Selected Sub-Subject: <strong>${(bank[pyqSubId] || []).length}</strong> ·
+              Selected Subject: <strong>${buckets.filter((b) => b.subjId === pyqSubjId).reduce((a, b) => a + b.items.length, 0)}</strong> ·
+              Cross-Subject: <strong>${allPyq.length}</strong>
+            </p>
+          </div>
           <button type="button" class="btn btn-accent" id="pyqLaunchOmr">Start PYQ OMR →</button>
         </div>
       </div>`;
@@ -1382,11 +1456,11 @@
     }
 
     function launchOmr(qs, isPyq, title) {
-      omrQs = qs; omrAns = {}; omrConf = {}; omrReview = {}; omrPage = 0; omrIsPyq = isPyq; omrTitleStr = title; omrSecs = qs.length * 72;
+      omrQs = qs; omrAns = {}; omrConf = {}; omrReview = {}; omrPage = 0; omrPaused = false; omrIsPyq = isPyq; omrTitleStr = title; omrSecs = qs.length * 72; if ($('omrStartPauseBtn')) $('omrStartPauseBtn').textContent = 'Pause';
       $('omrTitle').textContent = title; $('omrTotal').textContent = qs.length;
       clearInterval(omrTimer);
       omrTimer = setInterval(() => {
-        if (omrSecs > 0) { omrSecs--; $('omrTimer').textContent = `${Math.floor(omrSecs / 60)}:${String(omrSecs % 60).padStart(2, '0')}`; }
+        if (!omrPaused && omrSecs > 0) { omrSecs--; $('omrTimer').textContent = `TIME: ${String(Math.floor(omrSecs / 60)).padStart(2,'0')}:${String(omrSecs % 60).padStart(2, '0')}`; }
         else submitOmr();
       }, 1000);
       $('omrOverlay').classList.remove('hidden');
@@ -1451,14 +1525,14 @@
       if (omrPage >= totalPages) omrPage = totalPages - 1;
       const cur = pages[omrPage] || { left: [], right: [] };
 
-      const renderItem = ({ q, idx: i }) => `<div class="omr-q-item">
+      const renderItem = ({ q, idx: i }) => `<div class="omr-q-item" style="font-size:${omrFontPx}px;">
         <div style="font-weight:700;margin-bottom:6px;font-family:'Plus Jakarta Sans',sans-serif;font-size:12.5px;">Q.${i + 1})</div>
         <div style="margin-bottom:10px;font-size:15px;">${formatStem(q.stem)}</div>
         <div class="opt-list">${q.options.map((o, oi) => `<button type="button" class="opt-btn ${omrAns[q.id] === o ? 'picked' : ''}" data-oq="${q.id}" data-oo="${esc(o)}">(${String.fromCharCode(65 + oi)}) ${esc(o)}</button>`).join('')}</div>
         <div class="conf-strip">${[['100','c100'],['75','c75'],['50','c50'],['0','c0']].map(([v, c]) => `<div class="conf-cell ${c} ${omrConf[q.id] === v ? 'active' : ''}" data-ocq="${q.id}" data-ocv="${v}"><div class="conf-lbl">${v}%</div><div class="conf-box">${omrConf[q.id] === v ? '✓' : ''}</div></div>`).join('')}</div>
       </div>`;
 
-      $('omrMarked').textContent = Object.keys(omrAns).length;
+      $('omrMarked').textContent = Object.keys(omrAns).length; if ($('omrPageBadge')) $('omrPageBadge').textContent = `Page ${omrPage + 1} / ${totalPages}`; if ($('omrTimer')) $('omrTimer').textContent = `TIME: ${String(Math.floor(omrSecs / 60)).padStart(2,'0')}:${String(omrSecs % 60).padStart(2, '0')}`;
       $('omrLeft').innerHTML = `
         <div class="omr-sheet-page">
           <div class="omr-sheet-hdr">
@@ -1582,7 +1656,7 @@
     $('backHomeBtn').addEventListener('click', () => showView('home'));
     document.querySelectorAll('.nav-btn').forEach((b) => b.addEventListener('click', () => { showView(b.dataset.nav); autoPushCloud(); }));
     document.querySelectorAll('[data-pfilt]').forEach((b) => b.addEventListener('click', () => { paperFilter = b.dataset.pfilt; renderSubjects(); }));
-    document.querySelectorAll('[data-pyqtab]').forEach((b) => b.addEventListener('click', () => { pyqTab = b.dataset.pyqtab; renderPyq(); }));
+    document.querySelectorAll('[data-pyqtab]').forEach((b) => b.addEventListener('click', async () => { pyqTab = b.dataset.pyqtab; if (pyqTab === 'practice') await autoPullCloud(); renderPyq(); }));
 
     $('btnRandom100').addEventListener('click', () => {
       const buckets = SUBJECTS.map((s) => ({ items: s.subs.flatMap((sp) => getQsForSub(sp.id, 'all').map((q) => ({ ...q, _subj: s.title, _sub: sp.name }))) }));
@@ -1608,6 +1682,12 @@
     });
 
     $('omrExitBtn').addEventListener('click', () => { clearInterval(omrTimer); $('omrOverlay').classList.add('hidden'); });
+    $('omrStartPauseBtn')?.addEventListener('click', () => {
+      omrPaused = !omrPaused;
+      $('omrStartPauseBtn').textContent = omrPaused ? 'Start' : 'Pause';
+    });
+    $('omrZoomOut')?.addEventListener('click', () => { omrFontPx = Math.max(12.5, omrFontPx - 1); renderOmr(); });
+    $('omrZoomIn')?.addEventListener('click', () => { omrFontPx = Math.min(19, omrFontPx + 1); renderOmr(); });
     $('omrSubmitBtn').addEventListener('click', submitOmr);
     $('omrDlAllA4').addEventListener('click', () => exportRevisionPdf(omrQs, 'All Test Questions — A4 Booklet'));
     $('dlRevPdfCombined').addEventListener('click', () => { const att = getAtt(); exportRevisionPdf(allPortalQs().filter((q) => att[q.id]?.status === 'revision'), 'Overall Revision Queue'); });
@@ -1625,16 +1705,53 @@
       });
     });
 
+    let lastSyncLabel = read('pm_v3_last_sync', 'Not synced yet');
+    let omrPaused = false, omrFontPx = 15;
+
+    function recordSyncLabel(prefix) {
+      lastSyncLabel = `${prefix} ${new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' })}`;
+      write('pm_v3_last_sync', lastSyncLabel);
+      const el = $('cloudLastSyncText');
+      if (el) el.textContent = `Last cloud sync: ${lastSyncLabel}`;
+    }
+
     $('cmCloud').addEventListener('click', () => {
       const c = read(KEYS.SB, {});
-      openModal(`<div class="modal-head"><h3 class="serif">Cloud Sync (Auto Live)</h3><button class="btn btn-sm" id="mc">Close</button></div>
-        <p style="font-size:13px;color:var(--ink-muted);margin-top:0;">Clicking Save automatically pulls &amp; pushes live without manual sync buttons.</p>
-        <div class="field" style="margin-bottom:12px;"><label>Supabase URL</label><input id="sbUrl" value="${esc(c.url || '')}" placeholder="https://xxx.supabase.co" /></div>
-        <div class="field" style="margin-bottom:14px;"><label>Supabase Anon Key</label><input id="sbKey" type="password" value="${esc(c.key || '')}" placeholder="Anon Key" /></div>
-        <div style="display:flex;justify-content:flex-end;gap:8px;"><button class="btn btn-danger btn-sm" id="sbOff">Disconnect</button><button class="btn btn-brand" id="sbOn">Save &amp; Sync Live</button></div>`);
+      const connected = Boolean(sb);
+      openModal(`<div class="modal-head">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <h3 class="serif">Supabase Cloud Link</h3>
+          <span class="pill ${connected ? 'pill-ok' : 'pill-accent'}">${connected ? 'Connected to Supabase' : 'Local Mode'}</span>
+        </div>
+        <button class="btn btn-sm" id="mc">Close</button>
+      </div>
+      <p style="font-size:13px;color:var(--ink-muted);margin:0 0 14px;">Paste your <strong>Project URL</strong> and <strong>Anon Public Key</strong> from Supabase (<em>Settings → API</em>) to enable live head-to-head duels and cloud sync across devices.</p>
+      <div class="field" style="margin-bottom:12px;"><label>Supabase Project URL</label><input id="sbUrl" value="${esc(c.url || '')}" placeholder="https://xxxxxxxx.supabase.co" /></div>
+      <div class="field" style="margin-bottom:8px;"><label>Supabase Anon Public Key</label><input id="sbKey" type="text" value="${esc(c.key || '')}" placeholder="sb_publishable_... or eyJ..." /></div>
+      <div class="cloud-meta-row">
+        <span id="cloudLastSyncText">Last cloud sync: ${esc(lastSyncLabel)}</span>
+        <button type="button" class="btn btn-sm" id="sbSyncNow">Sync Now</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;">
+        <button type="button" class="btn btn-danger btn-sm" id="sbOff">Disconnect</button>
+        <button type="button" class="btn btn-brand" id="sbOn">Save &amp; Connect</button>
+      </div>`);
       $('mc').addEventListener('click', closeModal);
+      $('sbSyncNow').addEventListener('click', async () => {
+        if (!sb) return toast('Connect Supabase first.');
+        await autoPullCloud(); await autoPushCloud();
+        recordSyncLabel('Synced');
+        toast('Cloud sync complete.');
+      });
       $('sbOff').addEventListener('click', () => { localStorage.removeItem(KEYS.SB); initSb(); closeModal(); toast('Cloud disconnected.'); });
-      $('sbOn').addEventListener('click', async () => { write(KEYS.SB, { url: $('sbUrl').value.trim(), key: $('sbKey').value.trim() }); initSb(); await autoPullCloud(); await autoPushCloud(); closeModal(); toast('Cloud Sync live!'); });
+      $('sbOn').addEventListener('click', async () => {
+        write(KEYS.SB, { url: $('sbUrl').value.trim(), key: $('sbKey').value.trim() });
+        initSb();
+        await autoPullCloud(); await autoPushCloud();
+        recordSyncLabel('Pulled');
+        closeModal();
+        toast('Connected & synced to Supabase!');
+      });
     });
 
     $('cmPhotos').addEventListener('click', () => {

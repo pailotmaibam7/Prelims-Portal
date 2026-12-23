@@ -273,6 +273,37 @@
       #omrHeaderBar, #omrRightPane, #omrFooterBar { display: none !important; }
       #omrLeftPane { width: 100% !important; max-height: none !important; overflow: visible !important; }
     }
+
+    /* ---------- 3-COLUMN MATCHING GRID (SFG Reference) ---------- */
+    .sfg-match-grid-3 {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+      margin: 7px 0 8px; padding: 6px 8px;
+      border-top: 1px dashed var(--paper-border);
+      border-bottom: 1px dashed var(--paper-border);
+      font-size: 0.92em; line-height: 1.38;
+    }
+    @media (max-width: 640px) { .sfg-match-grid-3 { grid-template-columns: 1fr; } }
+
+    /* ---------- LOGIN GATEWAY LIVE TICKER ---------- */
+    .gw-live-ticker {
+      margin-top: 18px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.14);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px;
+    }
+    .gw-live-ticker-text { flex: 1; line-height: 1.45; }
+    .gw-ticker-btn {
+      width: 24px; height: 24px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.08); color: #f8fafc; font-size: 11px; cursor: pointer;
+    }
+    /* Custom UI / Background / Test Page photo slots */
+    body.has-bg-photo {
+      background-size: cover !important; background-position: center !important; background-attachment: fixed !important;
+    }
+    .upsc-paper-card.has-test-photo, #omrLeftPane.has-test-photo {
+      background-size: cover !important; background-position: center !important;
+    }
+    /* Toast safe positioning */
+    #toastContainer { z-index: 150 !important; }
+
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -322,9 +353,19 @@
             Isolated subject rooms, Practice &amp; Exam modes with Question Palette, Mistake Room, 100Q OMR Mock History, independent PYQ Room &amp; history, Music focus, and AI Help Room.
           </p>
         </div>
-        <div class="relative z-10 mt-10 pt-5 border-t border-white/15 flex items-center justify-between gap-3 text-xs text-white/75">
-          <span>Zero-Build GitHub Pages Edition</span>
-          <span class="tracking-wide uppercase text-[10px]">GS I · CSAT</span>
+        <div class="relative z-10 mt-8 pt-4 border-t border-white/15 space-y-3">
+          <div class="gw-live-ticker">
+            <div id="gwTickerText" class="gw-live-ticker-text text-amber-100/95">Loading live Prelims facts from portal...</div>
+            <div class="flex gap-1 shrink-0">
+              <button type="button" id="gwTickerPrev" class="gw-ticker-btn" title="Previous">‹</button>
+              <button type="button" id="gwTickerToggle" class="gw-ticker-btn" title="Pause/Resume">❚❚</button>
+              <button type="button" id="gwTickerNext" class="gw-ticker-btn" title="Next">›</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-3 text-xs text-white/75">
+            <span>Zero-Build GitHub Pages Edition</span>
+            <span class="tracking-wide uppercase text-[10px]">GS I · CSAT</span>
+          </div>
         </div>
       </div>
 
@@ -409,7 +450,15 @@
           <button type="button" id="openUsersRoomBtn" class="hidden w-full text-left px-3 py-2 rounded-xl border border-sky-400/40 bg-sky-500/15 hover:bg-sky-500 hover:text-white text-sky-200 text-xs font-semibold transition">Users &amp; Access</button>
           <button type="button" id="openAuthModalBtn" class="hidden w-full text-left px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-semibold transition">Password &amp; Auth JSON</button>
           <button type="button" id="openRequestsModalBtn" class="hidden w-full text-left px-3 py-2 rounded-xl border border-amber-400/40 bg-amber-500/20 hover:bg-amber-500 hover:text-white text-amber-200 text-xs font-semibold transition">Requests (<span id="pendingReqCountBadge">0</span>)</button>
-          <button type="button" id="openSupabaseModalBtn" class="w-full text-left px-3 py-2 rounded-xl border border-emerald-400/40 bg-emerald-500/15 hover:bg-emerald-500 hover:text-white text-emerald-200 text-xs font-semibold transition">Cloud Sync (<span id="cloudSyncStatus">Off</span>)</button>
+          <button type="button" id="openSupabaseModalBtn" class="w-full text-left px-3 py-2 rounded-xl border border-emerald-400/40 bg-emerald-500/15 hover:bg-emerald-500 hover:text-white text-emerald-200 text-xs font-semibold transition">Cloud Sync (<span id="cloudSyncStatus">Auto</span>)</button>
+          <button type="button" id="openPhotosModalBtn" class="w-full text-left px-3 py-2 rounded-xl border border-sky-400/35 bg-sky-500/10 hover:bg-sky-500 hover:text-white text-sky-200 text-xs font-semibold transition">Set Photos (UI / BG / Test)</button>
+          <button type="button" id="openUserPassModalBtn" class="w-full text-left px-3 py-2 rounded-xl border border-white/15 bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition">Change Password</button>
+          <div class="pt-1.5 mt-1 border-t border-white/10 space-y-1">
+            <p class="px-2 text-[9px] font-bold uppercase tracking-widest text-slate-400">Linked Portals</p>
+            <a href="https://pailotmaibam7.github.io/SFG/" target="_blank" rel="noopener" class="block w-full text-left px-3 py-1.5 rounded-xl bg-white/5 hover:bg-amber-500 hover:text-black text-slate-200 text-xs font-semibold transition">SFG 2027 Portal ↗</a>
+            <a href="https://pailotmaibam7.github.io/Daily-Planner-snd-Tracker/" target="_blank" rel="noopener" class="block w-full text-left px-3 py-1.5 rounded-xl bg-white/5 hover:bg-emerald-500 hover:text-white text-slate-200 text-xs font-semibold transition">Daily Planner Portal ↗</a>
+            <a href="https://pailotmaibam7.github.io/UPSC-PRELIMS/" target="_blank" rel="noopener" class="block w-full text-left px-3 py-1.5 rounded-xl bg-white/5 hover:bg-cyan-500 hover:text-white text-slate-200 text-xs font-semibold transition">Current Affairs Portal ↗</a>
+          </div>
           <button type="button" id="logoutBtn" class="w-full text-left px-3 py-2 rounded-xl border border-rose-400/40 text-rose-300 hover:bg-rose-500 hover:text-white text-xs font-semibold transition">Sign Out</button>
         </div>
       </div>
@@ -536,6 +585,7 @@
           </div>
 
           <div id="subSubjectTabs" class="flex flex-wrap gap-2"></div>
+          <div id="subTestBar" class="flex flex-wrap items-center gap-2 pt-1"></div>
           <div id="mcqCard" class="upsc-paper-card rounded-lg p-6 sm:p-7 space-y-5"></div>
 
           <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
@@ -744,6 +794,57 @@
 
   <!-- ALL MODALS & OVERLAYS (STRICTLY INSIDE <body>) -->
 
+
+  <!-- Set Photos Modal (UI / Background / Test Page) -->
+  <div id="photosModal" class="hidden fixed inset-0 z-[95] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-lg editorial-card rounded-3xl p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div>
+          <h3 class="font-serif text-xl font-semibold text-white">Set Custom Photos</h3>
+          <p class="text-xs text-slate-300">Saved locally &amp; kept subtle so text remains sharp.</p>
+        </div>
+        <button type="button" id="closePhotosModalBtn" class="px-3 py-1.5 rounded-xl bg-white/10 text-white text-xs font-semibold">Close</button>
+      </div>
+      <div class="grid grid-cols-1 gap-2.5 text-xs">
+        <label class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/15 cursor-pointer hover:bg-white/10">
+          <span class="font-semibold text-white">UI / Login Card Photo</span>
+          <input id="photoUploadUi" type="file" accept="image/*" class="hidden" />
+          <span class="px-2.5 py-1 rounded-lg bg-amber-500 text-black font-bold">Choose</span>
+        </label>
+        <label class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/15 cursor-pointer hover:bg-white/10">
+          <span class="font-semibold text-white">Portal Outer Background</span>
+          <input id="photoUploadBg" type="file" accept="image/*" class="hidden" />
+          <span class="px-2.5 py-1 rounded-lg bg-amber-500 text-black font-bold">Choose</span>
+        </label>
+        <label class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/15 cursor-pointer hover:bg-white/10">
+          <span class="font-semibold text-white">Test Page / Paper Backdrop</span>
+          <input id="photoUploadTest" type="file" accept="image/*" class="hidden" />
+          <span class="px-2.5 py-1 rounded-lg bg-amber-500 text-black font-bold">Choose</span>
+        </label>
+      </div>
+      <div class="flex justify-end">
+        <button type="button" id="clearAllPhotosBtn" class="px-3.5 py-1.5 rounded-xl border border-rose-400/40 text-rose-200 text-xs font-semibold hover:bg-rose-500 hover:text-white">Reset All Photos</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- User Self-Service Password Change Modal (Cloud + Local) -->
+  <div id="userPassModal" class="hidden fixed inset-0 z-[95] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md editorial-card rounded-3xl p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div>
+          <h3 class="font-serif text-xl font-semibold text-white">Change My Password</h3>
+          <p class="text-xs text-slate-300">Updates SHA-256 hash locally &amp; in Supabase cloud.</p>
+        </div>
+        <button type="button" id="closeUserPassModalBtn" class="px-3 py-1.5 rounded-xl bg-white/10 text-white text-xs font-semibold">Close</button>
+      </div>
+      <form id="userSelfPassForm" class="space-y-3">
+        <input id="userNewPassInput" type="password" required minlength="6" placeholder="New password (min 6 chars)" class="w-full px-3.5 py-2.5 rounded-xl border border-white/15 bg-black/35 text-sm" />
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm force-white">Update Password</button>
+      </form>
+    </div>
+  </div>
+
   <!-- Submit Confirmation Modal (Cancel / Submit) -->
   <div id="submitConfirmModal" class="hidden fixed inset-0 z-[85] bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-md editorial-card rounded-3xl p-6 space-y-4">
@@ -901,7 +1002,10 @@
           <h3 id="revisionTitle" class="font-serif text-2xl font-semibold text-white">Needs Revision Queue</h3>
           <p class="text-xs text-slate-300">Questions previously missed and answered right on repractice.</p>
         </div>
-        <button type="button" id="closeRevisionBtn" class="px-3 py-1.5 rounded-xl bg-white/10 text-white text-xs font-semibold hover:bg-white/20">Close</button>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="downloadRevisionPdfBtn" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black text-xs font-bold transition">Download PDF</button>
+          <button type="button" id="closeRevisionBtn" class="px-3 py-1.5 rounded-xl bg-white/10 text-white text-xs font-semibold hover:bg-white/20">Close</button>
+        </div>
       </div>
       <div id="revisionContent" class="space-y-3"></div>
     </div>
@@ -967,7 +1071,7 @@
       <div class="flex flex-wrap items-center gap-2">
         <div id="omrTimerBox" class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 font-mono text-sm font-semibold text-amber-300">2:00:00</div>
         <button type="button" id="omrPauseBtn" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white">Pause</button>
-        <button type="button" id="omrPrintBtn" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white">Print Paper</button>
+        <button type="button" id="omrPrintBtn" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white">Download All Qs (A4 PDF)</button>
         <button type="button" id="omrExitBtn" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white">Exit Full Screen</button>
         <button type="button" id="omrSubmitTopBtn" class="px-3.5 py-1.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-white text-xs font-semibold">Submit</button>
       </div>
@@ -2424,6 +2528,242 @@
     }
     document.getElementById('midSwitchGs1')?.addEventListener('click', () => applyMidPaperSwitch('gs1'));
     document.getElementById('midSwitchCsat')?.addEventListener('click', () => applyMidPaperSwitch('csat'));
+
+
+    // =========================================================================
+    // FULL RESET ADDITIONS (SFG PARITY + 3-COL MATCH + TEST SLOTS + AUTO SYNC)
+    // =========================================================================
+    const RESET_KEYS = {
+      TESTS: 'upsc_prelims_sub_tests_v3',
+      PHOTOS: 'upsc_prelims_photos_v3',
+      ACTIVITY: 'upsc_prelims_user_activity_v3'
+    };
+
+    function getSubTests() { return readJSON(RESET_KEYS.TESTS, {}); }
+    function saveSubTests(m) { writeJSON(RESET_KEYS.TESTS, m); scheduleCloudPush(); }
+    let activeTestSlotId = 'all';
+
+    function renderSubTestBar() {
+      const bar = document.getElementById('subTestBar');
+      if (!bar || randomMockPool) { if (bar) bar.innerHTML = ''; return; }
+      const sub = getActiveSubPortal(getActiveSubject());
+      const tests = (getSubTests()[sub.id] || []);
+      bar.innerHTML = `
+        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1">Test Slots:</span>
+        <button type="button" data-tslot="all" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border ${activeTestSlotId === 'all' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white/10 text-slate-200 border-white/15'}">All Qs</button>
+        ${tests.map((t) => `<button type="button" data-tslot="${t.id}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border ${activeTestSlotId === t.id ? 'bg-amber-500 text-black border-amber-400' : 'bg-white/10 text-slate-200 border-white/15'}">${escapeSfgHtml(t.name)}</button>`).join('')}
+        <button type="button" id="addSubTestSlotBtn" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 hover:bg-emerald-500 text-white force-white">+ Add Test-${tests.length + 1}</button>
+      `;
+      bar.querySelectorAll('[data-tslot]').forEach((b) => b.addEventListener('click', () => {
+        activeTestSlotId = b.dataset.tslot;
+        activeQuestionIndex = 0;
+        renderPracticeWorkspace();
+      }));
+      document.getElementById('addSubTestSlotBtn')?.addEventListener('click', () => {
+        const all = getSubTests();
+        const list = all[sub.id] || [];
+        const n = list.length + 1;
+        const name = `Test-${n}`;
+        list.push({ id: `t_${sub.id}_${Date.now()}`, name, createdAt: new Date().toLocaleDateString() });
+        all[sub.id] = list;
+        saveSubTests(all);
+        activeTestSlotId = list[list.length - 1].id;
+        showToast(`Created ${name} inside ${sub.name}.`, 'success');
+        renderPracticeWorkspace();
+      });
+    }
+
+    // 3-Column Matching Parser (List I | List II | List III)
+    const _origRenderSfgStemHtml = renderSfgStemHtml;
+    renderSfgStemHtml = function(raw) {
+      if (raw && /List[\s-]*I\b/i.test(raw) && /List[\s-]*II\b/i.test(raw) && /List[\s-]*III\b/i.test(raw)) {
+        const m = String(raw).match(/^([\s\S]*)(List[\s-]*I(?:\s*\([^)]*\))?)\s*:?\s*([\s\S]*?)(List[\s-]*II(?:\s*\([^)]*\))?)\s*:?\s*([\s\S]*?)(List[\s-]*III(?:\s*\([^)]*\))?)\s*:?\s*([\s\S]*)$/i);
+        if (m) {
+          const intro = m[1].trim(), l1T = m[2].trim(), l1B = m[3].trim(), l2T = m[4].trim(), l2B = m[5].trim(), l3T = m[6].trim();
+          let l3B = m[7].trim(), tail = '';
+          const tm = l3B.match(/((?:Code\s*(?:\([^)]*\))?\s*:?|Select the (?:correct )?answer|Which of the following)[\s\S]*)$/i);
+          if (tm) { tail = tm[1].trim(); l3B = l3B.slice(0, tm.index).trim(); }
+          const splitIt = (txt, pat) => txt.split(pat).map((s) => s.trim().replace(/[;,]+$/, '')).filter(Boolean);
+          const l1 = splitIt(l1B, /(?=\b[A-E]\.\s+)/);
+          const l2 = splitIt(l2B, /(?=\b[1-9]\.\s+)/);
+          const l3 = splitIt(l3B, /(?=\b(?:i|ii|iii|iv|v|[a-e]|[1-9])\.\s+)/i);
+          if (l1.length >= 2 && l2.length >= 2 && l3.length >= 2) {
+            return `<div>${escapeSfgHtml(intro)}</div>
+              <div class="sfg-match-grid-3">
+                <div class="sfg-match-col"><h4>${escapeSfgHtml(l1T)}</h4>${l1.map((it) => `<div class="sfg-match-item">${escapeSfgHtml(it)}</div>`).join('')}</div>
+                <div class="sfg-match-col"><h4>${escapeSfgHtml(l2T)}</h4>${l2.map((it) => `<div class="sfg-match-item">${escapeSfgHtml(it)}</div>`).join('')}</div>
+                <div class="sfg-match-col"><h4>${escapeSfgHtml(l3T)}</h4>${l3.map((it) => `<div class="sfg-match-item">${escapeSfgHtml(it)}</div>`).join('')}</div>
+              </div>
+              ${tail ? `<div class="sfg-match-tail">${escapeSfgHtml(tail)}</div>` : ''}`;
+          }
+        }
+      }
+      return _origRenderSfgStemHtml(raw);
+    };
+
+    // Hook renderSubTestBar into renderPracticeWorkspace
+    const _origRenderPracticeWorkspace = renderPracticeWorkspace;
+    renderPracticeWorkspace = function() {
+      _origRenderPracticeWorkspace();
+      renderSubTestBar();
+    };
+
+    // Photos (UI / Background / Test Page)
+    function applyCustomPhotosV3() {
+      const p = readJSON(RESET_KEYS.PHOTOS, {});
+      if (p.bg) {
+        document.body.style.backgroundImage = `linear-gradient(rgba(15,23,42,0.55), rgba(15,23,42,0.65)), url(${p.bg})`;
+        document.body.classList.add('has-bg-photo');
+      } else {
+        document.body.style.backgroundImage = '';
+        document.body.classList.remove('has-bg-photo');
+      }
+      if (p.ui) {
+        const leftPanel = document.querySelector('#loginView .lg\\:col-span-6');
+        if (leftPanel) {
+          leftPanel.style.backgroundImage = `linear-gradient(rgba(15,23,42,0.72), rgba(15,23,42,0.88)), url(${p.ui})`;
+          leftPanel.style.backgroundSize = 'cover';
+          leftPanel.style.backgroundPosition = 'center';
+        }
+      }
+      const paper = document.getElementById('mcqCard');
+      const omrPane = document.getElementById('omrLeftPane');
+      if (p.test) {
+        if (paper) { paper.style.backgroundImage = `linear-gradient(rgba(255,253,247,0.88), rgba(255,253,247,0.92)), url(${p.test})`; paper.classList.add('has-test-photo'); }
+        if (omrPane) { omrPane.style.backgroundImage = `linear-gradient(rgba(244,246,249,0.88), rgba(244,246,249,0.92)), url(${p.test})`; omrPane.classList.add('has-test-photo'); }
+      } else {
+        if (paper) { paper.style.backgroundImage = ''; paper.classList.remove('has-test-photo'); }
+        if (omrPane) { omrPane.style.backgroundImage = ''; omrPane.classList.remove('has-test-photo'); }
+      }
+    }
+    function bindPhotoInput(id, slot) {
+      document.getElementById(id)?.addEventListener('change', (e) => {
+        const f = e.target.files?.[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          const all = readJSON(RESET_KEYS.PHOTOS, {});
+          all[slot] = r.result;
+          writeJSON(RESET_KEYS.PHOTOS, all);
+          applyCustomPhotosV3();
+          showToast('Photo saved.', 'success');
+        };
+        r.readAsDataURL(f);
+      });
+    }
+    document.getElementById('openPhotosModalBtn')?.addEventListener('click', () => document.getElementById('photosModal').classList.remove('hidden'));
+    document.getElementById('closePhotosModalBtn')?.addEventListener('click', () => document.getElementById('photosModal').classList.add('hidden'));
+    bindPhotoInput('photoUploadUi', 'ui');
+    bindPhotoInput('photoUploadBg', 'bg');
+    bindPhotoInput('photoUploadTest', 'test');
+    document.getElementById('clearAllPhotosBtn')?.addEventListener('click', () => {
+      localStorage.removeItem(RESET_KEYS.PHOTOS);
+      applyCustomPhotosV3();
+      showToast('All custom photos reset.', 'info');
+    });
+
+    // Self-service password change (synced to local + Supabase cloud)
+    document.getElementById('openUserPassModalBtn')?.addEventListener('click', () => document.getElementById('userPassModal').classList.remove('hidden'));
+    document.getElementById('closeUserPassModalBtn')?.addEventListener('click', () => document.getElementById('userPassModal').classList.add('hidden'));
+    document.getElementById('userSelfPassForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentSession?.username || currentSession.role === 'guest') return showToast('Sign in to change password.', 'error');
+      const auth = await ensureDefaultAuth();
+      const newHash = await sha256(document.getElementById('userNewPassInput').value);
+      if (auth.users[currentSession.username]) auth.users[currentSession.username].hash = newHash;
+      writeJSON(STORAGE_KEYS.AUTH, auth);
+      if (supabaseClient) {
+        await supabaseClient.from('portal_progress').upsert({
+          username: '__portal_auth__',
+          custom_questions: auth,
+          updated_at: new Date().toISOString()
+        }, { onConflict: 'username' });
+      }
+      e.target.reset();
+      document.getElementById('userPassModal').classList.add('hidden');
+      showToast('Password updated across local & cloud.', 'success');
+    });
+
+    // Revision PDF Download (with full explanations)
+    document.getElementById('downloadRevisionPdfBtn')?.addEventListener('click', () => {
+      const attempts = getAttempts();
+      const target = revisionScopeSubjectId ? SUBJECT_PORTALS.filter((s) => s.id === revisionScopeSubjectId) : SUBJECT_PORTALS;
+      const items = target.flatMap((s) => s.subPortals.flatMap((sp) => getQuestionsForSub(sp).filter((q) => attempts[q.id]?.status === 'revision').map((q) => ({ s, sp, q }))));
+      if (!items.length) return showToast('No Revision items to export yet.', 'info');
+      const cards = items.map(({ s, sp, q }, i) => `
+        <div class="q-card">
+          <div class="q-head"><strong>${i + 1}. ${escapeSfgHtml(s.title)} · ${escapeSfgHtml(sp.name)}</strong><span class="tag">Revision</span></div>
+          <div class="q-stem">${renderSfgStemHtml(q.stem)}</div>
+          <div class="opts">${(q.options || []).map((o, oi) => `<div class="opt${o === q.answer ? ' ans' : ''}">(${String.fromCharCode(97 + oi)}) ${escapeSfgHtml(o)}${o === q.answer ? ' ✓' : ''}</div>`).join('')}</div>
+          <div class="exp"><strong>Full Explanation:</strong> ${escapeSfgHtml(q.explanation || 'No explanation provided.')}</div>
+        </div>
+      `).join('');
+      const doc = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>UPSC Prelims Revision PDF</title><style>
+        @page{size:A4;margin:14mm;}body{font-family:Georgia,serif;font-size:12.5px;line-height:1.45;color:#111827;margin:0;}
+        h1{font-size:18px;border-bottom:2px solid #0f172a;padding-bottom:6px;margin:0 0 12px;}
+        .q-card{border:1px solid #cbd5e1;border-radius:8px;padding:10px 12px;margin-bottom:10px;break-inside:avoid;background:#fffdf7;}
+        .q-head{display:flex;justify-content:space-between;font-family:system-ui,sans-serif;font-size:11px;margin-bottom:5px;}
+        .tag{background:#dcfce7;color:#166534;padding:1px 7px;border-radius:999px;font-weight:700;}
+        .opt.ans{color:#15803d;font-weight:700;}.exp{border-top:1px dashed #cbd5e1;margin-top:6px;padding-top:5px;font-family:system-ui,sans-serif;font-size:11.5px;}
+      </style></head><body><h1>Revision Queue (${items.length} Qs) — Pailot Prelims Tech Portal</h1>${cards}<script>window.onload=()=>setTimeout(()=>window.print(),180);<\/script></body></html>`;
+      const w = window.open('', '_blank', 'width=900,height=700');
+      if (w) { w.document.open(); w.document.write(doc); w.document.close(); }
+    });
+
+    // Download ALL questions in the active OMR test as an A4 PDF (not just current page)
+    document.getElementById('omrPrintBtn')?.addEventListener('click', (e) => {
+      e.stopImmediatePropagation();
+      if (!omrQuestions || !omrQuestions.length) return showToast('No questions loaded to export.', 'info');
+      const cards = omrQuestions.map((q, i) => `
+        <div class="q-card">
+          <div class="q-stem"><strong>${i + 1}.</strong> ${renderSfgStemHtml(q.stem)}</div>
+          <div class="opts">${(q.options || []).map((o, oi) => `<div>(${String.fromCharCode(97 + oi)}) ${escapeSfgHtml(o)}</div>`).join('')}</div>
+        </div>
+      `).join('');
+      const doc = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>All Questions A4 Paper</title><style>
+        @page{size:A4;margin:12mm;}body{font-family:Georgia,serif;font-size:11.5px;line-height:1.4;color:#111;margin:0;}
+        h1{font-size:16px;text-align:center;border-bottom:2px solid #000;padding-bottom:6px;margin:0 0 12px;}
+        .grid{column-count:2;column-gap:18px;}.q-card{break-inside:avoid;margin-bottom:10px;padding-bottom:6px;border-bottom:1px dashed #ccc;}
+        .opts{margin-top:3px;padding-left:10px;}
+      </style></head><body><h1>${escapeSfgHtml(document.getElementById('omrPaperHeading')?.textContent || 'UPSC Prelims Test Paper')} — All ${omrQuestions.length} Questions</h1><div class="grid">${cards}</div><script>window.onload=()=>setTimeout(()=>window.print(),180);<\/script></body></html>`;
+      const w = window.open('', '_blank', 'width=960,height=740');
+      if (w) { w.document.open(); w.document.write(doc); w.document.close(); }
+    }, true);
+
+    // Live Login Gateway Ticker (rotates explanations from portal banks)
+    let _gwTickIdx = 0, _gwTickPaused = false;
+    function getPortalFactsList() {
+      const facts = [];
+      SUBJECT_PORTALS.forEach((s) => s.subPortals.forEach((sp) => getQuestionsForSub(sp).forEach((q) => {
+        if (q.explanation) facts.push(`[${s.title}] ${q.explanation}`);
+      })));
+      Object.values(getPyqBank()).flat().forEach((q) => {
+        if (q.explanation) facts.push(`[PYQ] ${q.explanation}`);
+      });
+      return facts.length ? facts : ['Pailot Prelims Tech Portal: Add questions with explanations to populate live revision facts here.'];
+    }
+    function paintGwTicker() {
+      const el = document.getElementById('gwTickerText');
+      if (!el) return;
+      const list = getPortalFactsList();
+      el.textContent = list[((_gwTickIdx % list.length) + list.length) % list.length];
+    }
+    document.getElementById('gwTickerPrev')?.addEventListener('click', () => { _gwTickIdx--; paintGwTicker(); });
+    document.getElementById('gwTickerNext')?.addEventListener('click', () => { _gwTickIdx++; paintGwTicker(); });
+    document.getElementById('gwTickerToggle')?.addEventListener('click', (e) => {
+      _gwTickPaused = !_gwTickPaused;
+      e.target.textContent = _gwTickPaused ? '▶' : '❚❚';
+    });
+    setInterval(() => { if (!_gwTickPaused) { _gwTickIdx++; paintGwTicker(); } }, 9000);
+    paintGwTicker();
+    applyCustomPhotosV3();
+
+    // Auto live Cloud Sync on sign-in & click
+    document.getElementById('openSupabaseModalBtn')?.addEventListener('click', () => {
+      if (supabaseClient) {
+        pullFromSupabase(true);
+        pushToSupabase(true);
+      }
+    });
 
     // Boot
     (async function init() {

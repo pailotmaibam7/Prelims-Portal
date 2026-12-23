@@ -112,6 +112,29 @@
     body:not(.dark-mode) button.force-white, body:not(.dark-mode) #omrHeaderBar .text-white,
     body:not(.dark-mode) .bg-orange-500, body:not(.dark-mode) .bg-emerald-600, body:not(.dark-mode) .bg-rose-500,
     body:not(.dark-mode) .bg-slate-900 { color: #FFFFFF !important; }
+    body:not(.dark-mode) .text-rose-200, body:not(.dark-mode) .text-rose-300 { color: #9f1239 !important; }
+    body:not(.dark-mode) .text-emerald-200, body:not(.dark-mode) .text-emerald-300 { color: #065f46 !important; }
+    body:not(.dark-mode) .text-amber-200, body:not(.dark-mode) .text-amber-300 { color: #92400e !important; }
+    body:not(.dark-mode) .text-cyan-200, body:not(.dark-mode) .text-cyan-300 { color: #155e75 !important; }
+    body:not(.dark-mode) .text-violet-200, body:not(.dark-mode) .text-violet-300 { color: #5b21b6 !important; }
+    body:not(.dark-mode) .text-sky-200, body:not(.dark-mode) .text-sky-300 { color: #075985 !important; }
+    body:not(.dark-mode) .bg-rose-500\/15, body:not(.dark-mode) .bg-rose-500\/20 { background-color: #ffe4e6 !important; border-color: #fda4af !important; }
+    body:not(.dark-mode) .bg-emerald-500\/15, body:not(.dark-mode) .bg-emerald-500\/20 { background-color: #d1fae5 !important; border-color: #6ee7b7 !important; }
+    body:not(.dark-mode) .bg-amber-500\/15, body:not(.dark-mode) .bg-amber-500\/20 { background-color: #fef3c7 !important; border-color: #fcd34d !important; }
+    body:not(.dark-mode) .bg-orange-500\/20 { background-color: #ffedd5 !important; border-color: #fdba74 !important; }
+    body:not(.dark-mode) .bg-white\/10, body:not(.dark-mode) .bg-white\/15, body:not(.dark-mode) .bg-white\/20 {
+      background-color: #e2e8f0 !important; color: #0f172a !important;
+    }
+    body:not(.dark-mode) .room-mode-btn.bg-white\/20 { background-color: #0f172a !important; color: #ffffff !important; }
+    body:not(.dark-mode) #questionPaletteGrid button:not(.bg-emerald-500):not(.bg-rose-500):not(.bg-amber-400) {
+      background-color: #e2e8f0 !important; color: #0f172a !important; border-color: #cbd5e1 !important;
+    }
+    body:not(.dark-mode) #mcqCard .sfg-conf-strip { border-color: #111827 !important; }
+    body:not(.dark-mode) #mcqCard .sfg-conf-cell { border-color: #111827 !important; }
+    body:not(.dark-mode) #mcqCard .sfg-conf-box { background: #ffffff !important; color: #111827 !important; }
+    body:not(.dark-mode) #mcqCard .sfg-conf-cell.active .sfg-conf-box { background: #0f172a !important; color: #ffffff !important; }
+    #sessionBar { z-index: 60 !important; }
+    #practiceWorkspace .sticky, #questionPaletteCard { scroll-margin-top: 64px; }
     body.dark-mode .text-white { color: #F8FAFC; }
 
     /* Clean Subject Cards (SFG Style) */
@@ -1185,6 +1208,23 @@
       }
       return { intro: text, items: [], tail, isStatement: false };
     }
+
+    function toggleQuestionConfidence(qId, val) {
+      const next = getAttempts();
+      const cur = next[qId] || { selected: null, correct: false, status: 'unanswered', updatedAt: Date.now() };
+      cur.conf = cur.conf === val ? null : val;
+      next[qId] = cur;
+      saveAttempts(next);
+      return cur.conf;
+    }
+    function renderConfStripHtml(qId, activeVal, mode = 'practice') {
+      const bands = [['100','c100'],['75','c75'],['50','c50'],['0','c0']];
+      return `<div class="sfg-conf-strip" data-conf-mode="${mode}" data-conf-q="${qId}">${bands.map(([val, cls]) => {
+        const active = activeVal === val;
+        return `<div class="sfg-conf-cell ${cls} ${active ? 'active' : ''}" data-conf-val="${val}"><div class="sfg-conf-lbl">${val}%</div><div class="sfg-conf-box">${active ? '✓' : ''}</div></div>`;
+      }).join('')}</div>`;
+    }
+
     function renderSfgStemHtml(raw) {
       const m = formatMatchingStem(raw);
       if (m) {
@@ -1658,7 +1698,13 @@
             <div class="flex justify-between text-[11px] font-sans uppercase border-b border-black/15 pb-1.5"><span class="font-bold text-black">${s.title} · ${sp.name}</span><span class="text-rose-600 font-semibold">Mistake #${i + 1}</span></div>
             <div class="text-[15px] font-medium text-black">${renderSfgStemHtml(q.stem)}</div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.options.map((o, oi) => `<button type="button" data-mr-q="${q.id}" data-mr-ans="${q.answer.replace(/"/g, '&quot;')}" data-mr-opt="${o.replace(/"/g, '&quot;')}" class="upsc-paper-opt text-left px-3 py-2 text-sm flex gap-2"><span class="font-semibold">(${String.fromCharCode(97 + oi)})</span><span>${o}</span></button>`).join('')}</div>
+            ${renderConfStripHtml(q.id, attempts[q.id]?.conf, 'mistake-room')}
           </div>`).join('') : `<p class="text-sm text-slate-300 text-center py-8">No active mistakes in this filter.</p>`;
+        body.querySelectorAll('[data-conf-q] [data-conf-val]').forEach((cell) => cell.addEventListener('click', () => {
+          const qId = cell.closest('[data-conf-q]').dataset.confQ;
+          toggleQuestionConfidence(qId, cell.dataset.confVal);
+          renderMistakeRoom();
+        }));
         body.querySelectorAll('[data-mr-q]').forEach((b) => b.addEventListener('click', () => {
           const isC = b.dataset.mrOpt === b.dataset.mrAns, a = getAttempts();
           a[b.dataset.mrQ] = { ...a[b.dataset.mrQ], selected: b.dataset.mrOpt, correct: isC, status: isC ? 'revision' : 'mistake', updatedAt: Date.now() };
@@ -1774,7 +1820,7 @@
           <div class="grid grid-cols-1 gap-1.5 pl-7">${q.options.map((opt, oi) => `<button type="button" data-omr-q="${idx}" data-omr-opt="${opt.replace(/"/g, '&quot;')}" ${chosen ? 'disabled' : ''} class="text-left px-2.5 py-1.5 rounded text-[13px] flex gap-2 border ${chosen === opt ? 'bg-slate-900 text-white border-slate-900 font-semibold' : chosen ? 'bg-neutral-100 border-neutral-200 text-neutral-400' : 'bg-white border-neutral-200 hover:bg-neutral-50 text-black'}"><span class="font-bold">(${String.fromCharCode(65 + oi)})</span><span>${opt}</span></button>`).join('')}</div>
           <div class="sfg-conf-strip">
             ${[['100','c100'],['75','c75'],['50','c50'],['0','c0']].map(([val, cls]) => {
-              const active = omrAnswers['_conf_' + q.id] === val;
+              const active = (omrAnswers['_conf_' + q.id] ?? getAttempts()[q.id]?.conf) === val;
               return `<div class="sfg-conf-cell ${cls} ${active ? 'active' : ''}" data-omr-conf-q="${q.id}" data-omr-conf-val="${val}"><div class="sfg-conf-lbl">${val}%</div><div class="sfg-conf-box">${active ? '✓' : ''}</div></div>`;
             }).join('')}
           </div>
@@ -1782,8 +1828,15 @@
       }).join('');
       bookletEl.querySelectorAll('[data-omr-q]').forEach((b) => b.addEventListener('click', () => selectOmrOption(Number(b.dataset.omrQ), b.dataset.omrOpt)));
       bookletEl.querySelectorAll('[data-omr-conf-val]').forEach((c) => c.addEventListener('click', () => {
-        const key = '_conf_' + c.dataset.omrConfQ;
-        omrAnswers[key] = omrAnswers[key] === c.dataset.omrConfVal ? null : c.dataset.omrConfVal;
+        const qId = c.dataset.omrConfQ;
+        const key = '_conf_' + qId;
+        const nextVal = omrAnswers[key] === c.dataset.omrConfVal ? null : c.dataset.omrConfVal;
+        omrAnswers[key] = nextVal;
+        const nextAtt = getAttempts();
+        const cur = nextAtt[qId] || { selected: null, correct: false, status: 'unanswered', updatedAt: Date.now() };
+        cur.conf = nextVal;
+        nextAtt[qId] = cur;
+        saveAttempts(nextAtt);
         renderOmrMock();
       }));
       const pagesEl = document.getElementById('omrPageButtons');
@@ -2264,7 +2317,7 @@
       const html = target.map((subj) => {
         const items = subj.subPortals.flatMap((sp) => getQuestionsForSub(sp).filter((q) => { const r = attempts[q.id]; return r?.status === 'mistake' && (activeReasonFilter === 'all' || r.reason === activeReasonFilter); }).map((q) => ({ sp, q, rec: attempts[q.id] })));
         if (!items.length) return '';
-        return `<div class="rounded-2xl border border-white/15 bg-white/5 p-4 space-y-2"><h4 class="font-serif text-lg font-semibold text-white">${subj.title} (${items.length})</h4>${items.map(({ sp, q, rec }) => `<div class="p-3 rounded-xl bg-black/30 border border-rose-400/25 space-y-2 text-xs"><div class="flex justify-between gap-2"><div><span class="font-semibold text-rose-300">${sp.name}</span><p class="text-white mt-0.5">${q.stem}</p><p class="text-emerald-300">Ans: ${q.answer}</p></div><button type="button" data-jump="${subj.id}|${sp.id}|${q.id}" class="px-3 py-1 rounded-lg bg-rose-500 text-white shrink-0 h-fit">Repractice</button></div><select data-rq="${q.id}" class="px-2 py-1 rounded border border-white/15 bg-black/40 text-[11px] text-white"><option value="">Tag reason...</option>${['Recalling issue', 'Source issue', 'Reading issue', 'Application/focus'].map((l) => `<option value="${l}" ${rec.reason === l ? 'selected' : ''}>${l}</option>`).join('')}</select></div>`).join('')}</div>`;
+        return `<div class="rounded-2xl border border-white/15 bg-white/5 p-4 space-y-2"><h4 class="font-serif text-lg font-semibold text-white">${subj.title} (${items.length})</h4>${items.map(({ sp, q, rec }) => `<div class="p-3 rounded-xl bg-black/30 border border-rose-400/25 space-y-2 text-xs"><div class="flex justify-between gap-2"><div><span class="font-semibold text-rose-300">${sp.name}</span><p class="text-white mt-0.5">${q.stem}</p><p class="text-emerald-300">Ans: ${q.answer}${rec.conf ? ` · Conf: ${rec.conf}%` : ''}</p></div><button type="button" data-jump="${subj.id}|${sp.id}|${q.id}" class="px-3 py-1 rounded-lg bg-rose-500 text-white shrink-0 h-fit">Repractice</button></div><select data-rq="${q.id}" class="px-2 py-1 rounded border border-white/15 bg-black/40 text-[11px] text-white"><option value="">Tag reason...</option>${['Recalling issue', 'Source issue', 'Reading issue', 'Application/focus'].map((l) => `<option value="${l}" ${rec.reason === l ? 'selected' : ''}>${l}</option>`).join('')}</select></div>`).join('')}</div>`;
       }).filter(Boolean).join('');
       document.getElementById('mistakebookContent').innerHTML = html || `<p class="text-sm text-slate-300 text-center py-6">No mistakes match this filter.</p>`;
       document.querySelectorAll('[data-jump]').forEach((b) => b.addEventListener('click', () => { const [s, sp, q] = b.dataset.jump.split('|'); document.getElementById('mistakebookModal').classList.add('hidden'); jumpToQuestion(s, sp, q); }));

@@ -29,225 +29,179 @@
     };
   </script>
   <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #d9e1ec;
+      --text: #0f172a;
+      --muted: #526071;
+      --accent: #0f172a;
+      --accent-gold: #f59e0b;
+      --paper-bg: #fffdf7;
+      --paper-border: #d6d0c0;
+      --paper-ink: #111827;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --c100: #c7e5b4;
+      --c75: #f8dccb;
+      --c50: #fce99f;
+      --c0: #b8d8f2;
+    }
+    body.dark-mode {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1a2234;
+      --border: #2a3449;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --paper-bg: #1e2430;
+      --paper-border: #334155;
+      --paper-ink: #f1f5f9;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      --c100: #284b26;
+      --c75: #5c3a28;
+      --c50: #5d4c1c;
+      --c0: #1e425e;
+    }
+
     body {
-      background-color: #060913;
-      background-image:
-        radial-gradient(circle at 12% 18%, rgba(168, 85, 247, 0.26) 0px, transparent 42%),
-        radial-gradient(circle at 82% 20%, rgba(249, 115, 22, 0.20) 0px, transparent 40%),
-        radial-gradient(circle at 48% 58%, rgba(6, 182, 212, 0.22) 0px, transparent 46%),
-        radial-gradient(circle at 18% 85%, rgba(236, 72, 153, 0.20) 0px, transparent 42%),
-        radial-gradient(circle at 85% 82%, rgba(16, 185, 129, 0.18) 0px, transparent 44%);
-      background-attachment: fixed;
-      color: #F8FAFC;
-      font-family: 'Inter', system-ui, sans-serif;
+      background-color: var(--bg) !important;
+      background-image: none !important;
+      color: var(--text) !important;
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
     }
     .editorial-card {
-      background: rgba(15, 20, 36, 0.42);
-      backdrop-filter: blur(22px) saturate(135%);
-      -webkit-backdrop-filter: blur(22px) saturate(135%);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.10);
-      color: #F8FAFC;
+      background: var(--surface) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border: 1px solid var(--border) !important;
+      box-shadow: var(--shadow) !important;
+      color: var(--text) !important;
     }
-    .ambient-photo {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      pointer-events: none;
-      z-index: -2;
-      filter: saturate(1.2) contrast(1.06);
+    #sessionBar {
+      background: var(--surface) !important;
+      color: var(--text) !important;
+      border-bottom: 1px solid var(--border) !important;
     }
-    .ambient-vignette {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: -1;
-      background: radial-gradient(circle at center, rgba(6, 9, 19, 0.22) 0%, rgba(6, 9, 19, 0.68) 100%);
+    #sessionBadge {
+      background: var(--surface-2) !important;
+      border-color: var(--border) !important;
+      color: var(--muted) !important;
     }
-    .portal-watermark {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: -1;
-      overflow: hidden;
+    #themeToggleBtn {
+      background: var(--surface-2) !important;
+      border-color: var(--border) !important;
+      color: var(--text) !important;
     }
-    .portal-watermark-grid {
-      position: absolute;
-      inset: -20%;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6rem;
-      transform: rotate(-24deg);
-      align-content: center;
-      justify-items: center;
-      opacity: 0.032;
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      color: #FFFFFF;
-      user-select: none;
+    /* Clean text overrides so Tailwind dark-theme classes remain legible on light SFG surface */
+    body:not(.dark-mode) h1, body:not(.dark-mode) h2, body:not(.dark-mode) h3, body:not(.dark-mode) h4 { color: var(--text); }
+    body:not(.dark-mode) .text-white { color: var(--text); }
+    body:not(.dark-mode) .text-slate-100, body:not(.dark-mode) .text-slate-200 { color: #1e293b; }
+    body:not(.dark-mode) .text-slate-300, body:not(.dark-mode) .text-slate-400 { color: var(--muted); }
+    body:not(.dark-mode) .bg-black\/20, body:not(.dark-mode) .bg-black\/25, body:not(.dark-mode) .bg-black\/30,
+    body:not(.dark-mode) .bg-black\/35, body:not(.dark-mode) .bg-black\/40, body:not(.dark-mode) .bg-black\/45 {
+      background-color: var(--surface-2) !important;
     }
-    /* Auto-collapsible left-side quick actions dock */
-    #leftAutoDock {
-      position: fixed;
-      left: 0;
-      top: 56px;
-      bottom: 16px;
-      z-index: 45;
-      display: flex;
-      align-items: flex-start;
-      pointer-events: none;
+    body:not(.dark-mode) .bg-white\/5, body:not(.dark-mode) .bg-white\/10, body:not(.dark-mode) .bg-white\/15, body:not(.dark-mode) .bg-white\/20 {
+      background-color: var(--surface-2) !important;
     }
-    #leftAutoDockInner {
-      pointer-events: auto;
-      width: 44px;
-      max-height: calc(100vh - 76px);
-      overflow-y: auto;
-      overflow-x: hidden;
-      border-radius: 0 22px 22px 0;
-      padding: 10px 8px;
-      transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, box-shadow 0.2s ease;
-      background: rgba(15, 20, 36, 0.45);
-      backdrop-filter: blur(22px) saturate(140%);
-      -webkit-backdrop-filter: blur(22px) saturate(140%);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-left: none;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    body:not(.dark-mode) .border-white\/10, body:not(.dark-mode) .border-white\/15, body:not(.dark-mode) .border-white\/20 {
+      border-color: var(--border) !important;
     }
-    #leftAutoDock:hover #leftAutoDockInner,
-    #leftAutoDock:focus-within #leftAutoDockInner {
-      width: 250px;
-      padding: 12px;
-      background: rgba(15, 20, 36, 0.72);
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.50);
-    }
-    #leftAutoDock .dock-label,
-    #leftAutoDock .dock-items {
-      opacity: 0;
-      transform: translateX(-8px);
-      pointer-events: none;
-      transition: opacity 0.18s ease, transform 0.2s ease;
-      white-space: nowrap;
-    }
-    #leftAutoDock:hover .dock-label,
-    #leftAutoDock:hover .dock-items,
-    #leftAutoDock:focus-within .dock-label,
-    #leftAutoDock:focus-within .dock-items {
-      opacity: 1;
-      transform: translateX(0);
-      pointer-events: auto;
-    }
-    #leftAutoDock:hover .dock-collapsed-hint,
-    #leftAutoDock:focus-within .dock-collapsed-hint {
-      opacity: 0;
-      display: none;
-    }
-    body.light-mode {
-      background-color: #EEF4FA;
-      background-image:
-        radial-gradient(circle at 12% 18%, rgba(168, 85, 247, 0.14) 0px, transparent 44%),
-        radial-gradient(circle at 82% 20%, rgba(249, 115, 22, 0.13) 0px, transparent 42%),
-        radial-gradient(circle at 48% 58%, rgba(6, 182, 212, 0.16) 0px, transparent 48%),
-        radial-gradient(circle at 85% 82%, rgba(16, 185, 129, 0.13) 0px, transparent 44%);
-      color: #0F172A;
-    }
-    body.light-mode .ambient-vignette {
-      background: radial-gradient(circle at center, rgba(248, 250, 252, 0.35) 0%, rgba(226, 236, 247, 0.72) 100%);
-    }
-    body.light-mode .portal-watermark-grid { color: #0F172A; opacity: 0.04; }
-    body.light-mode .editorial-card {
-      background: rgba(255, 255, 255, 0.68);
-      border: 1px solid rgba(15, 23, 42, 0.12);
-      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
-      color: #0F172A;
-    }
-    body.light-mode #sessionBar {
-      background-color: rgba(255, 255, 255, 0.74);
-      color: #0F172A;
-      border-bottom-color: rgba(15, 23, 42, 0.12);
-    }
-    body.light-mode #sessionBadge {
-      background-color: rgba(15, 23, 42, 0.08);
-      border-color: rgba(15, 23, 42, 0.15);
-      color: #0F172A;
-    }
-    body.light-mode #leftAutoDockInner {
-      background: rgba(255, 255, 255, 0.68);
-      border-color: rgba(15, 23, 42, 0.14);
-    }
-    body.light-mode #leftAutoDock:hover #leftAutoDockInner,
-    body.light-mode #leftAutoDock:focus-within #leftAutoDockInner {
-      background: rgba(255, 255, 255, 0.90);
-    }
-    body.light-mode h1, body.light-mode h2, body.light-mode h3, body.light-mode h4 { color: #0F172A; }
-    body.light-mode .text-white { color: #0F172A; }
-    body.light-mode .subj-card, body.light-mode .subj-card .text-white, body.light-mode .subj-card p,
-    body.light-mode #omrHeaderBar .text-white, body.light-mode button.force-white { color: #FFFFFF; }
-    body.light-mode .text-slate-300, body.light-mode .text-slate-400 { color: #475569; }
-    body.light-mode .text-slate-200 { color: #1E293B; }
-    body.light-mode input:not([type="checkbox"]):not([type="file"]), body.light-mode select, body.light-mode textarea {
-      background-color: rgba(255, 255, 255, 0.88);
-      border-color: rgba(15, 23, 42, 0.18);
-      color: #0F172A;
-    }
-    body.light-mode option { background-color: #FFFFFF; color: #0F172A; }
+    body:not(.dark-mode) button.force-white, body:not(.dark-mode) #omrHeaderBar .text-white,
+    body:not(.dark-mode) .bg-orange-500, body:not(.dark-mode) .bg-emerald-600, body:not(.dark-mode) .bg-rose-500,
+    body:not(.dark-mode) .bg-slate-900 { color: #FFFFFF !important; }
+    body.dark-mode .text-white { color: #F8FAFC; }
+
+    /* Clean Subject Cards (SFG Style) */
     .subj-card {
-      position: relative;
-      overflow: hidden;
-      backdrop-filter: blur(20px) saturate(140%);
-      -webkit-backdrop-filter: blur(20px) saturate(140%);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-      color: #FFFFFF;
+      background: var(--surface) !important;
+      border: 1px solid var(--border) !important;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+      color: var(--text) !important;
+      transition: transform 0.14s ease, border-color 0.14s ease !important;
     }
     .subj-card:hover {
       transform: translateY(-2px);
-      border-color: rgba(255, 255, 255, 0.45);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
+      border-color: #f59e0b !important;
     }
-    .subj-current-events { background: linear-gradient(135deg, rgba(147, 51, 234, 0.46), rgba(219, 39, 119, 0.38)); }
-    .subj-history-culture { background: linear-gradient(135deg, rgba(194, 65, 12, 0.46), rgba(245, 158, 11, 0.38)); }
-    .subj-geography { background: linear-gradient(135deg, rgba(14, 116, 144, 0.48), rgba(56, 189, 248, 0.36)); }
-    .subj-polity-governance { background: linear-gradient(135deg, rgba(109, 40, 217, 0.48), rgba(192, 132, 252, 0.36)); }
-    .subj-economy-social { background: linear-gradient(135deg, rgba(168, 85, 247, 0.44), rgba(251, 146, 60, 0.34)); }
-    .subj-environment-ecology { background: linear-gradient(135deg, rgba(15, 118, 110, 0.48), rgba(52, 211, 153, 0.36)); }
-    .subj-science-tech { background: linear-gradient(135deg, rgba(30, 64, 175, 0.50), rgba(56, 189, 248, 0.36)); }
-    .subj-csat { background: linear-gradient(135deg, rgba(190, 18, 60, 0.46), rgba(245, 158, 11, 0.34)); }
-    body.light-mode .subj-current-events { background: linear-gradient(135deg, rgba(147, 51, 234, 0.78), rgba(219, 39, 119, 0.70)); }
-    body.light-mode .subj-history-culture { background: linear-gradient(135deg, rgba(194, 65, 12, 0.78), rgba(245, 158, 11, 0.70)); }
-    body.light-mode .subj-geography { background: linear-gradient(135deg, rgba(14, 116, 144, 0.80), rgba(2, 132, 199, 0.70)); }
-    body.light-mode .subj-polity-governance { background: linear-gradient(135deg, rgba(109, 40, 217, 0.80), rgba(147, 51, 234, 0.68)); }
-    body.light-mode .subj-economy-social { background: linear-gradient(135deg, rgba(168, 85, 247, 0.75), rgba(234, 88, 12, 0.68)); }
-    body.light-mode .subj-environment-ecology { background: linear-gradient(135deg, rgba(15, 118, 110, 0.80), rgba(5, 150, 105, 0.70)); }
-    body.light-mode .subj-science-tech { background: linear-gradient(135deg, rgba(30, 64, 175, 0.80), rgba(3, 105, 161, 0.70)); }
-    body.light-mode .subj-csat { background: linear-gradient(135deg, rgba(190, 18, 60, 0.78), rgba(217, 119, 6, 0.68)); }
+    .subj-card .text-white, .subj-card p { color: var(--text) !important; }
+    .subj-card .subj-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
 
-    input:not([type="checkbox"]):not([type="file"]), select, textarea { color: #F8FAFC; }
-    option { background-color: #0F172A; color: #F8FAFC; }
+    /* Auto-collapsible left-side quick actions dock (clean SFG surface) */
+    #leftAutoDock {
+      position: fixed; left: 0; top: 56px; bottom: 16px; z-index: 45;
+      display: flex; align-items: flex-start; pointer-events: none;
+    }
+    #leftAutoDockInner {
+      pointer-events: auto; width: 44px; max-height: calc(100vh - 76px);
+      overflow-y: auto; overflow-x: hidden; border-radius: 0 18px 18px 0; padding: 10px 8px;
+      transition: width 0.22s ease, background 0.2s ease;
+      background: var(--surface); border: 1px solid var(--border); border-left: none;
+      box-shadow: var(--shadow);
+    }
+    #leftAutoDock:hover #leftAutoDockInner, #leftAutoDock:focus-within #leftAutoDockInner {
+      width: 250px; padding: 12px;
+    }
+    #leftAutoDock .dock-label, #leftAutoDock .dock-items {
+      opacity: 0; transform: translateX(-8px); pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.2s ease; white-space: nowrap;
+    }
+    #leftAutoDock:hover .dock-label, #leftAutoDock:hover .dock-items,
+    #leftAutoDock:focus-within .dock-label, #leftAutoDock:focus-within .dock-items {
+      opacity: 1; transform: translateX(0); pointer-events: auto;
+    }
+    #leftAutoDock:hover .dock-collapsed-hint, #leftAutoDock:focus-within .dock-collapsed-hint {
+      opacity: 0; display: none;
+    }
+
+    input:not([type="checkbox"]):not([type="file"]), select, textarea {
+      background-color: var(--surface-2);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    option { background-color: var(--surface); color: var(--text); }
     .subtle-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
-    .subtle-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.22); border-radius: 9999px; }
-    body.light-mode .subtle-scroll::-webkit-scrollbar-thumb { background: rgba(15, 23, 42, 0.22); }
+    .subtle-scroll::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 9999px; }
 
+    /* ---------- SFG PHYSICAL QUESTION PAPER FORMAT ---------- */
     .upsc-paper-card {
-      background-color: rgba(252, 251, 247, 0.97);
-      border: 1.5px solid #2C2A29;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
-      font-family: 'Newsreader', 'Georgia', serif;
-      color: #1A1A1A;
+      background-color: var(--paper-bg) !important;
+      border: 1.5px solid var(--paper-border) !important;
+      box-shadow: none !important;
+      font-family: Georgia, 'Times New Roman', serif !important;
+      color: var(--paper-ink) !important;
     }
+    .sfg-stmt-list { margin: 5px 0 6px; padding: 0; list-style: none; }
+    .sfg-stmt-item { margin: 3px 0; padding-left: 20px; text-indent: -20px; line-height: 1.46; }
+    .sfg-stmt-label { font-weight: 700; }
+    .sfg-tail-line { margin-top: 6px; line-height: 1.44; }
+    .sfg-match-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+      margin: 7px 0 8px; padding: 6px 8px;
+      border-top: 1px dashed var(--paper-border);
+      border-bottom: 1px dashed var(--paper-border);
+      font-size: 0.96em; line-height: 1.4;
+    }
+    .sfg-match-col h4 { margin: 0 0 4px; font-size: 0.98em; font-weight: 800; font-family: Georgia, serif; }
+    .sfg-match-item { margin: 2px 0; padding-left: 16px; text-indent: -16px; }
+    .sfg-match-tail { margin-top: 4px; font-style: italic; }
+
     .upsc-paper-opt {
-      font-family: 'Newsreader', 'Georgia', serif;
-      border: 1px solid #C8C2B8;
-      background-color: #FFFFFF;
-      color: #1A1A1A;
+      font-family: Georgia, 'Times New Roman', serif;
+      border: 1px solid var(--paper-border);
+      background-color: transparent;
+      color: var(--paper-ink);
     }
-    .upsc-paper-opt:hover:not(:disabled) { background-color: #F4F1EA; border-color: #1A1A1A; }
-    .upsc-paper-opt:disabled { cursor: not-allowed; opacity: 0.82; }
-    .upsc-paper-opt.eliminated { opacity: 0.42; text-decoration: line-through; background-color: #F1F5F9; border-style: dashed; }
+    .upsc-paper-opt:hover:not(:disabled) { background-color: rgba(245, 158, 11, 0.14); border-color: var(--paper-ink); }
+    .upsc-paper-opt:disabled { cursor: not-allowed; opacity: 0.85; }
+    .upsc-paper-opt.eliminated { opacity: 0.42; text-decoration: line-through; border-style: dashed; }
+
     .omr-bubble {
       width: 24px; height: 24px; border-radius: 9999px; border: 1.5px solid #334155;
       font-size: 10px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
@@ -265,17 +219,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body class="min-h-screen antialiased selection:bg-fuchsia-500/30 selection:text-white relative">
-  <!-- Ambient Background Photo & Watermark -->
-  <img id="ambientBgPhoto" src="" alt="" class="ambient-photo opacity-40 hidden" />
-  <div class="ambient-vignette" aria-hidden="true"></div>
-  <div class="portal-watermark" aria-hidden="true">
-    <div class="portal-watermark-grid">
-      <span>Pailot Prelims Tech Portal</span><span>Pailot Prelims Tech Portal</span><span>Pailot Prelims Tech Portal</span>
-      <span>Pailot Prelims Tech Portal</span><span>Pailot Prelims Tech Portal</span><span>Pailot Prelims Tech Portal</span>
-      <span>Pailot Prelims Tech Portal</span><span>Pailot Prelims Tech Portal</span><span>Pailot Prelims Tech Portal</span>
-      <span>Pailot Prelims Tech Portal</span><span>Pailot Prelims Tech Portal</span><span>Pailot Prelims Tech Portal</span>
-    </div>
-  </div>
 
   <!-- Toast Notifications -->
   <div id="toastContainer" class="fixed top-14 right-4 z-[120] flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
@@ -296,7 +239,7 @@
   <!-- LOGIN VIEW -->
   <section id="loginView" class="min-h-[calc(100vh-44px)] flex items-center justify-center p-4 sm:p-8">
     <div class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 editorial-card rounded-3xl overflow-hidden">
-      <div class="lg:col-span-6 relative bg-gradient-to-br from-slate-900/90 via-indigo-950/80 to-slate-900/90 text-white p-8 sm:p-10 lg:p-12 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10 overflow-hidden">
+      <div class="lg:col-span-6 relative bg-[#0f172a] text-white p-8 sm:p-10 lg:p-12 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-800 overflow-hidden">
         <div class="relative z-10 space-y-5">
           <div class="flex items-center gap-3.5">
             <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-fuchsia-500 to-orange-500 border border-white/25 flex items-center justify-center shadow-lg">
@@ -404,10 +347,6 @@
           <button type="button" id="openUsersRoomBtn" class="hidden w-full text-left px-3 py-2 rounded-xl border border-sky-400/40 bg-sky-500/15 hover:bg-sky-500 hover:text-white text-sky-200 text-xs font-semibold transition">Users &amp; Access</button>
           <button type="button" id="openAuthModalBtn" class="hidden w-full text-left px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-semibold transition">Password &amp; Auth JSON</button>
           <button type="button" id="openRequestsModalBtn" class="hidden w-full text-left px-3 py-2 rounded-xl border border-amber-400/40 bg-amber-500/20 hover:bg-amber-500 hover:text-white text-amber-200 text-xs font-semibold transition">Requests (<span id="pendingReqCountBadge">0</span>)</button>
-          <label class="w-full block text-left px-3 py-2 rounded-xl border border-cyan-400/40 bg-cyan-500/15 hover:bg-cyan-500 hover:text-white text-cyan-200 text-xs font-semibold transition cursor-pointer">
-            Set Photos
-            <input id="localPhotoPicker" type="file" accept="image/*" class="hidden" />
-          </label>
           <button type="button" id="openSupabaseModalBtn" class="w-full text-left px-3 py-2 rounded-xl border border-emerald-400/40 bg-emerald-500/15 hover:bg-emerald-500 hover:text-white text-emerald-200 text-xs font-semibold transition">Cloud Sync (<span id="cloudSyncStatus">Off</span>)</button>
           <button type="button" id="logoutBtn" class="w-full text-left px-3 py-2 rounded-xl border border-rose-400/40 text-rose-300 hover:bg-rose-500 hover:text-white text-xs font-semibold transition">Sign Out</button>
         </div>
@@ -1161,6 +1100,106 @@
       }
     ];
 
+
+    // =========================================================================
+    // SFG FORMATTERS: MATCHING (List I / List II) & STATEMENTS (1./2., I./II., Statement-I/II)
+    // =========================================================================
+    function escapeSfgHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
+    function formatMatchingStem(raw) {
+      if (!raw || !/List[\s-]*I\b/i.test(raw) || !/List[\s-]*II\b/i.test(raw)) return null;
+      const m = raw.match(/^([\s\S]*)(List[\s-]*I(?:\s*\([^)]*\))?)\s*:?\s*([\s\S]*?)(List[\s-]*II(?:\s*\([^)]*\))?)\s*:?\s*([\s\S]*)$/i);
+      if (!m) return null;
+      const intro = m[1].trim(), l1Title = m[2].trim(), l1Body = m[3].trim(), l2Title = m[4].trim();
+      let l2Body = m[5].trim(), tail = '';
+      const tailMatch = l2Body.match(/((?:Code\s*(?:\([^)]*\))?\s*:?|Select the (?:correct )?answer|Which of the following)[\s\S]*)$/i);
+      if (tailMatch) { tail = tailMatch[1].trim(); l2Body = l2Body.slice(0, tailMatch.index).trim(); }
+      const splitItems = (txt, pat) => txt.split(pat).map((s) => s.trim().replace(/[;,]+$/, '').replace(/\.$/, '')).filter(Boolean);
+      const l1Items = splitItems(l1Body, /(?=\b[A-E]\.\s+)/);
+      const l2Items = splitItems(l2Body, /(?=\b[1-9]\.\s+)/);
+      if (l1Items.length < 2 || l2Items.length < 2) return null;
+      return { intro, l1Title, l1Items, l2Title, l2Items, tail };
+    }
+    function formatGeneralSfgStem(raw) {
+      if (!raw) return { intro: '', items: [], tail: '', isStatement: false };
+      let text = String(raw).trim(), tail = '';
+      const tailMatch = text.match(/((?:Select the (?:correct )?answer|Select the answer|Which (?:one )?of the (?:above|following)|Which of the statements|How many of the above|As per the Act|Code\s*(?:\([^)]*\))?\s*:?)[\s\S]*)$/i);
+      if (tailMatch && tailMatch.index > 15) { tail = tailMatch[1].trim(); text = text.slice(0, tailMatch.index).trim(); }
+      const stmtRe = /(?=\bStatement[\s-]*(?:\d+|[IVX]+)\s*:)/i;
+      if (stmtRe.test(text) && (text.match(/\bStatement[\s-]*(?:\d+|[IVX]+)\s*:/gi) || []).length >= 2) {
+        const parts = text.split(stmtRe).map((s) => s.trim()).filter(Boolean);
+        const intro = /Statement[\s-]*(?:\d+|[IVX]+)\s*:/i.test(parts[0]) ? '' : parts.shift();
+        return { intro, items: parts, tail, isStatement: true };
+      }
+      const numMatches = text.match(/(?:^|\s)[1-9]\.\s+/g) || [];
+      if (numMatches.length >= 2) {
+        const parts = text.split(/\s+(?=[1-9]\.\s+)/).map((s) => s.trim()).filter(Boolean);
+        let intro = ''; if (!/^[1-9]\.\s+/.test(parts[0])) intro = parts.shift();
+        if (parts.length >= 2) return { intro, items: parts, tail, isStatement: false };
+      }
+      const romMatches = text.match(/(?:^|\s)(?:I|II|III|IV|V)\.\s+/g) || [];
+      if (romMatches.length >= 2) {
+        const parts = text.split(/\s+(?=(?:I|II|III|IV|V)\.\s+)/).map((s) => s.trim()).filter(Boolean);
+        let intro = ''; if (!/^(?:I|II|III|IV|V)\.\s+/.test(parts[0])) intro = parts.shift();
+        if (parts.length >= 2) return { intro, items: parts, tail, isStatement: false };
+      }
+      return { intro: text, items: [], tail, isStatement: false };
+    }
+    function renderSfgStemHtml(raw) {
+      const m = formatMatchingStem(raw);
+      if (m) {
+        return `<div>${escapeSfgHtml(m.intro)}</div>
+          <div class="sfg-match-grid">
+            <div class="sfg-match-col"><h4>${escapeSfgHtml(m.l1Title)}</h4>${m.l1Items.map((it) => `<div class="sfg-match-item">${escapeSfgHtml(it)}</div>`).join('')}</div>
+            <div class="sfg-match-col"><h4>${escapeSfgHtml(m.l2Title)}</h4>${m.l2Items.map((it) => `<div class="sfg-match-item">${escapeSfgHtml(it)}</div>`).join('')}</div>
+          </div>
+          ${m.tail ? `<div class="sfg-match-tail">${escapeSfgHtml(m.tail)}</div>` : ''}`;
+      }
+      const fg = formatGeneralSfgStem(raw);
+      if (fg.items && fg.items.length >= 2) {
+        const lines = fg.items.map((line) => {
+          const lm = line.match(/^((?:Statement[\s-]*(?:\d+|[IVX]+)\s*:)|(?:[1-9]|I|II|III|IV|V)\.)\s*([\s\S]*)$/i);
+          if (lm && fg.isStatement) return `<div class="sfg-stmt-item"><span class="sfg-stmt-label">${escapeSfgHtml(lm[1])}</span> ${escapeSfgHtml(lm[2])}</div>`;
+          return `<div class="sfg-stmt-item">${escapeSfgHtml(line)}</div>`;
+        }).join('');
+        return `<div>${escapeSfgHtml(fg.intro)}</div><div class="sfg-stmt-list">${lines}</div>${fg.tail ? `<div class="sfg-tail-line">${escapeSfgHtml(fg.tail)}</div>` : ''}`;
+      }
+      return `<div>${escapeSfgHtml(fg.intro || raw)}</div>${fg.tail ? `<div class="sfg-tail-line">${escapeSfgHtml(fg.tail)}</div>` : ''}`;
+    }
+    // Helper to parse SFG-style JSON OR Pipe import into normalized question objects
+    function parseSfgImportText(raw, defaultFormat = 'MCQ') {
+      const t = String(raw || '').trim();
+      if (!t) return [];
+      if (t.startsWith('[') || t.startsWith('{')) {
+        const parsed = JSON.parse(t);
+        const arr = Array.isArray(parsed) ? parsed : (parsed.questions || []);
+        const letters = { a: 0, b: 1, c: 2, d: 3 };
+        return arr.map((item) => {
+          const opts = Array.isArray(item.options) ? item.options.map((x) => String(x || '').trim()) : [];
+          let ans = String(item.answer || '').trim();
+          const low = ans.toLowerCase();
+          if (low in letters && opts[letters[low]]) ans = opts[letters[low]];
+          return {
+            format: item.format || defaultFormat,
+            stem: String(item.stem || '').trim(),
+            options: opts,
+            answer: ans,
+            explanation: String(item.explanation || '').trim()
+          };
+        }).filter((q) => q.stem && q.options.length >= 2);
+      }
+      return t.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).map((l) => {
+        const p = l.split('|').map((x) => x.trim());
+        if (p.length < 6) return null;
+        const opts = [p[1], p[2], p[3], p[4]];
+        let ans = p[5];
+        const letters = { a: 0, b: 1, c: 2, d: 3 };
+        if (ans.toLowerCase() in letters && opts[letters[ans.toLowerCase()]]) ans = opts[letters[ans.toLowerCase()]];
+        return { format: defaultFormat, stem: p[0], options: opts, answer: ans, explanation: p[6] || '' };
+      }).filter(Boolean);
+    }
+
     // =========================================================================
     // STATE & STORAGE HELPERS
     // =========================================================================
@@ -1219,17 +1258,13 @@
       setTimeout(() => el.remove(), 3400);
     }
     function applyThemeMode(mode) {
-      const isLight = mode === 'light';
-      document.body.classList.toggle('light-mode', isLight);
+      const isDark = mode === 'dark';
+      document.body.classList.toggle('dark-mode', isDark);
       const btn = document.getElementById('themeToggleBtn');
-      if (btn) btn.textContent = isLight ? 'Dark Mode' : 'Light Mode';
-      localStorage.setItem(STORAGE_KEYS.THEME, isLight ? 'light' : 'dark');
+      if (btn) btn.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+      localStorage.setItem(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
     }
-    function applyLocalBgPhoto(dataUrl = null) {
-      const src = dataUrl || localStorage.getItem(STORAGE_KEYS.LOCAL_BG);
-      const img = document.getElementById('ambientBgPhoto');
-      if (img && src) { img.src = src; img.classList.remove('hidden'); }
-    }
+    function applyLocalBgPhoto() {}
     function ordinal(n) { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
     function calcMarks(c, w) { return Number(((c * 2) - (w * (2 / 3))).toFixed(2)); }
     function formatTime(secs) {
@@ -1494,7 +1529,7 @@
             <span class="font-semibold">${isExam && !examSubmitted ? (prior ? 'Locked' : 'Unanswered') : (prior ? (prior.status === 'revision' ? 'Revision' : prior.correct ? 'Mastered' : 'Mistakebook') : q.format)}</span>
           </div>
         </div>
-        <div class="flex items-start gap-3 text-[15px] sm:text-base leading-relaxed text-black"><span class="font-bold shrink-0">${activeQuestionIndex + 1}.</span><p class="font-medium">${q.stem}</p></div>
+        <div class="flex items-start gap-3 text-[15px] sm:text-base leading-relaxed text-black"><span class="font-bold shrink-0">${activeQuestionIndex + 1}.</span><div class="font-medium flex-1">${renderSfgStemHtml(q.stem)}</div></div>
         <div class="space-y-2 pl-6 sm:pl-7">
           ${ordered.map((opt, i) => {
             const isChosen = prior?.selected === opt, isRight = showFeedback && prior && opt === q.answer;
@@ -1567,7 +1602,7 @@
         body.innerHTML = mistakes.length ? mistakes.map(({ s, sp, q }, i) => `
           <div class="upsc-paper-card rounded-lg p-5 space-y-3">
             <div class="flex justify-between text-[11px] font-sans uppercase border-b border-black/15 pb-1.5"><span class="font-bold text-black">${s.title} · ${sp.name}</span><span class="text-rose-600 font-semibold">Mistake #${i + 1}</span></div>
-            <p class="text-[15px] font-medium text-black">${q.stem}</p>
+            <div class="text-[15px] font-medium text-black">${renderSfgStemHtml(q.stem)}</div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.options.map((o, oi) => `<button type="button" data-mr-q="${q.id}" data-mr-ans="${q.answer.replace(/"/g, '&quot;')}" data-mr-opt="${o.replace(/"/g, '&quot;')}" class="upsc-paper-opt text-left px-3 py-2 text-sm flex gap-2"><span class="font-semibold">(${String.fromCharCode(97 + oi)})</span><span>${o}</span></button>`).join('')}</div>
           </div>`).join('') : `<p class="text-sm text-slate-300 text-center py-8">No active mistakes in this filter.</p>`;
         body.querySelectorAll('[data-mr-q]').forEach((b) => b.addEventListener('click', () => {
@@ -1681,7 +1716,7 @@
       bookletEl.innerHTML = pageItems.map((q, off) => {
         const idx = start + off, chosen = omrAnswers[q.id];
         return `<div class="border-b border-dashed border-neutral-300 pb-4 space-y-2.5 font-serif text-black">
-          <div class="flex items-start gap-2.5 text-[14px] leading-relaxed"><span class="font-bold font-sans text-xs px-1.5 py-0.5 rounded bg-neutral-100 border border-neutral-300 shrink-0">${idx + 1}.</span><p class="font-medium">${q.stem}</p></div>
+          <div class="flex items-start gap-2.5 text-[14px] leading-relaxed"><span class="font-bold font-sans text-xs px-1.5 py-0.5 rounded bg-neutral-100 border border-neutral-300 shrink-0">${idx + 1}.</span><div class="font-medium flex-1">${renderSfgStemHtml(q.stem)}</div></div>
           <div class="grid grid-cols-1 gap-1.5 pl-7">${q.options.map((opt, oi) => `<button type="button" data-omr-q="${idx}" data-omr-opt="${opt.replace(/"/g, '&quot;')}" ${chosen ? 'disabled' : ''} class="text-left px-2.5 py-1.5 rounded text-[13px] flex gap-2 border ${chosen === opt ? 'bg-slate-900 text-white border-slate-900 font-semibold' : chosen ? 'bg-neutral-100 border-neutral-200 text-neutral-400' : 'bg-white border-neutral-200 hover:bg-neutral-50 text-black'}"><span class="font-bold">(${String.fromCharCode(65 + oi)})</span><span>${opt}</span></button>`).join('')}</div>
         </div>`;
       }).join('');
@@ -1796,7 +1831,11 @@
         document.getElementById('pyqSaveBulkBtn').addEventListener('click', () => {
           const raw = document.getElementById('pyqBulkInput').value.trim(); if (!raw) return;
           const list = [...(bank[sub.id] || [])]; let added = 0;
-          raw.split(/\r?\n/).forEach((l) => { const p = l.split('|').map((x) => x.trim()); if (p.length >= 6) { list.push({ id: `pyq_${sub.id}_${Date.now()}_${added++}`, format: 'PYQ', stem: p[0], options: [p[1], p[2], p[3], p[4]], answer: p[5], explanation: p[6] || '' }); } });
+          try {
+            parseSfgImportText(raw, 'PYQ').forEach((q) => {
+              list.push({ id: `pyq_${sub.id}_${Date.now()}_${added++}`, ...q });
+            });
+          } catch { return showToast('Invalid JSON or pipe format.', 'error'); }
           bank[sub.id] = list; savePyqBank(bank); showToast(`Saved ${added} PYQ(s).`, 'success'); renderPyqRoom();
         });
         document.getElementById('pyqClearSubBtn').addEventListener('click', () => { bank[sub.id] = []; savePyqBank(bank); renderPyqRoom(); });
@@ -1983,7 +2022,7 @@
     }
 
     // Bindings
-    document.getElementById('themeToggleBtn').addEventListener('click', () => applyThemeMode(document.body.classList.contains('light-mode') ? 'dark' : 'light'));
+    document.getElementById('themeToggleBtn').addEventListener('click', () => applyThemeMode(document.body.classList.contains('dark-mode') ? 'light' : 'dark'));
     document.querySelectorAll('.role-tab').forEach((btn) => btn.addEventListener('click', () => {
       document.querySelectorAll('.role-tab').forEach((b) => b.className = `role-tab py-2.5 px-3 rounded-xl text-sm font-semibold ${b === btn ? 'bg-white/15 text-white border border-white/20' : 'text-slate-300 hover:text-white'}`);
       document.getElementById('loginUsername').value = btn.dataset.role === 'admin' ? 'pailotmaibam7' : '';
@@ -2006,10 +2045,7 @@
     });
     document.getElementById('demoPreviewBtn').addEventListener('click', () => { const s = { username: 'guest', role: 'guest', label: 'Guest Preview' }; writeJSON(STORAGE_KEYS.SESSION, s); applySessionUI(s); });
     document.getElementById('logoutBtn').addEventListener('click', () => { localStorage.removeItem(STORAGE_KEYS.SESSION); resetTimer(); applySessionUI(null); });
-    document.getElementById('localPhotoPicker').addEventListener('change', (e) => {
-      const f = e.target.files?.[0]; if (!f) return; const r = new FileReader();
-      r.onload = () => { localStorage.setItem(STORAGE_KEYS.LOCAL_BG, r.result); applyLocalBgPhoto(r.result); showToast('Background photo updated.', 'success'); }; r.readAsDataURL(f);
-    });
+
 
     document.querySelectorAll('.filter-btn').forEach((b) => b.addEventListener('click', () => { activeFilter = b.dataset.filter; document.querySelectorAll('.filter-btn').forEach((x) => x.className = `filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold ${x === b ? 'bg-white/20 text-white' : 'text-slate-300'}`); renderSubjects(); }));
     document.getElementById('backToRoomsBtn').addEventListener('click', () => { randomMockPool = null; examSubmitted = false; examResponses = {}; setMainView('dashboard'); resetTimer(); renderSubjects(); });
@@ -2136,7 +2172,15 @@
       const stem = document.getElementById('newQStem').value.trim();
       if (stem) { const opts = ['newQOptA', 'newQOptB', 'newQOptC', 'newQOptD'].map((id) => document.getElementById(id).value.trim()).filter(Boolean), ans = document.getElementById('newQCorrectText').value.trim(); if (opts.includes(ans)) { b.push({ id: `custom_${Date.now()}_${added++}`, format: fmt, stem, options: opts, answer: ans, explanation: document.getElementById('newQExp').value.trim() || '' }); } }
       const bulk = document.getElementById('bulkQInput').value.trim();
-      if (bulk) bulk.split('\n').forEach((l) => { const p = l.split('|').map((x) => x.trim()); if (p.length >= 6) b.push({ id: `custom_${Date.now()}_b${added++}`, format: fmt, stem: p[0], options: [p[1], p[2], p[3], p[4]], answer: p[5], explanation: p[6] || '' }); });
+      if (bulk) {
+        try {
+          parseSfgImportText(bulk, fmt).forEach((q) => {
+            b.push({ id: `custom_${Date.now()}_b${added++}`, ...q });
+          });
+        } catch (err) {
+          return showToast('Invalid JSON or pipe format in Bulk Import.', 'error');
+        }
+      }
       if (!added) return showToast('Enter a valid question or bulk lines.', 'error');
       all[tid] = b; writeJSON(STORAGE_KEYS.CUSTOM_QS, all); setSyncDirty('questions', true); e.target.reset(); document.getElementById('addQuestionModal').classList.add('hidden');
       renderSubjects(); if (activeView === 'subject') renderPracticeWorkspace(); showToast(`Added ${added} question(s).`, 'success');
@@ -2244,7 +2288,7 @@
 
     // Boot
     (async function init() {
-      applyThemeMode(localStorage.getItem(STORAGE_KEYS.THEME) || 'dark');
+      applyThemeMode(localStorage.getItem(STORAGE_KEYS.THEME) || 'light');
       applyLocalBgPhoto();
       await ensureDefaultAuth();
       initSupabaseClient();

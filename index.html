@@ -376,7 +376,31 @@
     }
     .omr-body { flex: 1; display: grid; grid-template-columns: 1fr 330px; min-height: 0; }
     @media (max-width: 960px) { .omr-body { grid-template-columns: 1fr; } }
-    .omr-left { overflow-y: auto; padding: 24px; background-size: cover; background-position: center; }
+    .omr-left {
+      overflow-y: auto; padding: 20px 24px 36px; background-size: cover; background-position: center;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .omr-sheet-page {
+      background: var(--paper); border: 1.5px solid var(--paper-line); border-radius: 14px;
+      padding: 20px 22px; font-family: 'Newsreader', Georgia, serif;
+    }
+    .omr-sheet-hdr {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1.5px solid var(--paper-line);
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 700;
+    }
+    .omr-two-col {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start;
+    }
+    @media (max-width: 760px) { .omr-two-col { grid-template-columns: 1fr; } }
+    .omr-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    .omr-col:first-child { border-right: 1px solid var(--paper-line); padding-right: 18px; }
+    @media (max-width: 760px) { .omr-col:first-child { border-right: none; padding-right: 0; } }
+    .omr-q-item { break-inside: avoid; }
+    .omr-pager {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+      padding-top: 8px;
+    }
     .omr-right {
       overflow-y: auto; padding: 16px; background: var(--surface); border-left: 1px solid var(--border);
     }
@@ -838,6 +862,22 @@
             <div class="match-col"><h4>${esc(m[4])}</h4>${sp(m[5], /(?=\b[1-9]\.\s+)/).map((i) => `<div class="match-item">${esc(i)}</div>`).join('')}</div>
           </div>`;
         }
+      }
+      const tailMatch = s.match(/((?:Select the (?:correct )?answer|Which (?:one )?of the (?:above|following)|Which of the statements|How many of the above)[\s\S]*)$/i);
+      let main = s, tail = '';
+      if (tailMatch && tailMatch.index > 20) {
+        tail = tailMatch[1].trim();
+        main = s.slice(0, tailMatch.index).trim();
+      }
+      const stmtParts = main.split(/(?=\bStatement[-\s]*(?:I|II|III|IV|1|2|3|4)\s*:)/i).map((x) => x.trim()).filter(Boolean);
+      if (stmtParts.length >= 2) {
+        const intro = /Statement/i.test(stmtParts[0]) ? '' : stmtParts.shift();
+        return `<div>${esc(intro)}</div><div style="margin:6px 0;">${stmtParts.map((p) => `<div style="margin:3px 0;padding-left:14px;">${esc(p)}</div>`).join('')}</div>${tail ? `<div style="margin-top:6px;">${esc(tail)}</div>` : ''}`;
+      }
+      const numParts = main.split(/\s+(?=[1-6]\.\s+)/).map((x) => x.trim()).filter(Boolean);
+      if (numParts.length >= 2) {
+        const intro = /^[1-6]\.\s+/.test(numParts[0]) ? '' : numParts.shift();
+        return `<div>${esc(intro)}</div><div style="margin:6px 0;">${numParts.map((p) => `<div style="margin:3px 0;padding-left:18px;text-indent:-18px;">${esc(p)}</div>`).join('')}</div>${tail ? `<div style="margin-top:6px;">${esc(tail)}</div>` : ''}`;
       }
       return esc(s);
     }
@@ -1342,7 +1382,7 @@
     }
 
     function launchOmr(qs, isPyq, title) {
-      omrQs = qs; omrAns = {}; omrConf = {}; omrReview = {}; omrIsPyq = isPyq; omrTitleStr = title; omrSecs = qs.length * 72;
+      omrQs = qs; omrAns = {}; omrConf = {}; omrReview = {}; omrPage = 0; omrIsPyq = isPyq; omrTitleStr = title; omrSecs = qs.length * 72;
       $('omrTitle').textContent = title; $('omrTotal').textContent = qs.length;
       clearInterval(omrTimer);
       omrTimer = setInterval(() => {
@@ -1352,15 +1392,94 @@
       $('omrOverlay').classList.remove('hidden');
       renderOmr();
     }
+    let omrPage = 0;
+    function buildDynamicOmrPages(qs, containerEl) {
+      if (!qs || !qs.length) return [];
+      const availW = Math.max(360, (containerEl?.clientWidth || 860) - 96);
+      const isSingleCol = window.innerWidth <= 760;
+      const colW = isSingleCol ? availW : Math.max(240, (availW - 44) / 2);
+      const maxColH = Math.max(760, Math.round(colW * 1.95));
+
+      let probe = document.getElementById('omrMeasureProbe');
+      if (!probe) {
+        probe = document.createElement('div');
+        probe.id = 'omrMeasureProbe';
+        probe.style.cssText = 'position:fixed;top:-9999px;left:-9999px;visibility:hidden;pointer-events:none;font-family:'Newsreader',Georgia,serif;';
+        document.body.appendChild(probe);
+      }
+      probe.style.width = `${colW}px`;
+
+      const pages = [];
+      let page = { left: [], right: [] };
+      let leftH = 0, rightH = 0, onRight = false;
+
+      qs.forEach((q, i) => {
+        probe.innerHTML = `<div class="omr-q-item">
+          <div style="font-weight:700;margin-bottom:6px;font-family:'Plus Jakarta Sans',sans-serif;font-size:12.5px;">Q.${i + 1})</div>
+          <div style="margin-bottom:10px;font-size:15px;">${formatStem(q.stem)}</div>
+          <div class="opt-list">${q.options.map((o, oi) => `<button type="button" class="opt-btn">(${String.fromCharCode(65 + oi)}) ${esc(o)}</button>`).join('')}</div>
+          <div class="conf-strip">${[['100','c100'],['75','c75'],['50','c50'],['0','c0']].map(([v, c]) => `<div class="conf-cell ${c}"><div class="conf-lbl">${v}%</div><div class="conf-box"></div></div>`).join('')}</div>
+        </div>`;
+        const h = (probe.firstElementChild?.offsetHeight || 220) + 22;
+        const item = { q, idx: i };
+
+        if (isSingleCol) {
+          if (leftH + h <= maxColH || page.left.length === 0) { page.left.push(item); leftH += h; }
+          else { pages.push(page); page = { left: [item], right: [] }; leftH = h; }
+          return;
+        }
+        if (!onRight) {
+          if (leftH + h <= maxColH || page.left.length === 0) { page.left.push(item); leftH += h; }
+          else {
+            onRight = true;
+            if (rightH + h <= maxColH || page.right.length === 0) { page.right.push(item); rightH += h; }
+            else { pages.push(page); page = { left: [item], right: [] }; leftH = h; rightH = 0; onRight = false; }
+          }
+        } else {
+          if (rightH + h <= maxColH || page.right.length === 0) { page.right.push(item); rightH += h; }
+          else { pages.push(page); page = { left: [item], right: [] }; leftH = h; rightH = 0; onRight = false; }
+        }
+      });
+      if (page.left.length || page.right.length) pages.push(page);
+      probe.innerHTML = '';
+      return pages;
+    }
+
     function renderOmr() {
+      const pages = buildDynamicOmrPages(omrQs, $('omrLeft'));
+      const totalPages = Math.max(1, pages.length);
+      if (omrPage >= totalPages) omrPage = totalPages - 1;
+      const cur = pages[omrPage] || { left: [], right: [] };
+
+      const renderItem = ({ q, idx: i }) => `<div class="omr-q-item">
+        <div style="font-weight:700;margin-bottom:6px;font-family:'Plus Jakarta Sans',sans-serif;font-size:12.5px;">Q.${i + 1})</div>
+        <div style="margin-bottom:10px;font-size:15px;">${formatStem(q.stem)}</div>
+        <div class="opt-list">${q.options.map((o, oi) => `<button type="button" class="opt-btn ${omrAns[q.id] === o ? 'picked' : ''}" data-oq="${q.id}" data-oo="${esc(o)}">(${String.fromCharCode(65 + oi)}) ${esc(o)}</button>`).join('')}</div>
+        <div class="conf-strip">${[['100','c100'],['75','c75'],['50','c50'],['0','c0']].map(([v, c]) => `<div class="conf-cell ${c} ${omrConf[q.id] === v ? 'active' : ''}" data-ocq="${q.id}" data-ocv="${v}"><div class="conf-lbl">${v}%</div><div class="conf-box">${omrConf[q.id] === v ? '✓' : ''}</div></div>`).join('')}</div>
+      </div>`;
+
       $('omrMarked').textContent = Object.keys(omrAns).length;
-      $('omrLeft').innerHTML = omrQs.map((q, i) => `
-        <div class="card" style="margin-bottom:16px;background:var(--paper);">
-          <div style="font-weight:700;margin-bottom:8px;">Q.${i + 1})</div>
-          <div style="margin-bottom:10px;font-family:'Newsreader',Georgia,serif;font-size:16px;">${formatStem(q.stem)}</div>
-          <div class="opt-list">${q.options.map((o, oi) => `<button type="button" class="opt-btn ${omrAns[q.id] === o ? 'picked' : ''}" data-oq="${q.id}" data-oo="${esc(o)}">(${String.fromCharCode(65 + oi)}) ${esc(o)}</button>`).join('')}</div>
-          <div class="conf-strip">${[['100','c100'],['75','c75'],['50','c50'],['0','c0']].map(([v, c]) => `<div class="conf-cell ${c} ${omrConf[q.id] === v ? 'active' : ''}" data-ocq="${q.id}" data-ocv="${v}"><div class="conf-lbl">${v}%</div><div class="conf-box">${omrConf[q.id] === v ? '✓' : ''}</div></div>`).join('')}</div>
-        </div>`).join('');
+      $('omrLeft').innerHTML = `
+        <div class="omr-sheet-page">
+          <div class="omr-sheet-hdr">
+            <span>${esc(omrTitleStr || 'Series A Booklet')}</span>
+            <span>Page ${omrPage + 1} / ${totalPages} · ${omrQs.length} Qs</span>
+          </div>
+          <div class="omr-two-col">
+            <div class="omr-col">${cur.left.map(renderItem).join('')}</div>
+            <div class="omr-col">${cur.right.map(renderItem).join('')}</div>
+          </div>
+        </div>
+        <div class="omr-pager">
+          <button type="button" class="btn btn-sm" id="omrPrevPg" ${omrPage === 0 ? 'disabled' : ''}>‹ Prev Page</button>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;">
+            ${Array.from({ length: totalPages }, (_, p) => `<button type="button" class="btn btn-sm ${p === omrPage ? 'btn-brand' : ''}" data-omrpg="${p}">${p + 1}</button>`).join('')}
+          </div>
+          <button type="button" class="btn btn-sm" id="omrNextPg" ${omrPage >= totalPages - 1 ? 'disabled' : ''}>Next Page ›</button>
+        </div>`;
+      $('omrPrevPg')?.addEventListener('click', () => { if (omrPage > 0) { omrPage--; renderOmr(); } });
+      $('omrNextPg')?.addEventListener('click', () => { if (omrPage < totalPages - 1) { omrPage++; renderOmr(); } });
+      $('omrLeft').querySelectorAll('[data-omrpg]').forEach((b) => b.addEventListener('click', () => { omrPage = Number(b.dataset.omrpg); renderOmr(); }));
       $('omrGrid').innerHTML = omrQs.map((q, i) => `<div class="omr-row ${omrReview[q.id] ? 'rev' : ''}">
         <strong>${String(i + 1).padStart(2, '0')}</strong>
         <div style="display:flex;gap:3px;">${q.options.slice(0, 4).map((o, oi) => `<button type="button" class="omr-bub ${omrAns[q.id] === o ? 'filled' : ''}" data-oq="${q.id}" data-oo="${esc(o)}">${String.fromCharCode(65 + oi)}</button>`).join('')}</div>

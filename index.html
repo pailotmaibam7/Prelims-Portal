@@ -386,6 +386,19 @@
     }
     .omr-bub.filled { background: #0f172a; color: #fff; border-color: #0f172a; }
     [data-theme="dark"] .omr-bub.filled { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+
+    .opt-btn.marked { outline: 2px solid var(--accent); }
+    .omr-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 4px 6px; border-radius: 8px; font-size: 12px;
+    }
+    .omr-row.rev { background: var(--accent-soft); }
+    .omr-flag {
+      border: 1px solid var(--border-strong); background: transparent; color: var(--ink-muted);
+      border-radius: 6px; padding: 2px 6px; font-size: 10px; font-weight: 700; cursor: pointer;
+    }
+    .omr-flag.on { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+
   </style>
 </head>
 <body>
@@ -532,7 +545,13 @@
             <button type="button" class="btn btn-sm" id="backHomeBtn">← All Subjects</button>
             <h2 class="serif" id="wsSubjTitle">Polity &amp; Governance</h2>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <select id="wsScopeSel" class="btn btn-sm" style="font-weight:700;">
+              <option value="sub">Sub-Subject</option>
+              <option value="subject">Subject</option>
+              <option value="cross">Cross-Subject</option>
+            </select>
+            <input id="wsCountIn" type="number" min="1" max="200" placeholder="All" title="Questions to practice" style="width:68px;padding:6px 8px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface-soft);color:var(--ink);font-size:12px;font-weight:700;" />
             <button type="button" class="btn btn-sm" id="wsModeToggle">Mode: Practice</button>
             <span class="pill pill-accent" id="wsTimer">00:00</span>
             <button type="button" class="btn btn-sm" id="wsTimerBtn">Start</button>
@@ -695,8 +714,10 @@
 
     let session = null, sb = null, paperFilter = 'all';
     let curSubjId = 'polity', curSubId = 'pol-fr', curTestSlot = 'all', curQIdx = 0;
+    let wsScope = 'sub', wsLimit = 0, wsWrongOnly = false;
     let wsMode = 'practice', wsTimer = null, wsSecs = 0;
-    let pyqTab = 'practice', omrQs = [], omrAns = {}, omrConf = {}, omrTimer = null, omrSecs = 0, omrIsPyq = false;
+    let pyqTab = 'practice', pyqScope = 'cross', pyqSubjId = 'polity', pyqSubId = 'pol-fr', pyqLimit = 100;
+    let omrQs = [], omrAns = {}, omrConf = {}, omrReview = {}, omrTimer = null, omrSecs = 0, omrIsPyq = false, omrTitleStr = '';
     let tickIdx = 0, tickPaused = false;
 
     const sk = (base) => `${base}_${session?.username || 'guest'}`;
@@ -724,6 +745,74 @@
       const out = [];
       SUBJECTS.forEach((s) => s.subs.forEach((sp) => getQsForSub(sp.id, 'all').forEach((q) => out.push({ ...q, _subj: s.title, _subjId: s.id, _sub: sp.name, _subId: sp.id }))));
       return out;
+    }
+
+    // Proportional sampling across rooms (subjects or sub-subjects)
+    function sampleProportionally(buckets, targetCount) {
+      const nonEmpty = buckets.filter((b) => Array.isArray(b.items) && b.items.length > 0);
+      const totalAvail = nonEmpty.reduce((acc, b) => acc + b.items.length, 0);
+      if (!totalAvail) return [];
+      const n = Math.min(totalAvail, Math.max(1, Number(targetCount) || 100));
+      const picked = [];
+      const used = new Set();
+
+      // First pass: proportional quota per bucket
+      let quotas = nonEmpty.map((b) => {
+        const raw = (b.items.length / totalAvail) * n;
+        const base = Math.min(b.items.length, Math.floor(raw));
+        return { b, base, rem: raw - base, shuf: [...b.items].sort(() => Math.random() - 0.5) };
+      });
+      quotas.forEach((q) => {
+        for (let i = 0; i < q.base; i++) {
+          const item = q.shuf[i];
+          if (item && !used.has(item.id)) { picked.push(item); used.add(item.id); }
+        }
+      });
+      // Second pass: largest remainders
+      quotas.sort((a, b) => b.rem - a.rem);
+      for (const q of quotas) {
+        if (picked.length >= n) break;
+        for (const item of q.shuf) {
+          if (picked.length >= n) break;
+          if (item && !used.has(item.id)) { picked.push(item); used.add(item.id); }
+        }
+      }
+      // Final fill if needed
+      if (picked.length < n) {
+        for (const q of quotas) {
+          for (const item of q.shuf) {
+            if (picked.length >= n) break;
+            if (item && !used.has(item.id)) { picked.push(item); used.add(item.id); }
+          }
+        }
+      }
+      return picked.slice(0, n);
+    }
+
+    function getWorkspaceQs() {
+      const subj = SUBJECTS.find((s) => s.id === curSubjId) || SUBJECTS[0];
+      let pool = [];
+      if (wsScope === 'cross') {
+        const buckets = SUBJECTS.map((s) => ({
+          id: s.id,
+          items: s.subs.flatMap((sp) => getQsForSub(sp.id, 'all').map((q) => ({ ...q, _subj: s.title, _subjId: s.id, _sub: sp.name, _subId: sp.id })))
+        }));
+        pool = sampleProportionally(buckets, wsLimit || allPortalQs().length);
+      } else if (wsScope === 'subject') {
+        const buckets = subj.subs.map((sp) => ({
+          id: sp.id,
+          items: getQsForSub(sp.id, 'all').map((q) => ({ ...q, _subj: subj.title, _subjId: subj.id, _sub: sp.name, _subId: sp.id }))
+        }));
+        pool = sampleProportionally(buckets, wsLimit || buckets.reduce((a, b) => a + b.items.length, 0));
+      } else {
+        pool = getQsForSub(curSubId, curTestSlot).map((q) => ({ ...q, _subj: subj.title, _subjId: subj.id, _sub: (subj.subs.find((x) => x.id === curSubId)?.name || ''), _subId: curSubId }));
+        if (wsLimit > 0) pool = pool.slice(0, wsLimit);
+      }
+      if (wsWrongOnly) {
+        const att = getAtt();
+        pool = pool.filter((q) => att[q.id]?.status === 'mistake');
+      }
+      return pool;
     }
 
     /* ---------- 2. & 3. SFG STEM FORMATTER (2-COLUMN & 3-COLUMN MATCH) ---------- */
@@ -998,16 +1087,20 @@
         curTestSlot = id; toast(`Created ${name}`); renderWorkspace();
       });
 
-      const qs = getQsForSub(curSubId, curTestSlot);
+      const qs = getWorkspaceQs();
       const att = getAtt();
       const card = $('paperCard');
       if (!qs.length) {
         card.innerHTML = `<div style="text-align:center;padding:48px 16px;font-family:'Plus Jakarta Sans',sans-serif;">
-          <h3 style="margin:0 0 8px;">No questions in this test slot yet</h3>
+          <h3 style="margin:0 0 8px;">${wsWrongOnly ? 'No wrong questions to repractice here' : 'No questions in this test slot yet'}</h3>
           <p style="margin:0 0 16px;font-size:13px;color:var(--ink-muted);">Click <strong>+ Add Qs</strong> to import in SFG Pipe or JSON format directly into this test.</p>
-          <button type="button" class="btn btn-accent" id="emptyAddBtn">+ Add Questions</button>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+            <button type="button" class="btn btn-accent" id="emptyAddBtn">+ Add Questions</button>
+            ${wsWrongOnly ? '<button type="button" class="btn" id="clearWrongFilterBtn">Show All Qs</button>' : ''}
+          </div>
         </div>`;
         $('emptyAddBtn').addEventListener('click', openAddQModal);
+        $('clearWrongFilterBtn')?.addEventListener('click', () => { wsWrongOnly = false; renderWorkspace(); });
         $('palGrid').innerHTML = ''; $('palBadge').textContent = '0/0';
         return;
       }
@@ -1015,11 +1108,20 @@
       const q = qs[curQIdx];
       const rec = att[q.id] || {};
       const answered = Boolean(rec.selected);
+      const wrongTotal = qs.filter((x) => att[x.id]?.status === 'mistake').length;
+      if (!wsTimer && wsSecs === 0) {
+        wsSecs = qs.length * (subj.paper === 'csat' ? 90 : 72);
+        $('wsTimer').textContent = `${Math.floor(wsSecs / 60)}:${String(wsSecs % 60).padStart(2, '0')}`;
+      }
 
       card.innerHTML = `
         <div class="paper-head">
-          <span>${esc(subj.title)} · ${wsMode.toUpperCase()} MODE</span>
-          <span>Q ${curQIdx + 1} of ${qs.length}</span>
+          <span>${esc(q._subj || subj.title)} · ${wsScope.toUpperCase()} · ${wsMode.toUpperCase()}</span>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm ${rec.review ? 'btn-accent' : ''}" id="wsReviewBtn">${rec.review ? '★ Marked for Review' : '☆ Mark for Review'}</button>
+            ${wrongTotal > 0 ? `<button type="button" class="btn btn-sm ${wsWrongOnly ? 'btn-brand' : ''}" id="wsWrongToggle">${wsWrongOnly ? 'Showing Wrong (' + wrongTotal + ')' : 'Repractice Wrong (' + wrongTotal + ')'}</button>` : ''}
+            <span>Q ${curQIdx + 1} of ${qs.length}</span>
+          </div>
         </div>
         <div class="stem-text">${formatStem(q.stem)}</div>
         <div class="opt-list">
@@ -1041,12 +1143,19 @@
         ${wsMode === 'practice' && answered ? `<div class="exp-box"><strong>Explanation:</strong> ${esc(q.explanation || 'No explanation provided.')}</div>` : ''}
       `;
 
+      $('wsReviewBtn')?.addEventListener('click', () => {
+        att[q.id] = { ...(att[q.id] || {}), review: !att[q.id]?.review };
+        saveAtt(att); renderWorkspace();
+      });
+      $('wsWrongToggle')?.addEventListener('click', () => {
+        wsWrongOnly = !wsWrongOnly; curQIdx = 0; wsSecs = 0; renderWorkspace();
+      });
       card.querySelectorAll('[data-opt]').forEach((b) => b.addEventListener('click', () => {
         const chosen = b.dataset.opt;
         const ok = chosen === q.answer;
         const prev = att[q.id];
         att[q.id] = {
-          selected: chosen, correct: ok, conf: prev?.conf || null,
+          selected: chosen, correct: ok, conf: prev?.conf || null, review: prev?.review || false,
           status: ok ? ((prev?.status === 'mistake' || prev?.status === 'revision') ? 'revision' : 'mastered') : 'mistake'
         };
         saveAtt(att);
@@ -1062,7 +1171,8 @@
       $('palGrid').innerHTML = qs.map((x, i) => {
         const r = att[x.id];
         let cls = 'pal-btn' + (i === curQIdx ? ' cur' : '');
-        if (r?.selected) cls += wsMode === 'exam' ? ' mark' : (r.correct ? ' ok' : ' bad');
+        if (r?.review) cls += ' mark';
+        else if (r?.selected) cls += wsMode === 'exam' ? ' mark' : (r.correct ? ' ok' : ' bad');
         return `<button type="button" class="${cls}" data-pi="${i}">${i + 1}</button>`;
       }).join('');
       $('palGrid').querySelectorAll('[data-pi]').forEach((b) => b.addEventListener('click', () => { curQIdx = Number(b.dataset.pi); renderWorkspace(); }));
@@ -1138,20 +1248,37 @@
       `).join('') : `<tr><td colspan="7" style="text-align:center;color:var(--ink-muted);padding:20px;">No test records yet.</td></tr>`;
     }
 
+    function getPyqBuckets() {
+      const bank = getPyqBank();
+      const out = [];
+      SUBJECTS.filter((s) => s.paper === 'gs1').forEach((s) => {
+        s.subs.forEach((sp) => {
+          out.push({ subjId: s.id, subjTitle: s.title, subId: sp.id, subName: sp.name, items: (bank[sp.id] || []).map((q) => ({ ...q, _subj: s.title, _sub: sp.name })) });
+        });
+      });
+      return out;
+    }
     function renderPyq() {
       const bank = getPyqBank(), pa = getPyqAtt(), body = $('pyqBody');
-      const allPyq = Object.values(bank).flat();
+      const buckets = getPyqBuckets();
+      const allPyq = buckets.flatMap((b) => b.items);
       if (pyqTab === 'upload') {
+        const subOpts = SUBJECTS.filter((s) => s.paper === 'gs1').flatMap((s) => s.subs.map((sp) => `<option value="${sp.id}" ${sp.id === pyqSubId ? 'selected' : ''}>${esc(s.title)} · ${esc(sp.name)}</option>`)).join('');
         body.innerHTML = `<div class="card" style="display:flex;flex-direction:column;gap:12px;">
-          <h3 style="margin:0;">Upload Independent PYQs (SFG Pipe or JSON)</h3>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h3 style="margin:0;">Upload Independent PYQs (Sub-Subject Scoped)</h3>
+            <select id="pyqUpSub" class="btn btn-sm">${subOpts}</select>
+          </div>
           <textarea id="pyqIn" rows="6" style="width:100%;padding:12px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface-soft);color:var(--ink);font-family:monospace;font-size:12px;" placeholder="Stem | OptA | OptB | OptC | OptD | Answer | Explanation"></textarea>
           <button type="button" class="btn btn-brand" id="pyqSaveBtn" style="width:fit-content;">Save PYQs</button>
         </div>`;
         $('pyqSaveBtn').addEventListener('click', () => {
           try {
-            const parsed = parseImport($('pyqIn').value).map((q, i) => ({ ...q, id: `pyq_${Date.now()}_${i}` }));
-            bank.gs1 = [...(bank.gs1 || []), ...parsed]; write(KEYS.PYQ_BANK, bank);
-            toast(`Added ${parsed.length} PYQ(s).`); pyqTab = 'practice'; renderPyq();
+            const sid = $('pyqUpSub').value;
+            const parsed = parseImport($('pyqIn').value).map((q, i) => ({ ...q, id: `pyq_${sid}_${Date.now()}_${i}` }));
+            if (!parsed.length) return toast('No valid PYQs found.');
+            bank[sid] = [...(bank[sid] || []), ...parsed]; write(KEYS.PYQ_BANK, bank);
+            autoPushCloud(); toast(`Added ${parsed.length} PYQ(s).`); pyqTab = 'practice'; renderPyq();
           } catch { toast('Invalid import format.'); }
         });
         return;
@@ -1165,26 +1292,57 @@
       }
       if (pyqTab === 'history') {
         const h = getPyqHist();
-        body.innerHTML = `<div class="card"><table class="tbl"><thead><tr><th>#</th><th>Score</th><th>Right</th><th>Wrong</th><th>Date</th></tr></thead><tbody>${h.length ? h.map((r, i) => `<tr><td>#${i + 1}</td><td><strong>${r.score}</strong></td><td>${r.right}</td><td>${r.wrong}</td><td>${esc(r.date)}</td></tr>`).join('') : '<tr><td colspan="5" style="text-align:center;">No PYQ sessions yet.</td></tr>'}</tbody></table></div>`;
+        body.innerHTML = `<div class="card" style="display:flex;flex-direction:column;gap:14px;">${h.length ? h.map((r, i) => `
+          <details ${i === 0 ? 'open' : ''} style="border:1px solid var(--border);border-radius:12px;padding:12px 14px;">
+            <summary style="cursor:pointer;font-weight:700;">Attempt #${h.length - i} · Score ${r.score} · ${r.right} Right · ${r.wrong} Wrong · ${r.unanswered ?? 0} Unanswered (${esc(r.date)})</summary>
+            <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;">
+              ${(r.mistakes || []).length ? (r.mistakes || []).map((m) => `<div style="padding:8px 10px;border-radius:8px;background:var(--bad-soft);font-size:12.5px;"><strong>Mistake:</strong> ${esc(m.stem)} · <em>Ans: ${esc(m.answer)}</em></div>`).join('') : '<div style="font-size:12px;color:var(--ok);">No mistakes in this attempt.</div>'}
+              ${(r.unansweredList || []).length ? `<div style="font-size:12px;color:var(--ink-muted);">Unanswered Qs: ${(r.unansweredList || []).map((u) => esc(u.stem)).join(' | ')}</div>` : ''}
+            </div>
+          </details>`).join('') : '<div style="text-align:center;color:var(--ink-muted);">No PYQ test records yet.</div>'}</div>`;
         return;
       }
       if (pyqTab === 'mistakes') {
         const mis = allPyq.filter((q) => pa[q.id]?.status === 'mistake');
-        body.innerHTML = mis.length ? mis.map((q) => `<div class="card" style="margin-bottom:12px;"><div>${formatStem(q.stem)}</div><div style="font-size:12px;color:var(--ok);margin-top:6px;">Ans: ${esc(q.answer)}</div></div>`).join('') : `<div class="card">No PYQ mistakes yet.</div>`;
+        body.innerHTML = (mis.length ? `<div style="margin-bottom:12px;"><button type="button" class="btn btn-accent btn-sm" id="pyqRepWrongBtn">Repractice Wrong PYQs (${mis.length})</button></div>` : '') +
+          (mis.length ? mis.map((q) => `<div class="card" style="margin-bottom:12px;"><div>${formatStem(q.stem)}</div><div style="font-size:12px;color:var(--ok);margin-top:6px;">Ans: ${esc(q.answer)}</div></div>`).join('') : `<div class="card">No PYQ mistakes yet.</div>`);
+        $('pyqRepWrongBtn')?.addEventListener('click', () => launchOmr(mis, true, `PYQ Repractice Wrong (${mis.length}Q)`));
         return;
       }
-      body.innerHTML = `<div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
-        <div><h3 style="margin:0 0 4px;">${allPyq.length} PYQ(s) ready in independent bank</h3><p style="margin:0;font-size:13px;color:var(--ink-muted);">Launches in the Series A OMR booklet with full A4 PDF export.</p></div>
-        <button type="button" class="btn btn-accent" id="pyqLaunchOmr">Start PYQ OMR →</button>
+      const subjList = SUBJECTS.filter((s) => s.paper === 'gs1');
+      const curSubjObj = subjList.find((s) => s.id === pyqSubjId) || subjList[0];
+      body.innerHTML = `<div class="card" style="display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <select id="pyqScopeSel" class="btn btn-sm" style="font-weight:700;">
+            <option value="cross" ${pyqScope === 'cross' ? 'selected' : ''}>Cross-Subject (Proportional)</option>
+            <option value="subject" ${pyqScope === 'subject' ? 'selected' : ''}>Subject</option>
+            <option value="sub" ${pyqScope === 'sub' ? 'selected' : ''}>Sub-Subject</option>
+          </select>
+          <select id="pyqSubjSel" class="btn btn-sm">${subjList.map((s) => `<option value="${s.id}" ${s.id === curSubjObj.id ? 'selected' : ''}>${esc(s.title)}</option>`).join('')}</select>
+          <select id="pyqSubSel" class="btn btn-sm">${curSubjObj.subs.map((sp) => `<option value="${sp.id}" ${sp.id === pyqSubId ? 'selected' : ''}>${esc(sp.name)}</option>`).join('')}</select>
+          <label style="font-size:12px;font-weight:700;">Count: <input id="pyqCountIn" type="number" min="1" max="200" value="${pyqLimit}" style="width:70px;padding:5px 8px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface-soft);color:var(--ink);" /></label>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div><h3 style="margin:0 0 4px;">${allPyq.length} PYQ(s) in bank</h3><p style="margin:0;font-size:13px;color:var(--ink-muted);">Proportionately sampled across selected scope into Series A OMR.</p></div>
+          <button type="button" class="btn btn-accent" id="pyqLaunchOmr">Start PYQ OMR →</button>
+        </div>
       </div>`;
+      $('pyqScopeSel').addEventListener('change', (e) => { pyqScope = e.target.value; renderPyq(); });
+      $('pyqSubjSel').addEventListener('change', (e) => { pyqSubjId = e.target.value; pyqSubId = SUBJECTS.find((s) => s.id === pyqSubjId).subs[0].id; renderPyq(); });
+      $('pyqSubSel').addEventListener('change', (e) => { pyqSubId = e.target.value; });
+      $('pyqCountIn').addEventListener('change', (e) => { pyqLimit = Math.max(1, Number(e.target.value) || 100); });
       $('pyqLaunchOmr').addEventListener('click', () => {
-        if (!allPyq.length) return toast('Upload PYQs first.');
-        launchOmr(allPyq.slice(0, 100), true, 'PYQ Room — Series A OMR');
+        let pool = [];
+        if (pyqScope === 'cross') pool = sampleProportionally(buckets.map((b) => ({ items: b.items })), pyqLimit);
+        else if (pyqScope === 'subject') pool = sampleProportionally(buckets.filter((b) => b.subjId === pyqSubjId).map((b) => ({ items: b.items })), pyqLimit);
+        else pool = (bank[pyqSubId] || []).slice(0, pyqLimit);
+        if (!pool.length) return toast('No PYQs in selected scope.');
+        launchOmr(pool, true, `PYQ OMR · ${pyqScope.toUpperCase()} (${pool.length}Q)`);
       });
     }
 
     function launchOmr(qs, isPyq, title) {
-      omrQs = qs; omrAns = {}; omrConf = {}; omrIsPyq = isPyq; omrSecs = qs.length * 72;
+      omrQs = qs; omrAns = {}; omrConf = {}; omrReview = {}; omrIsPyq = isPyq; omrTitleStr = title; omrSecs = qs.length * 72;
       $('omrTitle').textContent = title; $('omrTotal').textContent = qs.length;
       clearInterval(omrTimer);
       omrTimer = setInterval(() => {
@@ -1203,10 +1361,12 @@
           <div class="opt-list">${q.options.map((o, oi) => `<button type="button" class="opt-btn ${omrAns[q.id] === o ? 'picked' : ''}" data-oq="${q.id}" data-oo="${esc(o)}">(${String.fromCharCode(65 + oi)}) ${esc(o)}</button>`).join('')}</div>
           <div class="conf-strip">${[['100','c100'],['75','c75'],['50','c50'],['0','c0']].map(([v, c]) => `<div class="conf-cell ${c} ${omrConf[q.id] === v ? 'active' : ''}" data-ocq="${q.id}" data-ocv="${v}"><div class="conf-lbl">${v}%</div><div class="conf-box">${omrConf[q.id] === v ? '✓' : ''}</div></div>`).join('')}</div>
         </div>`).join('');
-      $('omrGrid').innerHTML = omrQs.map((q, i) => `<div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;">
+      $('omrGrid').innerHTML = omrQs.map((q, i) => `<div class="omr-row ${omrReview[q.id] ? 'rev' : ''}">
         <strong>${String(i + 1).padStart(2, '0')}</strong>
-        <div style="display:flex;gap:4px;">${q.options.slice(0, 4).map((o, oi) => `<button type="button" class="omr-bub ${omrAns[q.id] === o ? 'filled' : ''}" data-oq="${q.id}" data-oo="${esc(o)}">${String.fromCharCode(65 + oi)}</button>`).join('')}</div>
+        <div style="display:flex;gap:3px;">${q.options.slice(0, 4).map((o, oi) => `<button type="button" class="omr-bub ${omrAns[q.id] === o ? 'filled' : ''}" data-oq="${q.id}" data-oo="${esc(o)}">${String.fromCharCode(65 + oi)}</button>`).join('')}</div>
+        <button type="button" class="omr-flag ${omrReview[q.id] ? 'on' : ''}" data-orv="${q.id}" title="Mark for review">★</button>
       </div>`).join('');
+      document.querySelectorAll('[data-orv]').forEach((b) => b.addEventListener('click', () => { omrReview[b.dataset.orv] = !omrReview[b.dataset.orv]; renderOmr(); }));
       document.querySelectorAll('[data-oq]').forEach((b) => b.addEventListener('click', () => { omrAns[b.dataset.oq] = b.dataset.oo; renderOmr(); }));
       document.querySelectorAll('[data-ocq]').forEach((c) => c.addEventListener('click', () => { omrConf[c.dataset.ocq] = omrConf[c.dataset.ocq] === c.dataset.ocv ? null : c.dataset.ocv; renderOmr(); }));
       applyPhotos();
@@ -1224,7 +1384,13 @@
       });
       const score = +(r * 2 - w * (2 / 3)).toFixed(2);
       if (omrIsPyq) {
-        savePyqAtt(att); const h = getPyqHist(); h.unshift({ score, right: r, wrong: w, date: new Date().toLocaleString() }); savePyqHist(h);
+        const mistakes = [], unansweredList = [];
+        omrQs.forEach((q) => {
+          const ch = omrAns[q.id];
+          if (!ch) unansweredList.push(q);
+          else if (ch !== q.answer) mistakes.push(q);
+        });
+        savePyqAtt(att); const h = getPyqHist(); h.unshift({ score, right: r, wrong: w, unanswered: unansweredList.length, mistakes, unansweredList, date: new Date().toLocaleString() }); savePyqHist(h);
         toast(`PYQ OMR Submitted: ${score}`); showView('pyq');
       } else {
         saveAtt(att); const h = getHist(); h.unshift({ label: `100 MCQ SFG Mock`, mode: 'OMR', score, right: r, wrong: w, date: new Date().toLocaleString() }); saveHist(h);
@@ -1295,14 +1461,21 @@
     document.addEventListener('click', () => $('controlMenu').classList.add('hidden'));
     $('brandHome').addEventListener('click', () => showView('home'));
     $('backHomeBtn').addEventListener('click', () => showView('home'));
-    document.querySelectorAll('.nav-btn').forEach((b) => b.addEventListener('click', () => showView(b.dataset.nav)));
+    document.querySelectorAll('.nav-btn').forEach((b) => b.addEventListener('click', () => { showView(b.dataset.nav); autoPushCloud(); }));
     document.querySelectorAll('[data-pfilt]').forEach((b) => b.addEventListener('click', () => { paperFilter = b.dataset.pfilt; renderSubjects(); }));
     document.querySelectorAll('[data-pyqtab]').forEach((b) => b.addEventListener('click', () => { pyqTab = b.dataset.pyqtab; renderPyq(); }));
 
-    $('btnRandom100').addEventListener('click', () => { const qs = allPortalQs().sort(() => Math.random() - 0.5).slice(0, 100); if (!qs.length) return toast('No questions available.'); launchOmr(qs, false, '100 MCQ — SFG Series A'); });
+    $('btnRandom100').addEventListener('click', () => {
+      const buckets = SUBJECTS.map((s) => ({ items: s.subs.flatMap((sp) => getQsForSub(sp.id, 'all').map((q) => ({ ...q, _subj: s.title, _sub: sp.name }))) }));
+      const qs = sampleProportionally(buckets, 100);
+      if (!qs.length) return toast('No questions available.');
+      launchOmr(qs, false, `100 MCQ — SFG Proportional (${qs.length}Q)`);
+    });
     $('cm100Mcq').addEventListener('click', () => $('btnRandom100').click());
     $('cmPyq').addEventListener('click', () => showView('pyq'));
     $('cmAddQ').addEventListener('click', openAddQModal);
+    $('wsScopeSel')?.addEventListener('change', (e) => { wsScope = e.target.value; curQIdx = 0; wsSecs = 0; renderWorkspace(); });
+    $('wsCountIn')?.addEventListener('change', (e) => { wsLimit = Math.max(0, Number(e.target.value) || 0); curQIdx = 0; wsSecs = 0; renderWorkspace(); });
     $('wsAddQBtn').addEventListener('click', openAddQModal);
     $('wsPrevBtn').addEventListener('click', () => { if (curQIdx > 0) { curQIdx--; renderWorkspace(); } });
     $('wsNextBtn').addEventListener('click', () => { const len = getQsForSub(curSubId, curTestSlot).length; if (curQIdx < len - 1) { curQIdx++; renderWorkspace(); } });
